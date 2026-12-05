@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Computer-Based Mock Test - Ielts Genius</title>
+    <style>
+        /* ==========================================================================
+           IELTS Computer-Based Exam Interface
+           Standardized Layout: Listening, Reading & Writing Unified Portal
+           ========================================================================== */
+        :root {
+            --header-bg: #404040;
+            --header-dark: #3a3b3c;
+            --footer-bg: #f0f2f5;
+            --sub-header: #f0f2f5;
+            --border-color: #b0c4de;
+            --writing-border: #d1d4d7;
+            --ielts-blue: #2b5a84;
+            --ielts-blue-bright: #3182ce;
+            --answered-bg: #a4d6f3;
+            --white: #ffffff;
+            --danger: #e74c3c;
+            --text-dark: #333333;
+            --test-font-size: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: var(--white);
+            color: var(--text-dark);
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        /* --- Top Header --- */
+        .test-header {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .user-info, .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .timer-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .module-tabs {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .module-tab-btn {
+            background: #555;
+            color: #eee;
+            border: 1px solid #666;
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .module-tab-btn:hover {
+            background: #666;
+        }
+
+        .module-tab-btn.active {
+            background: var(--ielts-blue);
+            color: #fff;
+            border-color: #63b3ed;
+            box-shadow: 0 0 0 1px #63b3ed;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .font-controls button, .header-btn {
+            background: #555;
+            color: white;
+            border: 1px solid #777;
+            padding: 3px 9px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .font-controls button:hover, .header-btn:hover {
+            background: #6b6b6b;
+        }
+
+        .font-controls button.active {
+            background: var(--ielts-blue);
+            border-color: #90cdf4;
+        }
+
+        .theme-controls {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .theme-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid #fff;
+            cursor: pointer;
+        }
+
+        .theme-white { background: #ffffff; }
+        .theme-sepia { background: #f4ecd8; }
+        .theme-dark { background: #1a1a1a; }
+
+        /* --- Sub-Header Banner --- */
+        .part-banner {
+            background-color: #f0f2f5;
+            padding: 10px 30px;
+            border-bottom: 3px solid #cedee7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .part-banner-left #current-part-label {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2px;
+        }
+
+        .part-banner-left p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        /* --- Audio Bar for Listening --- */
+        .listening-audio-bar {
+            background: #2b5a84;
+            color: white;
+            padding: 8px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #1a365d;
+            flex-shrink: 0;
+        }
+
+        .audio-play-btn {
+            background: #fff;
+            color: #2b5a84;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .audio-play-btn:hover {
+            background: #ebf8ff;
+        }
+
+        .audio-progress-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-progress {
+            flex: 1;
+            cursor: pointer;
+            accent-color: #ffeb3b;
+        }
+
+        .audio-file-badge {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+
+        .custom-audio-label {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .custom-audio-label:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* --- Main Split Container --- */
+        .test-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            margin-bottom: 54px; /* space for fixed footer */
+        }
+
+        .pane {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px 35px;
+            font-size: var(--test-font-size);
+        }
+
+        .left-pane {
+            border-right: 2px solid var(--border-color);
+            background-color: #fdfdfd;
+        }
+
+        .right-pane {
+            background-color: #ffffff;
+        }
+
+        /* Single full-width pane option for Listening Part 1 & Part 3 */
+        .single-pane-container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* --- Reading & Listening Typography & Boxes --- */
+        .reading-title {
+            text-align: center;
+            font-size: 1.45em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+
+        .passage-paragraph {
+            text-align: justify;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .para-letter {
+            font-weight: 800;
+            color: var(--ielts-blue);
+            margin-right: 6px;
+        }
+
+        .instruction-box {
+            background-color: #f0f4f8;
+            border-left: 4px solid var(--ielts-blue);
+            border-radius: 4px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            border-top: 1px solid #dce6f0;
+            border-right: 1px solid #dce6f0;
+            border-bottom: 1px solid #dce6f0;
+        }
+
+        .instruction-box h3 {
+            font-size: 1.05em;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            color: #1a202c;
+        }
+
+        .instruction-box p {
+            margin: 4px 0;
+            font-size: 0.92em;
+            line-height: 1.45;
+            color: #2d3748;
+        }
+
+        /* --- Listening Form / Note Completion --- */
+        .form-content {
+            background: #f8fafc;
+            padding: 25px 30px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            line-height: 2.3;
+        }
+
+        .form-heading {
+            text-align: center;
+            font-size: 1.25em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #cbd5e0;
+            color: #1a202c;
+        }
+
+        .example-box {
+            background: #edf2f7;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 3px solid #718096;
+            line-height: 1.6;
+        }
+
+        .ielts-input-wrapper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #3182ce;
+            border-radius: 4px;
+            background: #fff;
+            padding: 0 6px;
+            margin: 0 4px;
+            height: 30px;
+            vertical-align: middle;
+            transition: all 0.15s;
+        }
+
+        .ielts-input-wrapper:focus-within {
+            border-color: #2b5a84;
+            box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.25);
+        }
+
+        .q-number-badge {
+            font-size: 0.8em;
+            font-weight: 800;
+            color: #3182ce;
+            margin-right: 6px;
+            user-select: none;
+        }
+
+        .ielts-input {
+            border: none;
+            outline: none;
+            width: 130px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #1a202c;
+            background: transparent;
+        }
+
+        /* --- Multiple Choice Questions --- */
+        .q-mcq-full-row {
+            margin-bottom: 26px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .q-num-pill {
+            display: inline-block;
+            background: #2b5a84;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85em;
+            padding: 1px 8px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-item:hover {
+            background-color: #ebf8ff;
+            border-color: #3182ce;
+        }
+
+        .option-item.active {
+            background-color: #2b5a84 !important;
+            border-color: #2b5a84 !important;
+            color: #ffffff !important;
+        }
+
+        .opt-letter {
+            font-weight: 700;
+            margin-right: 12px;
+            min-width: 18px;
+        }
+
+        /* --- Inline Options (YES / NO / NOT GIVEN) --- */
+        .ynng-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .ynng-options {
+            display: flex;
+            gap: 10px;
+            padding-left: 34px;
+        }
+
+        .option-box {
+            border: 1px solid #cbd5e0;
+            background: #fff;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-box:hover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+        }
+
+        .option-box.active {
+            background: #2b5a84 !important;
+            color: #fff !important;
+            border-color: #2b5a84 !important;
+        }
+
+        /* --- Map Labeling Matrix Table (Listening Part 2) --- */
+        .ielts-map-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+
+        .ielts-map-table th, .ielts-map-table td {
+            border: 1px solid #cbd5e0;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .ielts-map-table th {
+            background: #edf2f7;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .ielts-map-table td:first-child {
+            text-align: left;
+            padding-left: 12px;
+            font-weight: 600;
+            background: #f8fafc;
+        }
+
+        .map-cell {
+            cursor: pointer;
+            font-weight: 700;
+            color: #4a5568;
+            transition: all 0.15s;
+        }
+
+        .map-cell:hover:not(.selected) {
+            background-color: #bee3f8;
+            color: #2b6cb0;
+        }
+
+        .map-cell.selected {
+            background-color: #3182ce !important;
+            color: #ffffff !important;
+        }
+
+        /* --- Headings & Word List Boxes --- */
+        .matching-features-box {
+            background-color: #f8fafc;
+            border: 2px solid #2b5a84;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .matching-features-title {
+            background-color: #2b5a84;
+            color: white;
+            padding: 8px 15px;
+            font-weight: 700;
+            font-size: 0.95em;
+            text-transform: uppercase;
+        }
+
+        .matching-features-content {
+            padding: 12px 16px;
+            line-height: 1.65;
+            font-size: 0.92em;
+            color: #2d3748;
+        }
+
+        .heading-select-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: #fff;
+        }
+
+        .q-select {
+            padding: 6px 10px;
+            border: 1px solid #3182ce;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.95em;
+            background: #fff;
+            color: #1a202c;
+            cursor: pointer;
+            min-width: 110px;
+        }
+
+        /* --- Writing Area --- */
+        #writing-area {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            padding: 18px;
+            font-size: var(--test-font-size);
+            line-height: 1.65;
+            font-family: Arial, Helvetica, sans-serif;
+            resize: none;
+            outline: none;
+            color: #1a202c;
+        }
+
+        #writing-area:focus {
+            border-color: #2b5a84;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .writing-task-nav-btn {
+            background-color: #e2e8f0;
+            border: 1px solid #cbd5e0;
+            padding: 6px 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a202c;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+
+        .writing-task-nav-btn.active {
+            background-color: #2b5a84;
+            color: #ffffff;
+            border-color: #2b5a84;
+        }
+
+        /* --- Footer Navigation Bar --- */
+        .test-footer {
+            background: #e2e8f0;
+            border-top: 1px solid #cbd5e0;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 54px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 30;
+        }
+
+        .navigation-bar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            overflow-x: auto;
+            padding: 4px 0;
+        }
+
+        .part-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .part-label {
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: #1a202c;
+        }
+
+        .dots-container {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 26px;
+            height: 26px;
+            background-color: #17171d;
+            color: #fff;
+            border: 1px solid #4a5568;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.12s;
+        }
+
+        .dot:hover {
+            border-color: #63b3ed;
+            transform: translateY(-1px);
+        }
+
+        .dot.answered {
+            background-color: #a4d6f3 !important;
+            color: #000 !important;
+            border-color: #3182ce !important;
+            text-decoration: underline;
+        }
+
+        .dot.active-dot {
+            outline: 2px solid #ecc94b;
+        }
+
+        /* Review Mode Colors */
+        .dot.dot-correct {
+            background-color: #38a169 !important;
+            color: #fff !important;
+            border-color: #2f855a !important;
+            text-decoration: none !important;
+        }
+
+        .dot.dot-wrong {
+            background-color: #e53e3e !important;
+            color: #fff !important;
+            border-color: #c53030 !important;
+            text-decoration: none !important;
+        }
+
+        .review-badge-correct {
+            display: inline-block;
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #48bb78;
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 0.82em;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .review-badge-wrong {
+            display: inline-block;
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #f56565;
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-size: 0.82em;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .btn-submit {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .btn-submit:hover {
+            background-color: #c53030;
+        }
+
+        /* --- Themes (Sepia & Dark Mode) --- */
+        body.theme-sepia {
+            background-color: #f4ecd8 !important;
+        }
+        body.theme-sepia .pane,
+        body.theme-sepia .form-content,
+        body.theme-sepia .heading-select-row,
+        body.theme-sepia .option-item,
+        body.theme-sepia .option-box {
+            background-color: #f4ecd8 !important;
+            color: #5b4636 !important;
+            border-color: #d3c4a3 !important;
+        }
+
+        body.theme-dark {
+            background-color: #1a1a1a !important;
+        }
+        body.theme-dark .pane {
+            background-color: #1f1b1b !important;
+            color: #f0eaea !important;
+        }
+        body.theme-dark .reading-title,
+        body.theme-dark .form-heading {
+            color: #ffffff !important;
+        }
+        body.theme-dark .instruction-box,
+        body.theme-dark .form-content,
+        body.theme-dark .example-box,
+        body.theme-dark .matching-features-box,
+        body.theme-dark .matching-features-content {
+            background-color: #2a2626 !important;
+            color: #f0eaea !important;
+            border-color: #444 !important;
+        }
+        body.theme-dark .option-item,
+        body.theme-dark .option-box,
+        body.theme-dark .heading-select-row,
+        body.theme-dark .ielts-map-table td,
+        body.theme-dark .ielts-map-table th,
+        body.theme-dark #writing-area {
+            background-color: #2d2929 !important;
+            color: #f0eaea !important;
+            border-color: #555 !important;
+        }
+        body.theme-dark .ielts-input-wrapper,
+        body.theme-dark .q-select {
+            background-color: #333 !important;
+            color: #fff !important;
+        }
+        body.theme-dark .ielts-input {
+            color: #fff !important;
+        }
+
+        /* --- Highlight & Context Menu --- */
+        .highlight {
+            background-color: #ffeb3b !important;
+            color: #000 !important;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+
+        .context-menu {
+            display: none;
+            position: absolute;
+            z-index: 10000;
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+            min-width: 130px;
+            overflow: hidden;
+        }
+
+        .context-menu button {
+            display: block;
+            width: 100%;
+            padding: 9px 14px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .context-menu button:hover {
+            background-color: #edf2f7;
+        }
+
+        .context-menu button:first-child {
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--ielts-blue);
+        }
+
+        /* --- Modals (Welcome & Results) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            border-top: 8px solid #2b5a84;
+            color: #1a202c;
+        }
+
+        .module-select-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .module-card-btn {
+            border: 2px solid #cbd5e0;
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 16px 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .module-card-btn:hover, .module-card-btn.selected {
+            border-color: #2b5a84;
+            background: #ebf8ff;
+            transform: translateY(-2px);
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .result-table th, .result-table td {
+            border: 1px solid #cbd5e0;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .result-table th {
+            background: #edf2f7;
+        }
+
+        @media (max-width: 820px) {
+            .test-container {
+                flex-direction: column;
+            }
+            .left-pane {
+                border-right: none;
+                border-bottom: 2px solid var(--border-color);
+                max-height: 45vh;
+            }
+            .module-select-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="test-header">
+        <div class="user-info">
+            <span class="user-icon">👤</span>
+            <span class="user-name">Candidate: <strong>Ielts Genius</strong></span>
+        </div>
+
+        <div class="module-tabs">
+            <button class="module-tab-btn active" id="tab-listening" onclick="switchModule('listening')">🎧 Listening (30)</button>
+            <button class="module-tab-btn" id="tab-reading" onclick="switchModule('reading')">📖 Reading (27)</button>
+            <button class="module-tab-btn" id="tab-writing" onclick="switchModule('writing')">✍️ Writing (2)</button>
+        </div>
+
+        <div class="timer-container">
+            <span class="clock-icon">⏰</span>
+            <span id="timer">30:00 left</span>
+        </div>
+
+        <div class="header-controls">
+            <div class="font-controls">
+                <button onclick="setFontSize(14)" id="font-small">A-</button>
+                <button onclick="setFontSize(16)" id="font-medium" class="active">A</button>
+                <button onclick="setFontSize(20)" id="font-large">A+</button>
+            </div>
+            <div class="theme-controls" title="Color Theme">
+                <button class="theme-btn theme-white" onclick="setTheme('light')" title="Light Mode"></button>
+                <button class="theme-btn theme-sepia" onclick="setTheme('sepia')" title="Sepia Mode"></button>
+                <button class="theme-btn theme-dark" onclick="setTheme('dark')" title="Dark Mode"></button>
+            </div>
+            <button class="header-btn" onclick="resetCurrentModule()" title="Reset current module answers">Reset</button>
+        </div>
+    </header>
+
+    <!-- Sub-Header Part Banner -->
+    <div class="part-banner">
+        <div class="part-banner-left">
+            <span id="current-part-label">Part 1</span>
+            <p id="instruction-banner-text">Listen to the audio and answer questions 1 - 10.</p>
+        </div>
+        <div id="part-quick-switcher" style="display:flex; gap:6px;"></div>
+    </div>
+
+    <!-- Listening Audio Bar (Visible only in Listening Module) -->
+    <div class="listening-audio-bar" id="listening-audio-bar">
+        <button class="audio-play-btn" id="audio-play-btn" onclick="toggleAudio()">▶ Play</button>
+        <span class="audio-file-badge" id="audio-filename-badge">part1.mp3</span>
+        <div class="audio-progress-wrap">
+            <span id="audio-current-time">00:00</span>
+            <input type="range" class="audio-progress" id="audio-progress" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
+            <span id="audio-duration">00:00</span>
+        </div>
+        <span id="audio-status-msg" style="font-size:0.8rem; color:#fefcbf;"></span>
+        <label class="custom-audio-label" title="Load local MP3 file if needed">
+            📂 Load MP3
+            <input type="file" accept="audio/*" style="display:none;" onchange="loadCustomAudio(event)">
+        </label>
+        <audio id="main-audio"></audio>
+    </div>
+
+    <!-- Main Test Container -->
+    <main class="test-container" id="main-test-container">
+        <!-- Content dynamically rendered by JS -->
+    </main>
+
+    <!-- Bottom Fixed Footer -->
+    <footer class="test-footer" id="test-footer">
+        <div class="navigation-bar" id="footer-nav-bar">
+            <!-- Dots or Writing Task Switcher rendered dynamically -->
+        </div>
+        <div id="footer-extra-info" style="font-size: 0.9rem; color: #2d3748;"></div>
+        <button class="btn-submit" id="finish-btn" onclick="handleFinishClick()">FINISH TEST</button>
+    </footer>
+
+    <!-- Right-Click / Selection Highlight Context Menu -->
+    <div id="highlight-menu" class="context-menu">
+        <button onclick="applyHighlight()">🖍️ Highlight</button>
+        <button onclick="clearHighlight()">🧹 Clear Highlight</button>
+    </div>
+
+    <!-- Start Exam Modal -->
+    <div id="exam-start-overlay" class="modal-overlay">
+        <div class="modal-card" style="text-align:center;">
+            <h1 style="color:#2b5a84; margin-top:0; margin-bottom:10px;">IELTS Computer-Based Mock Test</h1>
+            <p style="color:#4a5568; margin-bottom:20px;">Mock Test 6_12 — Official Practice Environment</p>
+            
+            <div style="text-align:left; color:#2d3748; line-height:1.6; border:1px solid #cbd5e0; padding:18px; background:#f8fafc; border-radius:4px;">
+                <p style="margin:4px 0;"><strong>Candidate Name:</strong> Ielts Genius</p>
+                <p style="margin:4px 0;"><strong>Modules Included:</strong> Listening (30 Qs • 30 mins), Reading (27 Qs • 60 mins), Writing (2 Tasks • 60 mins)</p>
+                <p style="margin:4px 0; font-size:0.88em; color:#4a5568;">💡 <em>Tip: Select any text in Reading or Listening to highlight it. Place <code>part1.mp3</code>, <code>part2.mp3</code>, and <code>part3.mp3</code> in the same folder as this HTML file, or use the "Load MP3" button.</em></p>
+            </div>
+
+            <div class="module-select-grid">
+                <div class="module-card-btn selected" id="start-card-listening" onclick="selectStartModule('listening')">
+                    <div style="font-size:1.8rem;">🎧</div>
+                    <div style="font-weight:700; color:#2b5a84; margin-top:6px;">Listening</div>
+                    <div style="font-size:0.8rem; color:#4a5568;">30 Questions • 30m</div>
+                </div>
+                <div class="module-card-btn" id="start-card-reading" onclick="selectStartModule('reading')">
+                    <div style="font-size:1.8rem;">📖</div>
+                    <div style="font-weight:700; color:#2b5a84; margin-top:6px;">Reading</div>
+                    <div style="font-size:0.8rem; color:#4a5568;">27 Questions • 60m</div>
+                </div>
+                <div class="module-card-btn" id="start-card-writing" onclick="selectStartModule('writing')">
+                    <div style="font-size:1.8rem;">✍️</div>
+                    <div style="font-weight:700; color:#2b5a84; margin-top:6px;">Writing</div>
+                    <div style="font-size:0.8rem; color:#4a5568;">2 Tasks • 60m</div>
+                </div>
+            </div>
+
+            <button onclick="confirmAndStart()" style="background:#2b5a84; color:white; padding:14px 36px; border:none; border-radius:4px; font-weight:bold; font-size:16px; cursor:pointer; width:100%;">
+                START SELECTED MODULE
+            </button>
+        </div>
+    </div>
+
+    <!-- Results & Review Modal -->
+    <div id="result-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-card" id="result-modal-content">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. DATA & ANSWER KEYS (EXACT CONTENT FROM MOck Test 6_12.docx)
+           ========================================================================== */
+        const LISTENING_DATA = {
+            parts: {
+                1: {
+                    label: "Part 1",
+                    range: "1 - 10",
+                    banner: "Listen to the audio and answer questions 1 – 10.",
+                    audioFile: "part1.mp3"
+                },
+                2: {
+                    label: "Part 2",
+                    range: "11 - 20",
+                    banner: "Listen to the audio and answer questions 11 – 20.",
+                    audioFile: "part2.mp3"
+                },
+                3: {
+                    label: "Part 3",
+                    range: "21 - 30",
+                    banner: "Listen to the audio and answer questions 21 – 30.",
+                    audioFile: "part3.mp3"
+                }
+            },
+            part2MCQ: [
+                {
+                    q: 11,
+                    text: "The Treloar Valley passenger ferry",
+                    options: {
+                        A: "usually starts services in April.",
+                        B: "departs at the same time each day.",
+                        C: "is the main means of transport for local villagers."
+                    }
+                },
+                {
+                    q: 12,
+                    text: "What does the speaker say about the river cruise?",
+                    options: {
+                        A: "It can be combined with a train journey.",
+                        B: "It's unsuitable for people who have walking difficulties.",
+                        C: "The return journey takes up to four hours."
+                    }
+                },
+                {
+                    q: 13,
+                    text: "What information is given about train services in the area?",
+                    options: {
+                        A: "Trains run non-stop between Calton and Plymouth.",
+                        B: "One section of the rail track is raised.",
+                        C: "Bookings can be made by telephone or the Internet."
+                    }
+                },
+                {
+                    q: 14,
+                    text: "The ‘Rover’ bus ticket",
+                    options: {
+                        A: "can be used for up to five journeys a day.",
+                        B: "is valid for weekend travel only.",
+                        C: "has recently gone down in price."
+                    }
+                }
+            ],
+            part2Map: [
+                { q: 15, label: "Bus stop" },
+                { q: 16, label: "Car park" },
+                { q: 17, label: "Museum" },
+                { q: 18, label: "Mill" },
+                { q: 19, label: "Potter’s studio" },
+                { q: 20, label: "Café" }
+            ],
+            part3MCQ: [
+                {
+                    q: 21,
+                    text: "What does Howard say about the experience of writing his dissertation?",
+                    options: {
+                        A: "It was difficult in unexpected ways.",
+                        B: "It was more enjoyable than he’d anticipated.",
+                        C: "It helped him understand previous course work."
+                    }
+                },
+                {
+                    q: 22,
+                    text: "What is Joanne most worried about?",
+                    options: {
+                        A: "Finding enough material.",
+                        B: "Missing deadlines.",
+                        C: "Writing too much."
+                    }
+                },
+                {
+                    q: 23,
+                    text: "What does Howard say was his main worry a year previously?",
+                    options: {
+                        A: "Forgetting what he’d read about.",
+                        B: "Not understanding what he’d read.",
+                        C: "Taking such a long time to read each book."
+                    }
+                },
+                {
+                    q: 24,
+                    text: "What motivated Howard to start writing his dissertation?",
+                    options: {
+                        A: "Talking to his tutor about his problems.",
+                        B: "Seeing an inspirational TV show.",
+                        C: "Reading a controversial journal article."
+                    }
+                }
+            ],
+            part3Multi2: [
+                {
+                    qs: [25, 26],
+                    title: "Questions 25–26",
+                    prompt: "What TWO things does Howard advise Joanne to do in the first month of tutorials?",
+                    options: {
+                        A: "See her tutor every week.",
+                        B: "Review all the module booklists.",
+                        C: "Buy all the key books.",
+                        D: "Write full references for everything she reads.",
+                        E: "Write a draft of the first chapter."
+                    }
+                },
+                {
+                    qs: [27, 28],
+                    title: "Questions 27–28",
+                    prompt: "What TWO things does Howard say about library provision?",
+                    options: {
+                        A: "Staff are particularly helpful to undergraduates.",
+                        B: "Inter-library loans are very reliable.",
+                        C: "Students can borrow extra books when writing a dissertation.",
+                        D: "Staff recommend relevant old dissertations.",
+                        E: "It’s difficult to access electronic resources."
+                    }
+                },
+                {
+                    qs: [29, 30],
+                    title: "Questions 29–30",
+                    prompt: "What TWO things does Joanne agree to discuss with her tutor?",
+                    options: {
+                        A: "The best ways to collaborate with other students.",
+                        B: "Who to get help from during college vacations.",
+                        C: "The best way to present the research.",
+                        D: "Whether she can use web sources.",
+                        E: "How to manage her study time."
+                    }
+                }
+            ],
+            key: {
+                1: ["grey", "gray"],
+                2: ["62,000", "62000"],
+                3: ["teacher"],
+                4: ["shopping"],
+                5: ["1,100", "1100"],
+                6: ["tax"],
+                7: ["tyre", "tire"],
+                8: ["headlight"],
+                9: ["thursday"],
+                10: ["london"],
+                11: ["A"],
+                12: ["A"],
+                13: ["B"],
+                14: ["C"],
+                15: ["H"],
+                16: ["F"],
+                17: ["E"],
+                18: ["A"],
+                19: ["B"],
+                20: ["D"],
+                21: ["C"],
+                22: ["C"],
+                23: ["A"],
+                24: ["B"],
+                "25_26": ["B", "E"],
+                "27_28": ["C", "D"],
+                "29_30": ["B", "D"]
+            }
+        };
+
+        const READING_DATA = {
+            parts: {
+                1: {
+                    label: "Part 1 (Passage 1)",
+                    range: "1 - 13",
+                    banner: "Read the text below and answer questions 1 – 13.",
+                    title: "Measures to combat infectious disease in tsarist Russia",
+                    paragraphs: [
+                        { letter: "A", text: "In the second half of the seventeenth century, Russian authorities began implementing controls at the borders of their empire to prevent the importation of plague, a highly infectious and dangerous disease. Information on disease outbreak occurring abroad was regularly reported to the tsar’s court through various means, including commercial channels (travelling merchants), military personnel deployed abroad, undercover agents, the network of Imperial Foreign Office embassies and representations abroad, and the customs offices. For instance, the heads of customs offices were instructed to question foreigners entering Russia about possible epidemics of dangerous diseases in their respective countries." },
+                        { letter: "B", text: "If news of an outbreak came from abroad, relations with the affected country were suspended. For instance, foreign vessels were not allowed to dock in Russian ports if there was credible information about the existence of epidemics in countries from whence they had departed. In addition, all foreigners entering Russia from those countries had to undergo quarantine. In 1665, after receiving news about a plague epidemic in England, Tsar Alexei wrote a letter to King Charles II in which he announced the cessation of Russian trade relations with England and other foreign states. These protective measures appeared to have been effective, as the country did not record any cases of plague during that year and in the next three decades. It was not until 1692 that another plague outbreak was recorded in the Russian province of Astrakhan. This epidemic continued for five months and killed 10,383 people, or about 65 percent of the city’s population. By the end of the seventeenth century, preventative measures had been widely introduced in Russia, including the isolation of persons ill with plague, the imposition of quarantines, and the distribution of explanatory public health notices about plague outbreaks." },
+                        { letter: "C", text: "During the eighteenth century, although none of the occurrences was of the same scale as in the past, plague appeared in Russia several times. For instance, from 1703 to 1705, a plague outbreak that had ravaged Istanbul spread to the Podolsk and Kiev provinces in Russia, and then to Poland and Hungary. After defeating the Swedes in the battle of Poltava in 1709, Tsar Peter I (Peter the Great) dispatched part of his army to Poland, where the plague had been raging for two years. Despite preventive measures, the disease spread among the Russian troops. In 1710, the plague reached Riga (then part of Sweden, now the capital of Latvia), where it was active until 1711 and claimed 60,000 lives. During this period, the Russians besieged Riga and, after the Swedes had surrendered the city in 1710, the Russian army lost 9,800 soldiers to the plague. Russian military chronicles of the time note that more soldiers died of the disease after the capture of Riga than from enemy fire during the siege of that city." },
+                        { letter: "D", text: "Tsar Peter I imposed strict measures to prevent the spread of plague during these conflicts. Soldiers suspected of being infected were isolated and taken to areas far from military camps. In addition, camps were designed to separate divisions, detachments, and smaller units of soldiers. When plague reached Narva (located in present-day Estonia) and threatened to spread to St. Petersburg, the newly built capital of Russia, Tsar Peter I ordered the army to cordon off the entire boundary along the Luga River, including temporarily halting all activity on the river. In order to prevent the movement of people and goods from Narva to St Petersburg and Novgorod, roadblocks and checkpoints were set up on all roads. The tsar’s orders were rigorously enforced, and those who disobeyed were hung." },
+                        { letter: "E", text: "However, although the Russian authorities applied such methods to contain the spread of the disease and limit the number of victims, all of the measures had a provisional character: they were intended to respond to a specific outbreak, and were not designed as a coherent set of measures to be implemented systematically at the first sign of plague. The advent of such a standard response system came a few years later." },
+                        { letter: "F", text: "The first attempts to organise procedures and carry out proactive steps to control plague date to the aftermath of the 1727–1728 epidemic in Astrakhan. In response to this, the Russian imperial authorities issued several decrees aimed at controlling the future spread of plague. Among these decrees, the ‘Instructions for Governors and Heads of Townships’ required that all governors immediately inform the Senate – a government body created by Tsar Peter I in 1711 to advise the monarch – if plague cases were detected in their respective provinces. Furthermore, the decree required that governors ensure the physical examination of all persons suspected of carrying the disease and their subsequent isolation. In addition, it was ordered that sites, where plague victims were found, had to be encircled by checkpoints and isolated for the duration of the outbreak. These checkpoints were to remain operational for at least six weeks. The houses of infected persons were to be burned along with all of the personal property they contained, including farm animals and cattle. The governors were instructed to inform the neighbouring provinces and cities about every plague case occurring on their territories. Finally, letters brought by couriers were heated above a fire before being copied." },
+                        { letter: "G", text: "The implementation by the authorities of these combined measures demonstrates their intuitive understanding of the importance of the timely isolation of infected people to limit the spread of plague." }
+                    ]
+                },
+                2: {
+                    label: "Part 2 (Passage 2)",
+                    range: "14 - 27",
+                    banner: "Read the text below and answer questions 14 – 27.",
+                    title: "Recovering a Damaged Reputation",
+                    paragraphs: [
+                        { letter: "A", text: "In 2009, it was revealed that some of the information published by the University of East Anglia’s Climatic Research Unit (CRU) in the UK, concerning climate change, had been inaccurate. Furthermore, it was alleged that some of the relevant statistics had been withheld from publication. The ensuing controversy affected the reputation not only of that institution, but also of the Intergovernmental Panel on Climate Change (IPCC), with which the CRU is closely involved, and of climate scientists in general. Even if the claims of misconduct and incompetence were eventually proven to be largely untrue, or confined to a few individuals, the damage was done. The perceived wrongdoings of a few people had raised doubts about the many." },
+                        { letter: "B", text: "The response of most climate scientists was to cross their fingers and hope for the best, and they kept a low profile. Many no doubt hoped that subsequent independent inquiries into the IPCC and CRU would draw a line under their problems. However, although these were likely to help, they were unlikely to undo the harm caused by months of hostile news reports and attacks by critics." },
+                        { letter: "C", text: "The damage that has been done should not be underestimated. As Ralph Cicerone, the President of the US National Academy of Sciences, wrote in an editorial in the journal Science: ‘Public opinion has moved toward the view that scientists often try to suppress alternative hypotheses and ideas and that scientists will withhold data and try to manipulate some aspects of peer review to prevent dissent.’ He concluded that ‘the perceived misbehavior of even a few scientists can diminish the credibility of science as a whole.’" },
+                        { letter: "D", text: "An opinion poll taken at the beginning of 2010 found that the proportion of people in the US who trust scientists as a source of information about global warming had dropped from 83 percent, in 2008, to 74 percent. Another survey carried out by the British Broadcasting Corporation in February 2010 found that just 26 percent of British people now believe that climate change is confirmed as being largely human-made, down from 41 percent in November 2009. Regaining the confidence and trust of the public is never easy. Hunkering down and hoping for the best - climate science’s current strategy - makes it almost impossible. It is much better to learn from the successes and failures of organisations that have dealt with similar blows to their public standing." },
+                        { letter: "E", text: "In fact, climate science needs professional help to rebuild its reputation. It could do worse than follow the advice given by Leslie Gaines-Ross, a ‘reputation strategist’ at Public Relations (PR) company Weber Shandwick, in her recent book Corporate Reputation: 12 Steps to Safeguarding and Recovering Reputation. Gaines-Ross’s strategy is based on her analysis of how various organisations responded to crises, such as desktop-printer firm Xerox, whose business plummeted during the 1990s, and the USA’s National Aeronautics and Space Administration (NASA) after the Columbia shuttle disaster in 2003." },
+                        { letter: "F", text: "The first step she suggests is to ‘take the heat - leader first’. In many cases, chief executives who publicly accept responsibility for corporate failings can begin to reverse the freefall of their company’s reputations, but not always. If the leader is held at least partly responsible for the fall from grace, it can be almost impossible to convince critics that a new direction can be charted with that same person at the helm. This is the dilemma facing the heads of the IPCC and CRU. Both have been blamed for their organisations’ problems, not least for the way in which they have dealt with critics, and both have been subjected to public calls for their removal. Yet both organisations appear to believe they can repair their reputations without a change of leadership." },
+                        { letter: "G", text: "The second step outlined by Gaines-Ross is to ‘communicate tirelessly’. Yet many climate researchers have avoided the media and the public, at least until the official enquiries have concluded their reports. This reaction may be understandable, but it has backfired. Journalists following the story have often been unable to find spokespeople willing to defend climate science. In this case, ‘no comment’ is commonly interpreted as an admission of silent, collective guilt." },
+                        { letter: "H", text: "Remaining visible is only a start, though; climate scientists also need to be careful what they say. They must realise that they face doubts not just about their published results, but also about their conduct and honesty. It simply won’t work for scientists to continue to appeal to the weight of the evidence, while refusing to discuss the integrity of their profession. The harm has been increased by a perceived reluctance to admit even the possibility of mistakes or wrongdoing." },
+                        { letter: "I", text: "The third step put forward by Gaines-Ross is ‘don’t underestimate your critics and competitors’. This means not only recognising the skill with which the opponents of climate research have executed their campaigns through Internet blogs and other media, but also acknowledging the validity of some of their criticisms. It is clear, for instance, that climate scientists need better standards of transparency, to allow for scrutiny not just by their peers, but also by critics from outside the world of research." },
+                        { letter: "J", text: "It is also important to engage with those critics. That doesn’t mean conceding to unfounded arguments which are based on prejudice rather than evidence, but there is an obligation to help the public understand the causes of climate change, as well as the options for avoiding and dealing with the consequences. To begin the process of rebuilding trust in their profession, climate scientists need to follow these three steps. But that is just the start. Gaines-Ross estimates that it typically takes four years for a company to rescue and restore a broken reputation. Winning back public confidence is a marathon, not a sprint, but you can’t win at all if you don’t step up to the starting line." }
+                    ]
+                }
+            },
+            headingsList: [
+                { num: "i", text: "Outbreaks of plague as a result of military campaigns." },
+                { num: "ii", text: "Systematic intelligence-gathering about external cases of plague." },
+                { num: "iii", text: "Early forms of treatment for plague victims." },
+                { num: "iv", text: "The general limitations of early Russian anti-plague measures." },
+                { num: "v", text: "Partly successful bans against foreign states affected by plague." },
+                { num: "vi", text: "Hostile reactions from foreign states to Russian anti-plague measures." },
+                { num: "vii", text: "Various measures to limit outbreaks of plague associated with war." },
+                { num: "viii", text: "The formulation and publication of preventive strategies." }
+            ],
+            p1Headings: [
+                { q: 1, section: "Section A" },
+                { q: 2, section: "Section B" },
+                { q: 3, section: "Section C" },
+                { q: 4, section: "Section D" },
+                { q: 5, section: "Section E" },
+                { q: 6, section: "Section F" }
+            ],
+            p1Multi2: [
+                {
+                    qs: [7, 8],
+                    title: "Questions 7–8",
+                    prompt: "Choose TWO letters, A–E. Which TWO measures did Russia take in the seventeenth century to avoid plague outbreaks?",
+                    options: {
+                        A: "Cooperation with foreign leaders.",
+                        B: "Spying.",
+                        C: "Military campaigns.",
+                        D: "Restrictions on access to its ports.",
+                        E: "Expulsion of foreigners."
+                    }
+                },
+                {
+                    qs: [9, 10],
+                    title: "Questions 9–10",
+                    prompt: "Choose TWO letters, A–E. Which TWO statements are made about Russia in the early eighteenth century?",
+                    options: {
+                        A: "Plague outbreaks were consistently smaller than before.",
+                        B: "Military casualties at Riga exceeded the number of plague victims.",
+                        C: "The design of military camps allowed plague to spread quickly.",
+                        D: "The tsar’s plan to protect St Petersburg from plague was not strictly implemented.",
+                        E: "Anti-plague measures were generally reactive rather than strategic."
+                    }
+                }
+            ],
+            p2YNNG: [
+                { q: 14, origNum: 27, text: "If a majority of scientists at the CRU were cleared of misconduct, the public would be satisfied." },
+                { q: 15, origNum: 28, text: "In the aftermath of the CRU scandal, most scientists avoided attention." },
+                { q: 16, origNum: 29, text: "Journalists have defended the CRU and the IPCC against their critics." },
+                { q: 17, origNum: 30, text: "Ralph Cicerone regarded the damage caused by the CRU as extending beyond the field of climate science." },
+                { q: 18, origNum: 31, text: "Since 2010, confidence in climate science has risen slightly in the US." },
+                { q: 19, origNum: 32, text: "Climate scientists should take professional advice on regaining public confidence." }
+            ],
+            p2MCQ: [
+                {
+                    q: 20,
+                    origNum: 33,
+                    text: "In accordance with Gaines-Ross’s views, the heads of the CRU and IPCC should have",
+                    options: {
+                        A: "resigned from their posts.",
+                        B: "accepted responsibility and continued in their posts.",
+                        C: "shifted attention onto more junior staff.",
+                        D: "ignored the criticisms directed at them."
+                    }
+                },
+                {
+                    q: 21,
+                    origNum: 34,
+                    text: "Which mistake have staff at the CRU and IPCC made?",
+                    options: {
+                        A: "They have blamed each other for problems.",
+                        B: "They have publicly acknowledged failings.",
+                        C: "They have avoided interviews with the press.",
+                        D: "They have made conflicting public statements."
+                    }
+                },
+                {
+                    q: 22,
+                    origNum: 35,
+                    text: "People who challenge the evidence of climate change have generally",
+                    options: {
+                        A: "presented their case poorly.",
+                        B: "missed opportunities for publicity.",
+                        C: "made some criticisms which are justified.",
+                        D: "been dishonest in their statements."
+                    }
+                },
+                {
+                    q: 23,
+                    origNum: 36,
+                    text: "What does the reference to ‘a marathon’ indicate in the final paragraph?",
+                    options: {
+                        A: "The rate at which the climate is changing.",
+                        B: "The competition between rival theories of climate change.",
+                        C: "The ongoing need for new climate data.",
+                        D: "The time it might take for scientists to win back confidence."
+                    }
+                }
+            ],
+            summaryWordList: {
+                A: "critics",
+                B: "corruption",
+                C: "statistics",
+                D: "guidelines",
+                E: "managers",
+                F: "public relations",
+                G: "sources",
+                H: "computer modelling"
+            },
+            key: {
+                1: ["ii"],
+                2: ["v"],
+                3: ["i"],
+                4: ["vii"],
+                5: ["iv"],
+                6: ["viii"],
+                "7_8": ["B", "D"],
+                "9_10": ["A", "E"],
+                11: ["astrakhan"],
+                12: ["houses"],
+                13: ["fire"],
+                14: ["NO"],
+                15: ["YES"],
+                16: ["NO"],
+                17: ["YES"],
+                18: ["NOT GIVEN"],
+                19: ["YES"],
+                20: ["A"],
+                21: ["C"],
+                22: ["C"],
+                23: ["D"],
+                24: ["C"],
+                25: ["F"],
+                26: ["D"],
+                27: ["A"]
+            }
+        };
+
+        const WRITING_DATA = {
+            1: {
+                label: "Part 1 (Task 1)",
+                banner: "You should spend about 20 minutes on this task. Write at least 150 words.",
+                minWords: 150,
+                prompt: "The bar chart below shows the percentage of unemployed graduates, aged 20–24, in one European country over a two-year period. Summarise the information by selecting and reporting the main features, and making comparisons where relevant."
+            },
+            2: {
+                label: "Part 2 (Task 2)",
+                banner: "You should spend about 40 minutes on this task. Write at least 250 words.",
+                minWords: 250,
+                prompt: "Some researchers predict that computers will eventually surpass human intelligence. People disagree about whether this would benefit humanity or lead to harmful consequences. Discuss both views and give your opinion."
+            }
+        };
+
+        /* ==========================================================================
+           2. APPLICATION STATE
+           ========================================================================== */
+        const state = {
+            selectedStartModule: "listening",
+            currentModule: "listening", // 'listening' | 'reading' | 'writing'
+            listeningPart: 1,           // 1, 2, 3
+            readingPart: 1,             // 1, 2
+            writingTask: 1,             // 1, 2
+            reviewMode: {
+                listening: false,
+                reading: false
+            },
+            timers: {
+                listening: 30 * 60,
+                reading: 60 * 60,
+                writing: 60 * 60
+            },
+            timerInterval: null,
+            started: false,
+            answers: {
+                listening: {}, // { 1: 'grey', '25_26': ['B','E'], ... }
+                reading: {},   // { 1: 'ii', '7_8': ['B','D'], 14: 'NO', ... }
+                writing: {
+                    1: "",
+                    2: ""
+                }
+            }
+        };
+
+        /* ==========================================================================
+           3. START MODAL & TIMER LOGIC
+           ========================================================================== */
+        function selectStartModule(mod) {
+            state.selectedStartModule = mod;
+            document.querySelectorAll(".module-card-btn").forEach(btn => btn.classList.remove("selected"));
+            document.getElementById(`start-card-${mod}`).classList.add("selected");
+        }
+
+        function confirmAndStart() {
+            document.getElementById("exam-start-overlay").style.display = "none";
+            state.started = true;
+            switchModule(state.selectedStartModule);
+            startGlobalTimer();
+        }
+
+        function startGlobalTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                const mod = state.currentModule;
+                if (state.timers[mod] > 0) {
+                    state.timers[mod]--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(state.timerInterval);
+                    handleFinishClick(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const secs = state.timers[state.currentModule];
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            const formatted = `${String(mins).padStart(2, "0")}:${String(remSecs).padStart(2, "0")} left`;
+            document.getElementById("timer").textContent = formatted;
+        }
+
+        /* ==========================================================================
+           4. MODULE & PART SWITCHING
+           ========================================================================== */
+        function switchModule(mod) {
+            // Save current writing text before switching
+            if (state.currentModule === "writing") {
+                const ta = document.getElementById("writing-area");
+                if (ta) state.answers.writing[state.writingTask] = ta.value;
+            }
+
+            // Pause listening audio if leaving listening
+            if (mod !== "listening") {
+                const audio = document.getElementById("main-audio");
+                if (audio) audio.pause();
+                document.getElementById("audio-play-btn").textContent = "▶ Play";
+            }
+
+            state.currentModule = mod;
+
+            // Update top tab active states
+            document.querySelectorAll(".module-tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`tab-${mod}`).classList.add("active");
+
+            // Toggle audio bar
+            document.getElementById("listening-audio-bar").style.display = (mod === "listening") ? "flex" : "none";
+
+            updateTimerDisplay();
+
+            if (mod === "listening") {
+                switchListeningPart(state.listeningPart);
+            } else if (mod === "reading") {
+                switchReadingPart(state.readingPart);
+            } else if (mod === "writing") {
+                switchWritingTask(state.writingTask);
+            }
+        }
+
+        /* ==========================================================================
+           5. LISTENING MODULE RENDERER & AUDIO
+           ========================================================================== */
+        function switchListeningPart(partNum) {
+            state.listeningPart = partNum;
+            const pData = LISTENING_DATA.parts[partNum];
+
+            document.getElementById("current-part-label").textContent = pData.label;
+            document.getElementById("instruction-banner-text").textContent = pData.banner;
+
+            // Quick switcher buttons in banner
+            const switcher = document.getElementById("part-quick-switcher");
+            switcher.innerHTML = [1, 2, 3].map(p => `
+                <button class="header-btn" style="${p === partNum ? 'background:#2b5a84; border-color:#2b5a84;' : ''}" onclick="switchListeningPart(${p})">
+                    Part ${p}
+                </button>
+            `).join("");
+
+            // Setup Audio Source
+            setupListeningAudio(pData.audioFile);
+
+            const container = document.getElementById("main-test-container");
+            const isReview = state.reviewMode.listening;
+
+            if (partNum === 1) {
+                container.innerHTML = `
+                    <div class="pane single-pane-container">
+                        <div class="instruction-box">
+                            <h3>Questions 1–10</h3>
+                            <p>Complete the notes below.</p>
+                            <p>Write <strong>NO MORE THAN ONE WORD OR A NUMBER</strong> for each answer.</p>
+                        </div>
+                        <div class="form-content">
+                            <h2 class="form-heading">Car for sale (Mini)</h2>
+                            <div class="example-box">
+                                <em>Example</em><br>
+                                Age of car: just under <strong>13</strong> years old
+                            </div>
+                            <ul style="list-style-type: disc; padding-left: 24px; margin: 0;">
+                                <li>Colour: ${renderListeningInput(1)} .</li>
+                                <li>Mileage: ${renderListeningInput(2)} .</li>
+                                <li>Previous owner was a ${renderListeningInput(3)} .</li>
+                                <li>Current owner has used car mainly for ${renderListeningInput(4)} .</li>
+                                <li>Price: may accept offers from £ ${renderListeningInput(5)} .</li>
+                                <li>(Note: ${renderListeningInput(6)} not due for 5 months)</li>
+                                <li>Condition: good (recently serviced)</li>
+                                <li>Will need a new ${renderListeningInput(7)} soon</li>
+                                <li>Minor problem with a ${renderListeningInput(8)} .</li>
+                            </ul>
+                            <h3 style="margin: 18px 0 8px 0; color:#2b5a84;">Viewing</h3>
+                            <ul style="list-style-type: disc; padding-left: 24px; margin: 0;">
+                                <li>Agreed to view the car on ${renderListeningInput(9)} a.m.</li>
+                            </ul>
+                            <h3 style="margin: 18px 0 8px 0; color:#2b5a84;">Address:</h3>
+                            <ul style="list-style-type: disc; padding-left: 24px; margin: 0;">
+                                <li>238, ${renderListeningInput(10)} Road.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (partNum === 2) {
+                container.innerHTML = `
+                    <div class="pane left-pane">
+                        <div class="instruction-box">
+                            <h3>Questions 11–14</h3>
+                            <p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>
+                        </div>
+                        ${LISTENING_DATA.part2MCQ.map(item => renderSingleMCQ("listening", item)).join("")}
+                    </div>
+                    <div class="pane right-pane">
+                        <div class="instruction-box">
+                            <h3>Questions 15–20</h3>
+                            <p>Label the map below. Click the correct letter, <strong>A–H</strong>, next to questions 15–20.</p>
+                        </div>
+                        <div style="text-align:center; margin-bottom:15px;">
+                            ${renderCaltonMapSVG()}
+                        </div>
+                        <table class="ielts-map-table">
+                            <thead>
+                                <tr>
+                                    <th>Location</th>
+                                    ${["A","B","C","D","E","F","G","H"].map(l => `<th>${l}</th>`).join("")}
+                                    ${isReview ? `<th>Key</th>` : ""}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${LISTENING_DATA.part2Map.map(row => {
+                                    const userVal = state.answers.listening[row.q] || "";
+                                    const correctVal = LISTENING_DATA.key[row.q][0];
+                                    return `
+                                        <tr>
+                                            <td><span class="q-num-pill">${row.q}</span> ${row.label}</td>
+                                            ${["A","B","C","D","E","F","G","H"].map(letter => `
+                                                <td class="map-cell ${userVal === letter ? 'selected' : ''}" onclick="selectListeningMap(${row.q}, '${letter}')">
+                                                    ${letter}
+                                                </td>
+                                            `).join("")}
+                                            ${isReview ? `<td><span class="${userVal === correctVal ? 'review-badge-correct' : 'review-badge-wrong'}">${correctVal}</span></td>` : ""}
+                                        </tr>
+                                    `;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (partNum === 3) {
+                container.innerHTML = `
+                    <div class="pane left-pane">
+                        <div class="instruction-box">
+                            <h3>Questions 21–24</h3>
+                            <p>Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</p>
+                        </div>
+                        <h3 style="color:#2b5a84; margin-top:0;">Advice on writing a dissertation</h3>
+                        ${LISTENING_DATA.part3MCQ.map(item => renderSingleMCQ("listening", item)).join("")}
+                    </div>
+                    <div class="pane right-pane">
+                        <div class="instruction-box">
+                            <h3>Questions 25–30</h3>
+                            <p>Choose <strong>TWO</strong> letters, <strong>A–E</strong> for each question pair.</p>
+                        </div>
+                        ${LISTENING_DATA.part3Multi2.map(group => renderMulti2MCQ("listening", group)).join("")}
+                    </div>
+                `;
+            }
+
+            renderFooterListening();
+        }
+
+        function renderListeningInput(qNum) {
+            const val = state.answers.listening[qNum] || "";
+            const isReview = state.reviewMode.listening;
+            let reviewHTML = "";
+            if (isReview) {
+                const ok = checkListeningSingle(qNum);
+                const keyStr = LISTENING_DATA.key[qNum].join(" / ");
+                reviewHTML = ok
+                    ? `<span class="review-badge-correct">✓</span>`
+                    : `<span class="review-badge-wrong">✗ Key: ${keyStr}</span>`;
+            }
+            return `
+                <span class="ielts-input-wrapper">
+                    <span class="q-number-badge">${qNum}</span>
+                    <input type="text" class="ielts-input" id="l-input-${qNum}" value="${escapeHtml(val)}"
+                        ${isReview ? "disabled" : ""}
+                        oninput="onListeningInput(${qNum}, this.value)">
+                </span>${reviewHTML}
+            `;
+        }
+
+        function onListeningInput(qNum, val) {
+            state.answers.listening[qNum] = val;
+            updateFooterDots();
+        }
+
+        function selectListeningMap(qNum, letter) {
+            if (state.reviewMode.listening) return;
+            state.answers.listening[qNum] = letter;
+            switchListeningPart(2);
+        }
+
+        function renderCaltonMapSVG() {
+            return `
+            <svg viewBox="0 0 720 420" style="width:100%; max-width:560px; border:2px solid #cbd5e0; border-radius:6px; background:#f8fafc;">
+                <!-- Grass / Background -->
+                <rect x="0" y="95" width="720" height="325" fill="#8fd14f" />
+                <rect x="0" y="0" width="720" height="105" fill="#ffffff" />
+                <path d="M0,105 Q180,85 360,115 T720,95 L720,140 L0,140 Z" fill="#8fd14f" />
+
+                <!-- Title -->
+                <text x="360" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#111">CALTON</text>
+
+                <!-- Compass Rose -->
+                <g transform="translate(665, 58)">
+                    <text x="0" y="-34" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">North</text>
+                    <text x="0" y="44" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">South</text>
+                    <polygon points="0,-26 6,-6 0,0" fill="#ecc94b" stroke="#222" stroke-width="1"/>
+                    <polygon points="0,-26 -6,-6 0,0" fill="#d69e2e" stroke="#222" stroke-width="1"/>
+                    <polygon points="0,26 6,6 0,0" fill="#c53030" stroke="#222" stroke-width="1"/>
+                    <polygon points="0,26 -6,6 0,0" fill="#e53e3e" stroke="#222" stroke-width="1"/>
+                    <polygon points="26,0 6,6 0,0" fill="#3182ce" stroke="#222" stroke-width="1"/>
+                    <polygon points="26,0 6,-6 0,0" fill="#63b3ed" stroke="#222" stroke-width="1"/>
+                    <polygon points="-26,0 -6,6 0,0" fill="#2b6cb0" stroke="#222" stroke-width="1"/>
+                    <polygon points="-26,0 -6,-6 0,0" fill="#4299e1" stroke="#222" stroke-width="1"/>
+                </g>
+
+                <!-- River -->
+                <path d="M0,130 C95,145 100,265 180,285 C270,305 380,265 510,275 C600,282 660,305 720,320"
+                      fill="none" stroke="#6b4423" stroke-width="34" />
+                <path d="M0,130 C95,145 100,265 180,285 C270,305 380,265 510,275 C600,282 660,305 720,320"
+                      fill="none" stroke="#4fd1c5" stroke-width="26" />
+                <text x="200" y="294" font-size="16" font-weight="bold" fill="#1a202c">River</text>
+                <text x="300" y="292" font-size="16" font-weight="bold" fill="#1a202c">River</text>
+
+                <!-- Roads -->
+                <!-- North-South Main Road -->
+                <path d="M555,80 L485,115 Q465,125 465,155 L465,355 L490,420"
+                      fill="none" stroke="#4a5568" stroke-width="16" stroke-linecap="round"/>
+                <path d="M555,80 L485,115 Q465,125 465,155 L465,355 L490,420"
+                      fill="none" stroke="#cbd5e0" stroke-width="12" stroke-linecap="round"/>
+
+                <!-- North-West Branch Road -->
+                <path d="M465,195 C380,175 260,150 150,205"
+                      fill="none" stroke="#4a5568" stroke-width="14" stroke-linecap="round"/>
+                <path d="M465,195 C380,175 260,150 150,205"
+                      fill="none" stroke="#cbd5e0" stroke-width="10" stroke-linecap="round"/>
+
+                <!-- East Road to F -->
+                <path d="M465,198 L595,198"
+                      fill="none" stroke="#4a5568" stroke-width="14"/>
+                <path d="M465,198 L595,198"
+                      fill="none" stroke="#cbd5e0" stroke-width="10"/>
+
+                <!-- South West-East Road -->
+                <path d="M0,385 L85,352 L465,352"
+                      fill="none" stroke="#4a5568" stroke-width="14"/>
+                <path d="M0,385 L85,352 L465,352"
+                      fill="none" stroke="#cbd5e0" stroke-width="10"/>
+
+                <!-- Road to A -->
+                <path d="M98,352 Q80,315 78,280"
+                      fill="none" stroke="#4a5568" stroke-width="12"/>
+                <path d="M98,352 Q80,315 78,280"
+                      fill="none" stroke="#cbd5e0" stroke-width="8"/>
+
+                <!-- Lay-by at H -->
+                <path d="M335,352 L335,372 L400,372 L400,352"
+                      fill="#cbd5e0" stroke="#4a5568" stroke-width="2"/>
+
+                <!-- Bridge -->
+                <rect x="455" y="255" width="20" height="42" fill="#a0aec0" stroke="#2d3748" stroke-width="2"/>
+                <line x1="450" y1="250" x2="455" y2="255" stroke="#2d3748" stroke-width="2"/>
+                <line x1="480" y1="250" x2="475" y2="255" stroke="#2d3748" stroke-width="2"/>
+                <line x1="450" y1="302" x2="455" y2="297" stroke="#2d3748" stroke-width="2"/>
+                <line x1="480" y1="302" x2="475" y2="297" stroke="#2d3748" stroke-width="2"/>
+
+                <!-- Boat House -->
+                <rect x="492" y="210" width="64" height="36" fill="#9c4221" stroke="#2d3748" stroke-width="2"/>
+                <text x="524" y="226" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">Boat</text>
+                <text x="524" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">House</text>
+
+                <!-- Enclosure F -->
+                <rect x="595" y="128" width="105" height="132" fill="#fefcbf" stroke="#2d3748" stroke-width="2"/>
+
+                <!-- Decorative Trees -->
+                <g fill="#38a169" stroke="#22543d" stroke-width="1.5">
+                    <circle cx="30" cy="88" r="18"/><circle cx="62" cy="95" r="16"/><circle cx="95" cy="112" r="15"/>
+                    <circle cx="200" cy="126" r="20"/><circle cx="235" cy="128" r="16"/><circle cx="170" cy="145" r="15"/>
+                    <circle cx="405" cy="240" r="18"/><circle cx="375" cy="248" r="14"/>
+                    <circle cx="18" cy="245" r="22"/><circle cx="20" cy="285" r="20"/><circle cx="25" cy="325" r="22"/>
+                    <circle cx="165" cy="395" r="22"/><circle cx="205" cy="398" r="20"/><circle cx="245" cy="395" r="22"/>
+                </g>
+
+                <!-- Labeled Markers A - H -->
+                ${[
+                    { id: "A", x: 64, y: 245, color: "#c53030" },
+                    { id: "B", x: 198, y: 198, color: "#c53030" },
+                    { id: "C", x: 238, y: 188, color: "#c53030" },
+                    { id: "D", x: 508, y: 158, color: "#2b6cb0" },
+                    { id: "E", x: 554, y: 66, color: "#c53030" },
+                    { id: "F", x: 668, y: 185, color: "#2b6cb0" },
+                    { id: "G", x: 412, y: 312, color: "#2b6cb0" },
+                    { id: "H", x: 352, y: 382, color: "#2b6cb0" }
+                ].map(m => `
+                    <g transform="translate(${m.x}, ${m.y})">
+                        <rect x="0" y="0" width="30" height="30" rx="5" fill="#ffffff" stroke="${m.color}" stroke-width="2.5"/>
+                        <text x="15" y="21" text-anchor="middle" font-size="18" font-weight="bold" fill="#111">${m.id}</text>
+                    </g>
+                `).join("")}
+            </svg>
+            `;
+        }
+
+        /* --- Audio Player Controls --- */
+        function setupListeningAudio(filename) {
+            const audio = document.getElementById("main-audio");
+            const badge = document.getElementById("audio-filename-badge");
+            const statusMsg = document.getElementById("audio-status-msg");
+            const playBtn = document.getElementById("audio-play-btn");
+
+            badge.textContent = filename;
+            statusMsg.textContent = "";
+            playBtn.textContent = "▶ Play";
+            document.getElementById("audio-progress").value = 0;
+            document.getElementById("audio-current-time").textContent = "00:00";
+            document.getElementById("audio-duration").textContent = "00:00";
+
+            audio.src = filename;
+            audio.onerror = () => {
+                statusMsg.textContent = `(Place "${filename}" in same folder or click Load MP3)`;
+            };
+            audio.onloadedmetadata = () => {
+                statusMsg.textContent = "✓ Ready";
+                document.getElementById("audio-duration").textContent = formatTime(audio.duration);
+            };
+            audio.ontimeupdate = () => {
+                if (audio.duration) {
+                    const pct = (audio.currentTime / audio.duration) * 100;
+                    document.getElementById("audio-progress").value = pct;
+                    document.getElementById("audio-current-time").textContent = formatTime(audio.currentTime);
+                }
+            };
+            audio.onended = () => {
+                playBtn.textContent = "▶ Play";
+            };
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById("main-audio");
+            const playBtn = document.getElementById("audio-play-btn");
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.textContent = "⏸ Pause";
+                }).catch(() => {
+                    document.getElementById("audio-status-msg").textContent = "⚠️ Audio file not found locally. Use 'Load MP3'.";
+                });
+            } else {
+                audio.pause();
+                playBtn.textContent = "▶ Play";
+            }
+        }
+
+        function seekAudio(val) {
+            const audio = document.getElementById("main-audio");
+            if (audio.duration) {
+                audio.currentTime = (val / 100) * audio.duration;
+            }
+        }
+
+        function loadCustomAudio(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const audio = document.getElementById("main-audio");
+            audio.src = url;
+            document.getElementById("audio-filename-badge").textContent = file.name;
+            document.getElementById("audio-status-msg").textContent = "✓ Loaded custom file";
+            document.getElementById("audio-play-btn").textContent = "▶ Play";
+        }
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return "00:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        /* ==========================================================================
+           6. READING MODULE RENDERER (27 QUESTIONS)
+           ========================================================================== */
+        function switchReadingPart(partNum) {
+            state.readingPart = partNum;
+            const pData = READING_DATA.parts[partNum];
+
+            document.getElementById("current-part-label").textContent = pData.label;
+            document.getElementById("instruction-banner-text").textContent = pData.banner;
+
+            const switcher = document.getElementById("part-quick-switcher");
+            switcher.innerHTML = [1, 2].map(p => `
+                <button class="header-btn" style="${p === partNum ? 'background:#2b5a84; border-color:#2b5a84;' : ''}" onclick="switchReadingPart(${p})">
+                    Passage ${p}
+                </button>
+            `).join("");
+
+            const container = document.getElementById("main-test-container");
+            const isReview = state.reviewMode.reading;
+
+            const passageHTML = `
+                <div class="pane left-pane" id="reading-passage-pane">
+                    <h1 class="reading-title">${pData.title}</h1>
+                    ${pData.paragraphs.map(p => `
+                        <p class="passage-paragraph"><span class="para-letter">${p.letter}.</span> ${p.text}</p>
+                    `).join("")}
+                </div>
+            `;
+
+            let questionsHTML = "";
+            if (partNum === 1) {
+                questionsHTML = `
+                    <div class="pane right-pane" id="reading-question-pane">
+                        <!-- Questions 1-6: Matching Headings -->
+                        <div class="instruction-box">
+                            <h3>Questions 1–6</h3>
+                            <p>Reading Passage 1 has SEVEN sections, <strong>A–G</strong>.</p>
+                            <p>Choose the correct heading for sections <strong>A–F</strong> from the list of headings below.</p>
+                            <p>Select the correct number, <strong>i–viii</strong>.</p>
+                        </div>
+
+                        <div class="matching-features-box">
+                            <div class="matching-features-title">List of Headings</div>
+                            <div class="matching-features-content">
+                                ${READING_DATA.headingsList.map(h => `<div><strong>${h.num}.</strong> ${h.text}</div>`).join("")}
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 28px;">
+                            ${READING_DATA.p1Headings.map(item => {
+                                const val = state.answers.reading[item.q] || "";
+                                const keyVal = READING_DATA.key[item.q][0];
+                                return `
+                                    <div class="heading-select-row">
+                                        <div><span class="q-num-pill">${item.q}</span> <strong>${item.section}</strong></div>
+                                        <div>
+                                            <select class="q-select" ${isReview ? "disabled" : ""} onchange="onReadingSelect(${item.q}, this.value)">
+                                                <option value="">-- Choose --</option>
+                                                ${READING_DATA.headingsList.map(h => `
+                                                    <option value="${h.num}" ${val === h.num ? "selected" : ""}>${h.num}</option>
+                                                `).join("")}
+                                            </select>
+                                            ${isReview ? `<span class="${val === keyVal ? 'review-badge-correct' : 'review-badge-wrong'}">${val === keyVal ? '✓' : 'Key: ' + keyVal}</span>` : ""}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        <!-- Questions 7-8 & 9-10: Choose TWO letters -->
+                        <div class="instruction-box">
+                            <h3>Questions 7–10</h3>
+                            <p>Choose <strong>TWO</strong> letters, <strong>A–E</strong> for each question pair.</p>
+                        </div>
+                        ${READING_DATA.p1Multi2.map(group => renderMulti2MCQ("reading", group)).join("")}
+
+                        <!-- Questions 11-13: Sentence Completion -->
+                        <div class="instruction-box">
+                            <h3>Questions 11–13</h3>
+                            <p>Complete the sentences below.</p>
+                            <p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+                        </div>
+                        <div class="form-content" style="line-height: 2.4;">
+                            <div><strong>11.</strong> An outbreak of plague in ${renderReadingInput(11)} prompted the publication of a coherent preventative strategy.</div>
+                            <div><strong>12.</strong> Provincial governors were ordered to burn the ${renderReadingInput(12)} and possessions of plague victims.</div>
+                            <div><strong>13.</strong> Correspondence was held over a ${renderReadingInput(13)} prior to copying it.</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                questionsHTML = `
+                    <div class="pane right-pane" id="reading-question-pane">
+                        <!-- Questions 14-19: YES / NO / NOT GIVEN -->
+                        <div class="instruction-box">
+                            <h3>Questions 14–19</h3>
+                            <p>Do the following statements agree with the views of the writer in Reading Passage 2?</p>
+                            <p><strong>YES</strong> if the statement agrees with the claims of the writer<br>
+                               <strong>NO</strong> if the statement contradicts the claims of the writer<br>
+                               <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+                        </div>
+                        <div style="margin-bottom: 28px;">
+                            ${READING_DATA.p2YNNG.map(item => {
+                                const val = state.answers.reading[item.q] || "";
+                                const keyVal = READING_DATA.key[item.q][0];
+                                return `
+                                    <div class="ynng-row">
+                                        <div><span class="q-num-pill">${item.q}</span> ${item.text}
+                                            ${isReview ? `<span class="${val === keyVal ? 'review-badge-correct' : 'review-badge-wrong'}">${val === keyVal ? '✓' : 'Key: ' + keyVal}</span>` : ""}
+                                        </div>
+                                        <div class="ynng-options">
+                                            ${["YES", "NO", "NOT GIVEN"].map(opt => `
+                                                <button class="option-box ${val === opt ? 'active' : ''}" onclick="onReadingSelect(${item.q}, '${opt}')">${opt}</button>
+                                            `).join("")}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        <!-- Questions 20-23: Multiple Choice -->
+                        <div class="instruction-box">
+                            <h3>Questions 20–23</h3>
+                            <p>Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>.</p>
+                        </div>
+                        ${READING_DATA.p2MCQ.map(item => renderSingleMCQ("reading", item)).join("")}
+
+                        <!-- Questions 24-27: Summary Completion -->
+                        <div class="instruction-box">
+                            <h3>Questions 24–27</h3>
+                            <p>Complete the summary using the list of words/phrases, <strong>A–H</strong>, below.</p>
+                        </div>
+                        <div class="matching-features-box">
+                            <div class="matching-features-title">List of Words / Phrases (A–H)</div>
+                            <div class="matching-features-content" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:6px;">
+                                ${Object.entries(READING_DATA.summaryWordList).map(([k, v]) => `<div><strong>${k}</strong> &nbsp; ${v}</div>`).join("")}
+                            </div>
+                        </div>
+                        <div class="form-content" style="line-height: 2.3;">
+                            <h3 class="form-heading">Controversy about Climate Science</h3>
+                            <p style="margin:0;">
+                                The revelation, in 2009, that scientists at the CRU had presented inaccurate information and concealed some of their
+                                ${renderReadingSummarySelect(24)} had a serious effect on their reputation. In order to address the problem, the scientists should turn to experts in
+                                ${renderReadingSummarySelect(25)} .
+                                Leslie Gaines-Ross has published
+                                ${renderReadingSummarySelect(26)} based on studies of crisis management in commercial and public-sector organisations. Amongst other things, Gaines-Ross suggests that climate scientists should confront their
+                                ${renderReadingSummarySelect(27)} .
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = passageHTML + questionsHTML;
+            renderFooterReading();
+        }
+
+        function renderReadingInput(qNum) {
+            const val = state.answers.reading[qNum] || "";
+            const isReview = state.reviewMode.reading;
+            let reviewHTML = "";
+            if (isReview) {
+                const ok = checkReadingSingle(qNum);
+                const keyStr = READING_DATA.key[qNum][0];
+                reviewHTML = ok
+                    ? `<span class="review-badge-correct">✓</span>`
+                    : `<span class="review-badge-wrong">✗ Key: ${keyStr}</span>`;
+            }
+            return `
+                <span class="ielts-input-wrapper">
+                    <span class="q-number-badge">${qNum}</span>
+                    <input type="text" class="ielts-input" value="${escapeHtml(val)}"
+                        ${isReview ? "disabled" : ""}
+                        oninput="onReadingInput(${qNum}, this.value)">
+                </span>${reviewHTML}
+            `;
+        }
+
+        function renderReadingSummarySelect(qNum) {
+            const val = state.answers.reading[qNum] || "";
+            const isReview = state.reviewMode.reading;
+            const keyVal = READING_DATA.key[qNum][0];
+            let reviewHTML = "";
+            if (isReview) {
+                reviewHTML = val === keyVal
+                    ? `<span class="review-badge-correct">✓</span>`
+                    : `<span class="review-badge-wrong">✗ Key: ${keyVal}</span>`;
+            }
+            return `
+                <span style="display:inline-flex; align-items:center; margin:0 4px;">
+                    <span class="q-num-pill">${qNum}</span>
+                    <select class="q-select" ${isReview ? "disabled" : ""} onchange="onReadingSelect(${qNum}, this.value)">
+                        <option value="">A–H</option>
+                        ${Object.entries(READING_DATA.summaryWordList).map(([k, v]) => `
+                            <option value="${k}" ${val === k ? "selected" : ""}>${k} (${v})</option>
+                        `).join("")}
+                    </select>
+                </span>${reviewHTML}
+            `;
+        }
+
+        function onReadingInput(qNum, val) {
+            state.answers.reading[qNum] = val;
+            updateFooterDots();
+        }
+
+        function onReadingSelect(qNum, val) {
+            if (state.reviewMode.reading) return;
+            state.answers.reading[qNum] = val;
+            switchReadingPart(state.readingPart);
+        }
+
+        /* ==========================================================================
+           7. SHARED MCQ RENDERERS (SINGLE & CHOOSE TWO)
+           ========================================================================== */
+        function renderSingleMCQ(mod, item) {
+            const isReview = state.reviewMode[mod];
+            const userVal = state.answers[mod][item.q] || "";
+            const keyVal = (mod === "listening" ? LISTENING_DATA.key[item.q][0] : READING_DATA.key[item.q][0]);
+
+            return `
+                <div class="q-mcq-full-row">
+                    <div class="question-title">
+                        <span class="q-num-pill">${item.q}</span> ${item.text}
+                        ${isReview ? `<span class="${userVal === keyVal ? 'review-badge-correct' : 'review-badge-wrong'}">${userVal === keyVal ? '✓' : 'Key: ' + keyVal}</span>` : ""}
+                    </div>
+                    <div class="options-list">
+                        ${Object.entries(item.options).map(([letter, text]) => `
+                            <div class="option-item ${userVal === letter ? 'active' : ''}" onclick="selectSingleMCQ('${mod}', ${item.q}, '${letter}')">
+                                <span class="opt-letter">${letter}</span>
+                                <span>${text}</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSingleMCQ(mod, qNum, letter) {
+            if (state.reviewMode[mod]) return;
+            state.answers[mod][qNum] = letter;
+            if (mod === "listening") switchListeningPart(state.listeningPart);
+            else switchReadingPart(state.readingPart);
+        }
+
+        function renderMulti2MCQ(mod, group) {
+            const isReview = state.reviewMode[mod];
+            const keyKey = `${group.qs[0]}_${group.qs[1]}`;
+            const selectedArr = state.answers[mod][keyKey] || [];
+            const keyArr = (mod === "listening" ? LISTENING_DATA.key[keyKey] : READING_DATA.key[keyKey]);
+
+            let reviewHTML = "";
+            if (isReview) {
+                const sortedUser = [...selectedArr].sort().join(", ");
+                const sortedKey = [...keyArr].sort().join(", ");
+                const isPerfect = sortedUser === sortedKey;
+                reviewHTML = `<span class="${isPerfect ? 'review-badge-correct' : 'review-badge-wrong'}">Key: ${sortedKey}</span>`;
+            }
+
+            return `
+                <div class="q-mcq-full-row">
+                    <div class="question-title">
+                        <span class="q-num-pill">${group.qs[0]}–${group.qs[1]}</span> ${group.prompt}
+                        ${reviewHTML}
+                    </div>
+                    <div class="options-list">
+                        ${Object.entries(group.options).map(([letter, text]) => {
+                            const isChecked = selectedArr.includes(letter);
+                            return `
+                                <div class="option-item ${isChecked ? 'active' : ''}" onclick="toggleMulti2MCQ('${mod}', '${keyKey}', '${letter}')">
+                                    <span class="opt-letter">${letter}</span>
+                                    <span>${text}</span>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleMulti2MCQ(mod, keyKey, letter) {
+            if (state.reviewMode[mod]) return;
+            let arr = state.answers[mod][keyKey] || [];
+            if (arr.includes(letter)) {
+                arr = arr.filter(x => x !== letter);
+            } else {
+                if (arr.length >= 2) {
+                    arr.shift(); // keep max 2 selections
+                }
+                arr.push(letter);
+            }
+            state.answers[mod][keyKey] = arr;
+            if (mod === "listening") switchListeningPart(state.listeningPart);
+            else switchReadingPart(state.readingPart);
+        }
+
+        /* ==========================================================================
+           8. WRITING MODULE RENDERER & BAR CHART SVG
+           ========================================================================== */
+        function switchWritingTask(taskNum) {
+            // Save previous task text if coming from writing
+            const existingArea = document.getElementById("writing-area");
+            if (existingArea && state.currentModule === "writing") {
+                state.answers.writing[state.writingTask] = existingArea.value;
+            }
+
+            state.writingTask = taskNum;
+            const wData = WRITING_DATA[taskNum];
+
+            document.getElementById("current-part-label").textContent = wData.label;
+            document.getElementById("instruction-banner-text").textContent = wData.banner;
+
+            const switcher = document.getElementById("part-quick-switcher");
+            switcher.innerHTML = [1, 2].map(t => `
+                <button class="header-btn" style="${t === taskNum ? 'background:#2b5a84; border-color:#2b5a84;' : ''}" onclick="switchWritingTask(${t})">
+                    Task ${t}
+                </button>
+            `).join("");
+
+            const container = document.getElementById("main-test-container");
+            const chartHTML = taskNum === 1 ? `
+                <div style="margin-top:20px; padding:16px; border:1px solid #cbd5e0; border-radius:6px; background:#fff;">
+                    ${renderGraduateChartSVG()}
+                </div>
+            ` : "";
+
+            container.innerHTML = `
+                <div class="pane left-pane">
+                    <div class="instruction-box">
+                        <h3>Writing ${wData.label}</h3>
+                        <p>${wData.banner}</p>
+                    </div>
+                    <p style="line-height:1.65; font-weight:600; text-align:justify;">${wData.prompt}</p>
+                    ${chartHTML}
+                </div>
+                <div class="pane right-pane" style="padding:20px;">
+                    <textarea id="writing-area" placeholder="Type your response for ${wData.label} here..." oninput="onWritingInput(this.value)">${escapeHtml(state.answers.writing[taskNum])}</textarea>
+                </div>
+            `;
+
+            renderFooterWriting();
+            updateWordCount();
+        }
+
+        function onWritingInput(val) {
+            state.answers.writing[state.writingTask] = val;
+            updateWordCount();
+        }
+
+        function updateWordCount() {
+            const text = state.answers.writing[state.writingTask] || "";
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const minTarget = WRITING_DATA[state.writingTask].minWords;
+            const color = words >= minTarget ? "#2f855a" : "#1a202c";
+            document.getElementById("footer-extra-info").innerHTML = `Word count: <strong style="color:${color}; font-size:1rem;">${words}</strong> / ${minTarget} min`;
+        }
+
+        function renderGraduateChartSVG() {
+            const data = [
+                { label: "Jan 08", men: 10, women: 8 },
+                { label: "April 08", men: 8, women: 6 },
+                { label: "July 08", men: 8, women: 6 },
+                { label: "Oct 08", men: 16, women: 11 },
+                { label: "Jan 09", men: 12, women: 9 },
+                { label: "April 09", men: 12, women: 6 },
+                { label: "July 09", men: 11, women: 10 },
+                { label: "Oct 09", men: 22, women: 14 }
+            ];
+            // Y axis goes from 5% (y=260) to 25% (y=40) -> 220px for 20% -> 11px per 1%
+            const yBase = 260;
+            const pxPerPct = 11;
+
+            return `
+            <svg viewBox="0 0 640 310" style="width:100%; height:auto; font-family:Arial, sans-serif;">
+                <text x="320" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a202c">Graduate unemployment by gender, 2008 and 2009</text>
+
+                <!-- Legend -->
+                <rect x="95" y="45" width="14" height="14" fill="#63b3ed"/>
+                <text x="115" y="57" font-size="13" fill="#2d3748">Men</text>
+                <rect x="95" y="67" width="14" height="14" fill="#686868"/>
+                <text x="115" y="79" font-size="13" fill="#2d3748">Women</text>
+
+                <!-- Plot Border & Gridlines -->
+                <rect x="65" y="40" width="550" height="220" fill="none" stroke="#718096" stroke-width="1"/>
+                ${[5, 10, 15, 20, 25].map(pct => {
+                    const y = yBase - (pct - 5) * pxPerPct;
+                    return `
+                        <line x1="65" y1="${y}" x2="615" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                        <text x="58" y="${y + 4}" text-anchor="end" font-size="12" fill="#2d3748">${pct}%</text>
+                    `;
+                }).join("")}
+
+                <!-- Grouped Bars -->
+                ${data.map((d, idx) => {
+                    const groupX = 82 + idx * 67;
+                    const menH = (d.men - 5) * pxPerPct;
+                    const womenH = (d.women - 5) * pxPerPct;
+                    return `
+                        <g>
+                            <rect x="${groupX}" y="${yBase - menH}" width="22" height="${menH}" fill="#63b3ed"/>
+                            <rect x="${groupX + 24}" y="${yBase - womenH}" width="22" height="${womenH}" fill="#686868"/>
+                            <text x="${groupX + 23}" y="280" text-anchor="middle" font-size="12" fill="#1a202c">${d.label}</text>
+                        </g>
+                    `;
+                }).join("")}
+            </svg>
+            `;
+        }
+
+        /* ==========================================================================
+           9. FOOTER DOTS & NAVIGATION
+           ========================================================================== */
+        function renderFooterListening() {
+            const navBar = document.getElementById("footer-nav-bar");
+            document.getElementById("footer-extra-info").innerHTML = "";
+            document.getElementById("finish-btn").textContent = state.reviewMode.listening ? "VIEW SCORE" : "FINISH TEST";
+
+            const parts = [
+                { p: 1, start: 1, end: 10 },
+                { p: 2, start: 11, end: 20 },
+                { p: 3, start: 21, end: 30 }
+            ];
+
+            navBar.innerHTML = parts.map(pt => {
+                let dots = "";
+                for (let q = pt.start; q <= pt.end; q++) {
+                    dots += `<div class="dot" id="dot-l-${q}" onclick="jumpToListeningQ(${pt.p}, ${q})">${q}</div>`;
+                }
+                return `
+                    <div class="part-group">
+                        <span class="part-label">Part ${pt.p}</span>
+                        <div class="dots-container">${dots}</div>
+                    </div>
+                `;
+            }).join("");
+
+            updateFooterDots();
+        }
+
+        function jumpToListeningQ(partNum, qNum) {
+            if (state.listeningPart !== partNum) {
+                switchListeningPart(partNum);
+            }
+            const el = document.getElementById(`l-input-${qNum}`);
+            if (el) el.focus();
+        }
+
+        function renderFooterReading() {
+            const navBar = document.getElementById("footer-nav-bar");
+            document.getElementById("footer-extra-info").innerHTML = "";
+            document.getElementById("finish-btn").textContent = state.reviewMode.reading ? "VIEW SCORE" : "FINISH TEST";
+
+            const parts = [
+                { p: 1, start: 1, end: 13 },
+                { p: 2, start: 14, end: 27 }
+            ];
+
+            navBar.innerHTML = parts.map(pt => {
+                let dots = "";
+                for (let q = pt.start; q <= pt.end; q++) {
+                    dots += `<div class="dot" id="dot-r-${q}" onclick="jumpToReadingQ(${pt.p})">${q}</div>`;
+                }
+                return `
+                    <div class="part-group">
+                        <span class="part-label">Part ${pt.p}</span>
+                        <div class="dots-container">${dots}</div>
+                    </div>
+                `;
+            }).join("");
+
+            updateFooterDots();
+        }
+
+        function jumpToReadingQ(partNum) {
+            if (state.readingPart !== partNum) {
+                switchReadingPart(partNum);
+            }
+        }
+
+        function renderFooterWriting() {
+            const navBar = document.getElementById("footer-nav-bar");
+            document.getElementById("finish-btn").textContent = "SUBMIT WRITING";
+            navBar.innerHTML = `
+                <button class="writing-task-nav-btn ${state.writingTask === 1 ? 'active' : ''}" onclick="switchWritingTask(1)">Part 1 (Task 1)</button>
+                <button class="writing-task-nav-btn ${state.writingTask === 2 ? 'active' : ''}" onclick="switchWritingTask(2)">Part 2 (Task 2)</button>
+            `;
+        }
+
+        function updateFooterDots() {
+            if (state.currentModule === "listening") {
+                const isReview = state.reviewMode.listening;
+                for (let q = 1; q <= 30; q++) {
+                    const dot = document.getElementById(`dot-l-${q}`);
+                    if (!dot) continue;
+                    dot.classList.remove("answered", "dot-correct", "dot-wrong");
+
+                    const answered = isListeningAnswered(q);
+                    if (isReview) {
+                        const ok = checkListeningSingle(q);
+                        dot.classList.add(ok ? "dot-correct" : "dot-wrong");
+                    } else if (answered) {
+                        dot.classList.add("answered");
+                    }
+                }
+            } else if (state.currentModule === "reading") {
+                const isReview = state.reviewMode.reading;
+                for (let q = 1; q <= 27; q++) {
+                    const dot = document.getElementById(`dot-r-${q}`);
+                    if (!dot) continue;
+                    dot.classList.remove("answered", "dot-correct", "dot-wrong");
+
+                    const answered = isReadingAnswered(q);
+                    if (isReview) {
+                        const ok = checkReadingSingle(q);
+                        dot.classList.add(ok ? "dot-correct" : "dot-wrong");
+                    } else if (answered) {
+                        dot.classList.add("answered");
+                    }
+                }
+            }
+        }
+
+        /* ==========================================================================
+           10. GRADING & ANSWER CHECKING
+           ========================================================================== */
+        function normalizeStr(s) {
+            return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function isListeningAnswered(q) {
+            const a = state.answers.listening;
+            if (q === 25 || q === 26) return (a["25_26"] || []).length >= (q === 25 ? 1 : 2);
+            if (q === 27 || q === 28) return (a["27_28"] || []).length >= (q === 27 ? 1 : 2);
+            if (q === 29 || q === 30) return (a["29_30"] || []).length >= (q === 29 ? 1 : 2);
+            return Boolean(a[q] && String(a[q]).trim() !== "");
+        }
+
+        function checkListeningSingle(q) {
+            const a = state.answers.listening;
+            if (q === 25 || q === 26) {
+                const arr = a["25_26"] || [];
+                const idx = q - 25;
+                if (!arr[idx]) return false;
+                return LISTENING_DATA.key["25_26"].includes(arr[idx]);
+            }
+            if (q === 27 || q === 28) {
+                const arr = a["27_28"] || [];
+                const idx = q - 27;
+                if (!arr[idx]) return false;
+                return LISTENING_DATA.key["27_28"].includes(arr[idx]);
+            }
+            if (q === 29 || q === 30) {
+                const arr = a["29_30"] || [];
+                const idx = q - 29;
+                if (!arr[idx]) return false;
+                return LISTENING_DATA.key["29_30"].includes(arr[idx]);
+            }
+            const user = normalizeStr(a[q]);
+            return LISTENING_DATA.key[q].some(k => normalizeStr(k) === user);
+        }
+
+        function isReadingAnswered(q) {
+            const a = state.answers.reading;
+            if (q === 7 || q === 8) return (a["7_8"] || []).length >= (q === 7 ? 1 : 2);
+            if (q === 9 || q === 10) return (a["9_10"] || []).length >= (q === 9 ? 1 : 2);
+            return Boolean(a[q] && String(a[q]).trim() !== "");
+        }
+
+        function checkReadingSingle(q) {
+            const a = state.answers.reading;
+            if (q === 7 || q === 8) {
+                const arr = a["7_8"] || [];
+                const idx = q - 7;
+                if (!arr[idx]) return false;
+                return READING_DATA.key["7_8"].includes(arr[idx]);
+            }
+            if (q === 9 || q === 10) {
+                const arr = a["9_10"] || [];
+                const idx = q - 9;
+                if (!arr[idx]) return false;
+                return READING_DATA.key["9_10"].includes(arr[idx]);
+            }
+            const user = normalizeStr(a[q]);
+            return READING_DATA.key[q].some(k => normalizeStr(k) === user);
+        }
+
+        function estimateBand(score, maxScore) {
+            const ratio = score / maxScore;
+            if (ratio >= 0.96) return "9.0";
+            if (ratio >= 0.90) return "8.5";
+            if (ratio >= 0.85) return "8.0";
+            if (ratio >= 0.78) return "7.5";
+            if (ratio >= 0.70) return "7.0";
+            if (ratio >= 0.62) return "6.5";
+            if (ratio >= 0.55) return "6.0";
+            if (ratio >= 0.45) return "5.5";
+            if (ratio >= 0.35) return "5.0";
+            if (ratio >= 0.25) return "4.5";
+            return "4.0";
+        }
+
+        function handleFinishClick() {
+            const mod = state.currentModule;
+            if (mod === "listening") {
+                state.reviewMode.listening = true;
+                switchListeningPart(state.listeningPart);
+                showScoreModal("listening", 30);
+            } else if (mod === "reading") {
+                state.reviewMode.reading = true;
+                switchReadingPart(state.readingPart);
+                showScoreModal("reading", 27);
+            } else if (mod === "writing") {
+                showWritingSummaryModal();
+            }
+        }
+
+        function showScoreModal(mod, total) {
+            let correctCount = 0;
+            let rowsHTML = "";
+
+            for (let q = 1; q <= total; q++) {
+                const ok = mod === "listening" ? checkListeningSingle(q) : checkReadingSingle(q);
+                if (ok) correctCount++;
+
+                let userDisplay = "";
+                let keyDisplay = "";
+
+                if (mod === "listening") {
+                    if (q === 25 || q === 26) {
+                        userDisplay = (state.answers.listening["25_26"] || [])[q - 25] || "(Blank)";
+                        keyDisplay = "B / E";
+                    } else if (q === 27 || q === 28) {
+                        userDisplay = (state.answers.listening["27_28"] || [])[q - 27] || "(Blank)";
+                        keyDisplay = "C / D";
+                    } else if (q === 29 || q === 30) {
+                        userDisplay = (state.answers.listening["29_30"] || [])[q - 29] || "(Blank)";
+                        keyDisplay = "B / D";
+                    } else {
+                        userDisplay = state.answers.listening[q] || "(Blank)";
+                        keyDisplay = LISTENING_DATA.key[q].join(" / ");
+                    }
+                } else {
+                    if (q === 7 || q === 8) {
+                        userDisplay = (state.answers.reading["7_8"] || [])[q - 7] || "(Blank)";
+                        keyDisplay = "B / D";
+                    } else if (q === 9 || q === 10) {
+                        userDisplay = (state.answers.reading["9_10"] || [])[q - 9] || "(Blank)";
+                        keyDisplay = "A / E";
+                    } else {
+                        userDisplay = state.answers.reading[q] || "(Blank)";
+                        keyDisplay = READING_DATA.key[q].join(" / ");
+                    }
+                }
+
+                rowsHTML += `
+                    <tr style="background:${ok ? '#f0fff4' : '#fff5f5'};">
+                        <td><strong>Q${q}</strong></td>
+                        <td>${escapeHtml(userDisplay)}</td>
+                        <td><strong>${escapeHtml(keyDisplay)}</strong></td>
+                        <td style="font-weight:bold; color:${ok ? '#2f855a' : '#c53030'};">${ok ? '✓ Correct' : '✗ Wrong'}</td>
+                    </tr>
+                `;
+            }
+
+            const band = estimateBand(correctCount, total);
+            const title = mod === "listening" ? "IELTS Listening Result" : "IELTS Reading Result";
+
+            document.getElementById("result-modal-content").innerHTML = `
+                <h2 style="color:#2b5a84; margin-top:0;">${title}</h2>
+                <div style="display:flex; gap:16px; margin-bottom:20px;">
+                    <div style="flex:1; background:#ebf8ff; border:1px solid #90cdf4; padding:15px; border-radius:6px; text-align:center;">
+                        <div style="font-size:0.85rem; color:#2b6cb0; font-weight:700;">RAW SCORE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#1a365d;">${correctCount} / ${total}</div>
+                    </div>
+                    <div style="flex:1; background:#f0fff4; border:1px solid #9ae6b4; padding:15px; border-radius:6px; text-align:center;">
+                        <div style="font-size:0.85rem; color:#276749; font-weight:700;">ESTIMATED BAND</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#22543d;">${band}</div>
+                    </div>
+                </div>
+                <div style="max-height:300px; overflow-y:auto; border:1px solid #cbd5e0;">
+                    <table class="result-table" style="margin-top:0;">
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Your Answer</th>
+                                <th>Correct Key</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHTML}</tbody>
+                    </table>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:20px; justify-content:flex-end;">
+                    <button onclick="closeResultModal()" style="background:#2b5a84; color:white; border:none; padding:10px 20px; border-radius:4px; font-weight:bold; cursor:pointer;">
+                        Review Answers on Screen
+                    </button>
+                </div>
+            `;
+
+            document.getElementById("result-modal").style.display = "flex";
+        }
+
+        function showWritingSummaryModal() {
+            const t1 = state.answers.writing[1] || "";
+            const t2 = state.answers.writing[2] || "";
+            const w1 = t1.trim() ? t1.trim().split(/\s+/).length : 0;
+            const w2 = t2.trim() ? t2.trim().split(/\s+/).length : 0;
+
+            document.getElementById("result-modal-content").innerHTML = `
+                <h2 style="color:#2b5a84; margin-top:0;">IELTS Writing Submission Summary</h2>
+                <div style="margin-bottom:16px;">
+                    <div style="font-weight:700; margin-bottom:6px;">Task 1 Response (Word Count: <span style="color:${w1 >= 150 ? '#2f855a' : '#c53030'}">${w1}</span> / 150 min)</div>
+                    <div style="background:#f8fafc; border:1px solid #cbd5e0; padding:12px; border-radius:4px; max-height:140px; overflow-y:auto; white-space:pre-wrap; font-size:0.9rem;">${escapeHtml(t1) || "<em>No response entered.</em>"}</div>
+                </div>
+                <div style="margin-bottom:20px;">
+                    <div style="font-weight:700; margin-bottom:6px;">Task 2 Response (Word Count: <span style="color:${w2 >= 250 ? '#2f855a' : '#c53030'}">${w2}</span> / 250 min)</div>
+                    <div style="background:#f8fafc; border:1px solid #cbd5e0; padding:12px; border-radius:4px; max-height:160px; overflow-y:auto; white-space:pre-wrap; font-size:0.9rem;">${escapeHtml(t2) || "<em>No response entered.</em>"}</div>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button onclick="downloadWritingTxt()" style="background:#38a169; color:white; border:none; padding:10px 18px; border-radius:4px; font-weight:bold; cursor:pointer;">
+                        💾 Download .TXT
+                    </button>
+                    <button onclick="closeResultModal()" style="background:#2b5a84; color:white; border:none; padding:10px 18px; border-radius:4px; font-weight:bold; cursor:pointer;">
+                        Back to Editor
+                    </button>
+                </div>
+            `;
+
+            document.getElementById("result-modal").style.display = "flex";
+        }
+
+        function downloadWritingTxt() {
+            const t1 = state.answers.writing[1] || "";
+            const t2 = state.answers.writing[2] || "";
+            const content = `IELTS WRITING TEST - Candidate: Ielts Genius\n===========================================\n\nTASK 1:\n${t1}\n\n===========================================\n\nTASK 2:\n${t2}\n`;
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "IELTS_Writing_IeltsGenius.txt";
+            a.click();
+        }
+
+        function closeResultModal() {
+            document.getElementById("result-modal").style.display = "none";
+        }
+
+        /* ==========================================================================
+           11. ACCESSIBILITY (FONT SIZE, THEMES, RESET, HIGHLIGHT)
+           ========================================================================== */
+        function setFontSize(px) {
+            document.documentElement.style.setProperty("--test-font-size", px + "px");
+            document.querySelectorAll(".font-controls button").forEach(b => b.classList.remove("active"));
+            if (px === 14) document.getElementById("font-small").classList.add("active");
+            if (px === 16) document.getElementById("font-medium").classList.add("active");
+            if (px === 20) document.getElementById("font-large").classList.add("active");
+        }
+
+        function setTheme(theme) {
+            document.body.classList.remove("theme-sepia", "theme-dark");
+            if (theme === "sepia") document.body.classList.add("theme-sepia");
+            if (theme === "dark") document.body.classList.add("theme-dark");
+        }
+
+        function resetCurrentModule() {
+            const mod = state.currentModule;
+            if (mod === "listening") {
+                state.answers.listening = {};
+                state.reviewMode.listening = false;
+                state.timers.listening = 30 * 60;
+                switchListeningPart(1);
+            } else if (mod === "reading") {
+                state.answers.reading = {};
+                state.reviewMode.reading = false;
+                state.timers.reading = 60 * 60;
+                switchReadingPart(1);
+            } else if (mod === "writing") {
+                state.answers.writing = { 1: "", 2: "" };
+                state.timers.writing = 60 * 60;
+                switchWritingTask(1);
+            }
+            updateTimerDisplay();
+        }
+
+        /* --- Text Highlighting Context Menu --- */
+        let savedRange = null;
+        let clickedHighlightSpan = null;
+
+        document.addEventListener("contextmenu", function (e) {
+            const sel = window.getSelection();
+            const menu = document.getElementById("highlight-menu");
+            clickedHighlightSpan = e.target.closest(".highlight");
+
+            if ((sel && sel.toString().trim().length > 0) || clickedHighlightSpan) {
+                e.preventDefault();
+                if (sel && sel.rangeCount > 0 && sel.toString().trim().length > 0) {
+                    savedRange = sel.getRangeAt(0).cloneRange();
+                } else {
+                    savedRange = null;
+                }
+                menu.style.left = e.pageX + "px";
+                menu.style.top = e.pageY + "px";
+                menu.style.display = "block";
+            } else {
+                menu.style.display = "none";
+            }
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest("#highlight-menu")) {
+                document.getElementById("highlight-menu").style.display = "none";
+            }
+        });
+
+        function applyHighlight() {
+            if (savedRange) {
+                try {
+                    const span = document.createElement("span");
+                    span.className = "highlight";
+                    savedRange.surroundContents(span);
+                } catch (err) {
+                    const fragment = savedRange.extractContents();
+                    const span = document.createElement("span");
+                    span.className = "highlight";
+                    span.appendChild(fragment);
+                    savedRange.insertNode(span);
+                }
+                window.getSelection().removeAllRanges();
+                savedRange = null;
+            }
+            document.getElementById("highlight-menu").style.display = "none";
+        }
+
+        function clearHighlight() {
+            if (clickedHighlightSpan) {
+                const parent = clickedHighlightSpan.parentNode;
+                while (clickedHighlightSpan.firstChild) {
+                    parent.insertBefore(clickedHighlightSpan.firstChild, clickedHighlightSpan);
+                }
+                parent.removeChild(clickedHighlightSpan);
+                clickedHighlightSpan = null;
+            } else if (savedRange) {
+                const container = savedRange.commonAncestorContainer;
+                const root = container.nodeType === 1 ? container : container.parentElement;
+                root.querySelectorAll(".highlight").forEach(span => {
+                    if (savedRange.intersectsNode(span)) {
+                        const parent = span.parentNode;
+                        while (span.firstChild) {
+                            parent.insertBefore(span.firstChild, span);
+                        }
+                        parent.removeChild(span);
+                    }
+                });
+            }
+            document.getElementById("highlight-menu").style.display = "none";
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // Initial render behind modal
+        window.onload = () => {
+            switchListeningPart(1);
+        };
+    </script>
+</body>
+</html>
