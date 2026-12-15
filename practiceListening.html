@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Listening Computer-Based Test - Luyện Theo Dạng Đề</title>
+    <!-- Tailwind CSS cho Dashboard & Modal quản lý -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =====================================================================
+           1. BIẾN MÀU & CẤU TRÚC CHUẨN IELTS COMPUTER-BASED TEST (CBT)
+           ===================================================================== */
+        :root {
+            --header-bg: #404040;
+            --footer-bg: #f0f2f5;
+            --sub-header: #f0f2f5;
+            --border-color: #b0c4de;
+            --ielts-blue: #2b5a84;
+            --answered-bg: #a4d6f3;
+            --active-border: #ffcc00;
+            --white: #ffffff;
+            --text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: var(--text-dark);
+        }
+
+        /* Chế độ khóa cuộn toàn trang khi đang ở màn hình thi CBT */
+        body.cbt-mode {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--white);
+            font-weight: 500;
+        }
+
+        /* =====================================================================
+           2. HEADER & SUB-BANNER CHUẨN THI MÁY TÍNH
+           ===================================================================== */
+        .test-header {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 46px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            z-index: 50;
+        }
+
+        .user-info, .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .settings-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .setting-group button {
+            background: #555;
+            color: #fff;
+            border: 1px solid #777;
+            border-radius: 3px;
+            padding: 2px 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.15s;
+        }
+
+        .setting-group button:hover {
+            background: #666;
+        }
+
+        .setting-group button.active {
+            background: #2b5a84;
+            border-color: #63b3ed;
+        }
+
+        .btn-back-home {
+            background: #2b5a84;
+            color: #fff;
+            border: 1px solid #4a7ba6;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-back-home:hover {
+            background: #1e4263;
+        }
+
+        /* Banner thông tin Part */
+        .part-banner {
+            background-color: #f0f2f5;
+            padding: 7px 25px;
+            border-bottom: 2px solid #cedee7;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .part-banner #current-part-label {
+            display: inline-block;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #17171d;
+            margin-right: 12px;
+        }
+
+        .part-banner p {
+            margin: 0;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #444;
+            display: inline-block;
+        }
+
+        /* =====================================================================
+           3. THANH AUDIO PLAYER TÍCH HỢP GỌN GÀNG ĐỂ TUA & SỬA BÀI
+           ===================================================================== */
+        .cbt-audio-bar {
+            background: #e6ecf2;
+            border-bottom: 1px solid #b0c4de;
+            padding: 6px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .audio-controls-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .audio-btn {
+            background: #2b5a84;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: 0.15s;
+        }
+        .audio-btn:hover { background: #1d4160; }
+        .audio-btn.secondary {
+            background: #fff;
+            color: #2b5a84;
+            border: 1px solid #2b5a84;
+        }
+        .audio-btn.secondary:hover { background: #dce8f2; }
+
+        .audio-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 480px;
+        }
+
+        .audio-progress-wrap input[type="range"] {
+            flex: 1;
+            accent-color: #2b5a84;
+            cursor: pointer;
+            height: 5px;
+        }
+
+        .speed-pill {
+            background: #fff;
+            border: 1px solid #b0c4de;
+            color: #333;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .speed-pill.active {
+            background: #2b5a84;
+            color: #fff;
+            border-color: #2b5a84;
+        }
+
+        /* =====================================================================
+           4. SPLIT-SCREEN CONTAINER (CHIA ĐÔI MÀN HÌNH CHUẨN CBT)
+           ===================================================================== */
+        main.test-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            margin-bottom: 54px; /* Chừa chỗ cho Footer cố định */
+        }
+
+        .pane {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 28px 60px 28px;
+            box-sizing: border-box;
+        }
+
+        .info-pane {
+            border-right: 3px solid var(--border-color);
+            background-color: #fdfdfd;
+            flex: 0 0 46%;
+            max-width: 46%;
+        }
+
+        .question-pane {
+            background-color: #ffffff;
+            flex: 1;
+        }
+
+        /* Khi không có nội dung cột trái (chỉ có câu hỏi), cột câu hỏi mở rộng cân đối */
+        .test-container.single-pane .info-pane {
+            display: none;
+        }
+        .test-container.single-pane .question-pane {
+            max-width: 1050px;
+            margin: 0 auto;
+            border-left: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 900px) {
+            main.test-container {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .info-pane {
+                flex: none;
+                max-width: 100%;
+                border-right: none;
+                border-bottom: 3px solid var(--border-color);
+                max-height: 45vh;
+            }
+            .question-pane {
+                overflow-y: visible;
+            }
+        }
+
+        /* =====================================================================
+           5. CÁC THÀNH PHẦN CÂU HỎI CHUẨN IELTS CBT
+           ===================================================================== */
+        /* Khung hướng dẫn màu xám xanh chuẩn mẫu */
+        .group-instruction {
+            background-color: #d6dfe7;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            border-radius: 4px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1a202c;
+            border-left: 4px solid #2b5a84;
+            line-height: 1.5;
+        }
+
+        /* Ô điền từ có số câu nhỏ màu xanh bên trong khung viền */
+        .ielts-input-wrapper {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid #3182ce;
+            border-radius: 4px;
+            background: #fff;
+            padding: 0 6px;
+            margin: 2px 4px;
+            height: 30px;
+            vertical-align: middle;
+            transition: all 0.15s;
+            box-sizing: border-box;
+        }
+
+        .q-number {
+            font-size: 0.82em;
+            font-weight: 800;
+            color: #2b5a84;
+            margin-right: 6px;
+            user-select: none;
+            background: #ebf4ff;
+            padding: 0 5px;
+            border-radius: 2px;
+        }
+
+        .ielts-input {
+            border: none !important;
+            outline: none !important;
+            width: 145px;
+            height: 100%;
+            font-size: 15px;
+            font-weight: 600;
+            color: #111;
+            padding: 0;
+            background: transparent;
+        }
+
+        .ielts-input-wrapper:focus-within {
+            border-color: #2b5a84;
+            box-shadow: 0 0 0 2px rgba(43, 90, 132, 0.25);
+            background: #f8fbff;
+        }
+
+        /* Trạng thái chấm điểm Review cho ô input */
+        .ielts-input-wrapper.dot-correct {
+            border: 2px solid #2f855a !important;
+            background-color: #f0fff4 !important;
+        }
+        .ielts-input-wrapper.dot-wrong {
+            border: 2px solid #c53030 !important;
+            background-color: #fff5f5 !important;
+        }
+
+        /* Khung nội dung Form / Notes / Summary */
+        .form-content {
+            background: #fdfdfd;
+            padding: 20px 24px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            line-height: 2.3;
+            color: #222;
+        }
+
+        .form-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            border: 1px solid #3182ce;
+        }
+
+        .form-content table th,
+        .form-content table td {
+            border: 1px solid #cbd5e0;
+            padding: 10px 14px;
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .form-content table th {
+            background-color: #edf2f7;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        /* Multiple Choice chuẩn CBT (Thẻ trắng -> Nền xanh #2b5a84 chữ trắng khi chọn) */
+        .q-mcq-full-row {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .mcq-options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            max-width: 680px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 11px 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: #2d3748;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            background-color: #f0f4f8;
+            border-color: #2b5a84;
+        }
+
+        .option-item.active {
+            background-color: #2b5a84 !important;
+            border-color: #2b5a84 !important;
+            color: #ffffff !important;
+        }
+
+        .opt-letter {
+            font-weight: 700;
+            margin-right: 12px;
+            min-width: 20px;
+        }
+
+        .option-item.active .opt-letter {
+            color: #ffffff;
+        }
+
+        /* Review colors cho MCQ */
+        .option-item.review-correct {
+            background-color: #38a169 !important;
+            border-color: #2f855a !important;
+            color: #ffffff !important;
+        }
+        .option-item.review-wrong {
+            background-color: #e53e3e !important;
+            border-color: #c53030 !important;
+            color: #ffffff !important;
+        }
+
+        /* Bảng ma trận Map Labelling (ielts-map-table) */
+        .ielts-map-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+        }
+
+        .ielts-map-table th,
+        .ielts-map-table td {
+            border: 1px solid #cbd5e0;
+            padding: 10px 8px;
+            text-align: center;
+            font-weight: 700;
+            color: #2d3748;
+            transition: background 0.15s;
+        }
+
+        .ielts-map-table th {
+            background-color: #edf2f7;
+            color: #1a202c;
+        }
+
+        .ielts-map-table th:first-child,
+        .ielts-map-table td:first-child {
+            text-align: left;
+            padding-left: 14px;
+            width: 45%;
+        }
+
+        .map-row-hover:hover {
+            background-color: #e2eef7;
+        }
+
+        .map-cell {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .map-cell:not(.selected):hover {
+            background-color: #aed9f1 !important;
+            color: #2b5a84;
+        }
+
+        .map-cell.selected {
+            background-color: #3182ce !important;
+            color: #ffffff !important;
+        }
+
+        .map-cell.review-correct {
+            background-color: #38a169 !important;
+            color: #ffffff !important;
+        }
+        .map-cell.review-wrong {
+            background-color: #e53e3e !important;
+            color: #ffffff !important;
+        }
+
+        /* Matching Drag & Drop + Click to Assign */
+        .matching-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .matching-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .matching-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            background: #fff;
+            margin-bottom: 10px;
+            transition: 0.15s;
+        }
+        .matching-row:hover {
+            background-color: #f7fafc;
+            border-color: #2b5a84;
+        }
+
+        .drop-zone {
+            min-width: 170px;
+            min-height: 36px;
+            border: 1.5px dashed #718096;
+            border-radius: 4px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+        }
+
+        .drop-zone.has-item {
+            background: #ebf8ff;
+            border: 2px solid var(--ielts-blue);
+            color: var(--ielts-blue);
+        }
+
+        .drop-zone.drag-over {
+            background: #bee3f8;
+            border-style: solid;
+        }
+
+        .draggable-option {
+            padding: 9px 14px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+            transition: 0.15s;
+        }
+        .draggable-option:hover {
+            border-color: var(--ielts-blue);
+            background-color: #f0f7ff;
+        }
+        .draggable-option.selected-source {
+            border: 2px solid #2b5a84;
+            background-color: #dbeafe;
+        }
+
+        /* =====================================================================
+           6. FOOTER CỐ ĐỊNH & CÁC Ô SỐ CÂU HỎI (DOTS) CHUẨN CBT
+           ===================================================================== */
+        .test-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 54px;
+            padding: 6px 20px;
+            background: #f0f2f5;
+            border-top: 2px solid #cbd5e0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .navigation-bar {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 22px;
+            flex: 1;
+        }
+
+        .part-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .part-label {
+            font-weight: 700;
+            font-size: 13px;
+            color: #17171d;
+            white-space: nowrap;
+        }
+
+        .dots-container {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        /* Ô số (Dot) hình vuông bo góc nền đen chữ trắng chuẩn CBT */
+        .dot {
+            width: 28px;
+            height: 28px;
+            background-color: #17171d;
+            color: #fff;
+            border: 1px solid #757575;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.1s;
+        }
+
+        /* Đã trả lời: Xanh nhạt + Gạch chân số */
+        .dot.answered {
+            background-color: #a4d6f3 !important;
+            color: #000 !important;
+            text-decoration: underline;
+            border-color: #2b5a84;
+        }
+
+        .dot.active {
+            outline: 2px solid #ffcc00;
+            outline-offset: 1px;
+        }
+
+        /* Chấm điểm Review trên Footer */
+        .dot.dot-correct {
+            background-color: #48bb78 !important;
+            color: white !important;
+            border-color: #2f855a !important;
+            text-decoration: none !important;
+        }
+
+        .dot.dot-wrong {
+            background-color: #f56565 !important;
+            color: white !important;
+            border-color: #c53030 !important;
+            text-decoration: none !important;
+        }
+
+        /* Nút FINISH TEST đỏ chuẩn CBT */
+        .btn-submit {
+            background: #e53e3e;
+            color: white;
+            border: 1px solid #9b2c2c;
+            padding: 7px 18px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+            margin-left: 12px;
+            transition: 0.15s;
+        }
+        .btn-submit:hover {
+            background: #c53030;
+        }
+        .btn-submit.review-btn {
+            background: #2b5a84;
+            border-color: #1a365d;
+        }
+
+        /* =====================================================================
+           7. CỠ CHỮ (FONT SIZE) & HIGHLIGHT CHUỘT PHẢI
+           ===================================================================== */
+        .font-small { font-size: 14px !important; }
+        .font-medium { font-size: 16px !important; }
+        .font-large { font-size: 20px !important; }
+
+        .highlight {
+            background-color: #fef08a;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+
+        .transcript-highlight {
+            background-color: #fef08a;
+            color: #744210;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 3px;
+            border-bottom: 2px solid #d69e2e;
+        }
+
+        .context-menu {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            background: #ffffff;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            min-width: 120px;
+        }
+        .context-menu button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 7px 12px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .context-menu button:hover {
+            background: #edf2f7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toastContainer" class="fixed top-14 right-5 z-[11000] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         VIEW 1: DASHBOARD & DANH MỤC DẠNG ĐỀ (TRANG CHỦ)
+         ===================================================================== -->
+    <div id="homeWrapper" class="min-h-screen flex flex-col">
+        <!-- Navbar Trang chủ -->
+        <header class="bg-[#404040] text-white shadow-md sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showDashboardView()">
+                    <div class="bg-[#2b5a84] border border-blue-400/40 p-2 rounded-lg text-white">
+                        <i class="fa-solid fa-headphones-simple text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white flex items-center gap-2">
+                            IELTS Listening CBT Master
+                            <span class="hidden sm:inline-block text-xs font-semibold bg-[#2b5a84] text-blue-100 px-2.5 py-0.5 rounded">Computer-Based</span>
+                        </h1>
+                        <p class="text-xs text-gray-300 hidden sm:block">Luyện nghe từng dạng câu hỏi trên giao diện thi máy tính chuẩn</p>
+                    </div>
+                </div>
+
+                <!-- Công cụ quản lý JSON & Thêm đề -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openQuickAddModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Thêm đề mới</span>
+                    </button>
+
+                    <label class="bg-[#2b5a84] hover:bg-[#224869] text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded transition flex items-center gap-1.5 cursor-pointer border border-blue-400/30">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Nhập JSON</span>
+                        <input type="file" id="jsonImportInput" accept=".json" class="hidden" onchange="handleImportJSON(event)">
+                    </label>
+
+                    <button onclick="exportCurrentJSON()" class="bg-neutral-600 hover:bg-neutral-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded transition flex items-center gap-1.5 border border-neutral-500" title="Xuất toàn bộ bộ đề hiện tại ra file JSON">
+                        <i class="fa-solid fa-file-export text-amber-300"></i>
+                        <span class="hidden md:inline">Xuất JSON</span>
+                    </button>
+
+                    <button onclick="downloadSampleTemplate()" class="bg-neutral-700 hover:bg-neutral-600 text-gray-200 hover:text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded transition flex items-center gap-1.5 border border-neutral-600" title="Tải xuống file JSON mẫu chuẩn cấu trúc">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden lg:inline">JSON Mẫu</span>
+                    </button>
+
+                    <label class="bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded transition flex items-center gap-1.5 cursor-pointer shadow-sm" title="Chọn tất cả file .mp3 và .jpg trong thư mục audioListening/">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Nạp audioListening/</span>
+                        <input type="file" id="batchFolderInput" multiple accept="audio/*,image/*" class="hidden" onchange="handleBatchMediaUpload(event)">
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Nội dung chính Trang chủ -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            
+            <!-- SECTION A: DANH MỤC 5 DẠNG BÀI -->
+            <section id="dashboardSection" class="space-y-6">
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#2b5a84] bg-blue-50 px-2.5 py-1 rounded border border-blue-200">Luyện tập chuyên biệt từng dạng</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Chọn dạng bài IELTS Listening để bắt đầu</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Trải nghiệm giao diện thi máy tính thật (Split-screen, Highlight chuột phải, bảng điều hướng câu hỏi) kết hợp thanh điều khiển Audio cho phép tua và nghe lại để tự sửa bài. Hỗ trợ nạp dữ liệu <strong>.json</strong>, âm thanh <strong>.mp3</strong> và hình ảnh <strong>.jpg/.png</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200 w-full md:w-auto justify-around md:justify-end shrink-0">
+                        <div class="text-center px-2">
+                            <div id="statTotalTests" class="text-2xl font-extrabold text-[#2b5a84]">0</div>
+                            <div class="text-xs font-semibold text-slate-500">Tổng số bài</div>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <div id="statCompletedTests" class="text-2xl font-extrabold text-emerald-600">0</div>
+                            <div class="text-xs font-semibold text-slate-500">Đã hoàn thành</div>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200"></div>
+                        <div class="text-center px-2">
+                            <button onclick="resetDemoData()" class="text-xs text-slate-500 hover:text-rose-600 underline flex flex-col items-center gap-1" title="Khôi phục dữ liệu mẫu ban đầu">
+                                <i class="fa-solid fa-rotate-left text-base"></i>
+                                <span>Khôi phục gốc</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="categoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Render động 5 danh mục -->
+                </div>
+            </section>
+
+            <!-- SECTION B: DANH SÁCH BÀI TẬP CỦA DẠNG ĐỀ ĐANG CHỌN -->
+            <section id="categoryListSection" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-lg shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <button onclick="showDashboardView()" class="px-3 py-2 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Danh mục</span>
+                        </button>
+                        <div>
+                            <span id="catEnglishTitle" class="text-xs font-bold uppercase text-[#2b5a84]">English Term</span>
+                            <h2 id="catVietnameseTitle" class="text-xl font-bold text-slate-900">Tên dạng bài</h2>
+                        </div>
+                    </div>
+
+                    <button onclick="openQuickAddModal(currentCategoryId)" class="bg-[#2b5a84] hover:bg-[#1f4466] text-white text-sm font-semibold px-4 py-2 rounded transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Thêm bài vào dạng này</span>
+                    </button>
+                </div>
+
+                <!-- Thanh trạng thái khớp file media cục bộ -->
+                <div class="bg-amber-50 border border-amber-200 rounded p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-folder-tree text-amber-600 text-base"></i>
+                        <span>Trạng thái thư mục <code class="font-bold">audioListening/</code>: <strong id="mediaMapStatusText">Đang dùng đường dẫn tương đối audioListening/... (Hoặc bấm nạp hàng loạt nếu mở file://)</strong></span>
+                    </div>
+                    <label class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1.5 rounded cursor-pointer transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Chọn tất cả file trong audioListening/
+                        <input type="file" multiple accept="audio/*,image/*" class="hidden" onchange="handleBatchMediaUpload(event)">
+                    </label>
+                </div>
+
+                <div class="bg-[#f0f2f5] border-l-4 border-[#2b5a84] rounded-r p-4 flex items-start gap-3 text-sm text-slate-800">
+                    <i class="fa-solid fa-lightbulb text-amber-500 text-lg mt-0.5"></i>
+                    <div>
+                        <span class="font-bold">Chiến thuật làm bài (CBT Strategy): </span>
+                        <span id="catTipsText"></span>
+                    </div>
+                </div>
+
+                <div id="testsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Render danh sách đề -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 <strong>IELTS Listening CBT Master</strong> — Giao diện chuẩn thi máy tính Computer-Based IELTS.</p>
+                <p>Hỗ trợ tệp <code>.JSON</code>, âm thanh <code>.MP3</code> & hình ảnh <code>.JPG/.PNG</code>.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 2: GIAO DIỆN LÀM BÀI THI CHUẨN IELTS COMPUTER-BASED TEST (CBT)
+         ===================================================================== -->
+    <div id="cbtExamWrapper" class="hidden flex-col h-screen w-full">
+        
+        <!-- 1. TEST HEADER (#404040) -->
+        <header class="test-header">
+            <div class="user-info">
+                <button onclick="exitCBTToCategory()" class="btn-back-home" title="Quay về danh sách đề">
+                    <i class="fa-solid fa-arrow-left"></i> Thoát
+                </button>
+                <span class="user-icon ml-2">👤</span>
+                <span class="user-name hidden sm:inline">Candidate: IELTS Genius</span>
+            </div>
+            
+            <div class="test-title-center" style="font-weight: bold; letter-spacing: 0.5px;">
+                🎧 IELTS Listening <span id="header-type-tag" class="hidden md:inline text-xs font-normal text-gray-300 ml-1"></span>
+            </div>
+
+            <div class="timer-container">
+                <span class="clock-icon">⏰</span>
+                <span id="timer" class="font-mono font-bold">30:00 left</span>
+            </div>
+            
+            <div class="settings-toolbar">
+                <div class="setting-group">
+                    <span class="hidden sm:inline">Font Size:</span>
+                    <button id="btn-font-small" onclick="changeFontSize('small')">A-</button>
+                    <button id="btn-font-medium" onclick="changeFontSize('medium')" class="active">A</button>
+                    <button id="btn-font-large" onclick="changeFontSize('large')">A+</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. PART BANNER (#f0f2f5) -->
+        <div class="part-banner">
+            <div>
+                <span id="current-part-label">Part 1</span>
+                <p id="instruction-banner-text">Listen to the audio and answer questions <span id="q-range">1 - 10</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="cbt-test-name-badge" class="text-xs font-bold text-[#2b5a84] bg-white px-2.5 py-1 rounded border border-[#b0c4de]">Test Name</span>
+                <button id="btn-toggle-script" onclick="toggleTranscriptDrawer()" class="hidden text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 px-3 py-1 rounded cursor-pointer">
+                    <i class="fa-solid fa-file-lines mr-1"></i> Audio Script
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. THANH AUDIO PLAYER HIỆN RÕ ĐỂ TUA & NGHE LẠI SỬA BÀI -->
+        <div class="cbt-audio-bar">
+            <div class="audio-controls-left">
+                <button onclick="skipAudio(-5)" class="audio-btn secondary" title="Tua lùi 5 giây">
+                    <i class="fa-solid fa-backward-step"></i> -5s
+                </button>
+                <button id="cbtPlayPauseBtn" onclick="togglePlayAudio()" class="audio-btn" style="min-width: 78px;">
+                    <i id="cbtPlayIcon" class="fa-solid fa-play"></i> <span id="cbtPlayText">Play</span>
+                </button>
+                <button onclick="skipAudio(5)" class="audio-btn secondary" title="Tua tiến 5 giây">
+                    +5s <i class="fa-solid fa-forward-step"></i>
+                </button>
+
+                <div class="audio-progress-wrap">
+                    <span id="audioCurrentTime" class="text-xs font-mono font-bold text-slate-700">00:00</span>
+                    <input type="range" id="audioSeekBar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
+                    <span id="audioDuration" class="text-xs font-mono font-bold text-slate-700">00:00</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="audioSourceLabel" class="text-xs font-semibold text-[#2b5a84] max-w-[180px] truncate" title="Nguồn âm thanh">Audio sẵn sàng</span>
+                
+                <!-- Tốc độ phát -->
+                <div class="flex items-center gap-1 bg-white px-1.5 py-0.5 rounded border border-[#b0c4de]">
+                    <span class="text-[11px] font-bold text-slate-500">Speed:</span>
+                    <button onclick="setAudioSpeed(0.75)" data-speed="0.75" class="speed-pill">0.75x</button>
+                    <button onclick="setAudioSpeed(1.0)" data-speed="1.0" class="speed-pill active">1x</button>
+                    <button onclick="setAudioSpeed(1.25)" data-speed="1.25" class="speed-pill">1.25x</button>
+                    <button onclick="setAudioSpeed(1.5)" data-speed="1.5" class="speed-pill">1.5x</button>
+                </div>
+
+                <!-- Nạp hàng loạt thư mục audioListening/ -->
+                <label class="audio-btn cursor-pointer" style="background:#d97706;" title="Chọn nhiều file .mp3 và .jpg từ thư mục audioListening/">
+                    <i class="fa-solid fa-folder-tree"></i> Nạp cả thư mục
+                    <input type="file" multiple accept="audio/*,image/*" class="hidden" onchange="handleBatchMediaUpload(event)">
+                </label>
+
+                <!-- Nạp file MP3 từ máy tính -->
+                <label class="audio-btn secondary cursor-pointer" title="Chọn file .mp3 từ máy tính để phát">
+                    <i class="fa-solid fa-folder-open"></i> Nạp .MP3
+                    <input type="file" id="cbtLocalMp3Input" accept="audio/*" class="hidden" onchange="handleLocalMp3Upload(event)">
+                </label>
+
+                <!-- Nạp file JPG/PNG nếu cần -->
+                <label id="cbtUploadImgLabel" class="audio-btn secondary cursor-pointer hidden" title="Chọn ảnh sơ đồ/bản đồ .JPG/.PNG từ máy tính">
+                    <i class="fa-solid fa-image"></i> Nạp ảnh .JPG
+                    <input type="file" id="cbtLocalImgInput" accept="image/*" class="hidden" onchange="handleLocalImageUpload(event)">
+                </label>
+            </div>
+            <audio id="main-audio" preload="metadata"></audio>
+        </div>
+
+        <!-- 4. SPLIT-SCREEN MAIN WORKSPACE (CỘT TRÁI INFO / MAP - CỘT PHẢI CÂU HỎI) -->
+        <main id="cbtMainContainer" class="test-container reading-layout font-medium">
+            
+            <!-- CỘT TRÁI: HÌNH ẢNH BẢN ĐỒ / SƠ ĐỒ HOẶC NGỮ CẢNH / TRANSCRIPT -->
+            <div id="listening-info-pane" class="pane info-pane">
+                <div id="info-content-container">
+                    <!-- Render ảnh Map/Diagram (có Zoom) hoặc bảng dữ liệu ngữ cảnh -->
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: HƯỚNG DẪN & PHIẾU CÂU HỎI -->
+            <div id="listening-question-pane" class="pane question-pane">
+                <!-- Banner kết quả sau khi bấm FINISH TEST -->
+                <div id="cbtResultBox" class="hidden mb-5 p-4 rounded border-2 border-emerald-600 bg-emerald-50 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-base font-bold text-emerald-900" id="cbtScoreHeadline">Kết quả: 0/0</div>
+                        <div class="text-xs text-emerald-800 mt-0.5">Bạn có thể tua lại thanh Audio bên trên để nghe lại các câu sai và đối chiếu Audio Script.</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleTranscriptDrawer()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded">
+                            Xem Audio Script
+                        </button>
+                        <button onclick="retryCurrentCBT()" class="px-3 py-1.5 bg-[#2b5a84] hover:bg-[#1e4263] text-white text-xs font-bold rounded">
+                            Làm lại bài này
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung hướng dẫn màu xám xanh (#d6dfe7) chuẩn mẫu -->
+                <div id="specific-instruction" class="group-instruction">
+                    Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
+                </div>
+
+                <!-- Khu vực hiển thị câu hỏi động -->
+                <div id="questions-container"></div>
+
+                <!-- Khu vực Audio Script mở rộng bên dưới khi xem lại -->
+                <div id="cbtTranscriptBox" class="hidden mt-8 p-4 rounded border border-amber-300 bg-amber-50/70">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2 mb-3">
+                        <h4 class="font-bold text-amber-900 text-sm"><i class="fa-solid fa-align-left mr-1.5"></i> AUDIO SCRIPT (Bản chép lời & Từ khóa đáp án)</h4>
+                        <span class="text-xs text-amber-800">Phần tô vàng là căn cứ chứa đáp án</span>
+                    </div>
+                    <div id="cbtTranscriptContent" class="text-sm leading-relaxed text-slate-800 space-y-2"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 5. FOOTER CHUẨN CBT (#f0f2f5) -->
+        <footer class="test-footer">
+            <div class="navigation-bar">
+                <div class="part-group">
+                    <span class="part-label" id="footer-part-label">Part 1</span>
+                    <div class="dots-container" id="dots-container">
+                        <!-- Render các ô vuông số câu hỏi 1, 2, 3... -->
+                    </div>
+                </div>
+                <div class="text-xs text-slate-500 hidden md:block">
+                    💡 Mẹo: Bôi đen chữ và bấm chuột phải để <strong>Highlight</strong>
+                </div>
+            </div>
+            <button id="btnFinishTest" class="btn-submit" onclick="submitTest()">FINISH TEST</button>
+        </footer>
+
+        <!-- MODAL XÁC NHẬN BẮT ĐẦU THI CHUẨN CBT -->
+        <div id="exam-start-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#f0f2f5; z-index:9000; display:none; justify-content:center; align-items:center; font-family: Arial, sans-serif;">
+            <div style="background:white; max-width:560px; width:92%; padding:36px; border-radius:4px; box-shadow:0 4px 15px rgba(0,0,0,0.12); text-align:center; border-top: 8px solid #363c41;">
+                <h1 style="color:#2b5a84; margin-bottom:18px; font-size:24px; font-weight:bold;">🎧 IELTS Listening</h1>
+                <div style="text-align:left; color:#333; line-height:1.7; margin-bottom:26px; border:1px solid #e2e8f0; padding:18px; background:#fafafa; font-size:14px;">
+                    <p style="margin-bottom:6px;"><strong>Confirm your test details:</strong></p>
+                    <p>Question Type: <span id="display-test-type" style="font-weight:bold; color:#2b5a84;">Completion</span></p>
+                    <p>Test Title: <span id="display-test-title" style="font-weight:bold;">IELTS Listening Practice</span></p>
+                    <p>Suggested Time: <strong>30 minutes</strong> (Có thanh tua Audio hỗ trợ luyện tập)</p>
+                    <hr style="border:0; border-top:1px solid #e2e8f0; margin:12px 0;">
+                    <p style="font-size:0.88em; color:#555;">• Bạn có thể bôi đen văn bản và chuột phải để <strong>Highlight</strong>.<br>• Bấm <strong>START TEST</strong> để bắt đầu tính giờ và phát Audio.</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button onclick="exitCBTToCategory()" style="background:#e2e8f0; color:#333; padding:13px 20px; border:none; border-radius:4px; font-weight:bold; font-size:15px; cursor:pointer; flex:1;">
+                        Quay lại
+                    </button>
+                    <button onclick="confirmAndStart()" style="background:#2b5a84; color:white; padding:13px 30px; border:none; border-radius:4px; font-weight:bold; font-size:16px; cursor:pointer; flex:2; transition:0.2s;">
+                        START TEST
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU CHUỘT PHẢI HIGHLIGHT / CLEAR -->
+    <div id="highlight-menu" class="context-menu">
+        <button onclick="applyHighlight()"><i class="fa-solid fa-highlighter text-amber-500"></i> Highlight</button>
+        <button onclick="clearHighlight()"><i class="fa-solid fa-eraser text-slate-500"></i> Clear</button>
+    </div>
+
+    <!-- =====================================================================
+         MODAL THÊM BÀI TẬP MỚI (QUICK ADD MODAL)
+         ===================================================================== -->
+    <div id="quickAddModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[10500] hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-lg max-w-3xl w-full shadow-2xl border border-slate-300 overflow-hidden my-8">
+            <div class="bg-[#404040] text-white px-6 py-3.5 flex items-center justify-between">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus text-emerald-400"></i>
+                    <span>Thêm bài luyện nghe mới vào ngân hàng đề</span>
+                </h3>
+                <button onclick="closeQuickAddModal()" class="text-gray-300 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="quickAddForm" onsubmit="saveNewExercise(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dạng câu hỏi (Question Type) *</label>
+                        <select id="newExType" required class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#2b5a84]">
+                            <option value="completion">Form / Note / Table / Flow-chart Completion</option>
+                            <option value="multiple_choice">Multiple Choice (Trắc nghiệm)</option>
+                            <option value="map_diagram">Plan / Map / Diagram Labelling</option>
+                            <option value="matching">Matching Information (Nối thông tin)</option>
+                            <option value="short_answer">Sentence / Summary / Short-answer</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phần thi (IELTS Part) *</label>
+                        <select id="newExPart" required class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#2b5a84]">
+                            <option value="Part 1">Part 1</option>
+                            <option value="Part 2">Part 2</option>
+                            <option value="Part 3">Part 3</option>
+                            <option value="Part 4">Part 4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tiêu đề bài tập *</label>
+                    <input type="text" id="newExTitle" required placeholder="VD: Cambridge 18 - Test 1 - Part 2: Stevenson's Site" class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#2b5a84]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yêu cầu đề bài (Instruction) *</label>
+                    <input type="text" id="newExInstruction" required value="Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer." class="w-full rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#2b5a84]">
+                </div>
+
+                <!-- Tệp MP3 & JPG -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tệp âm thanh (.MP3)</label>
+                        <input type="text" id="newExAudioUrl" placeholder="Tên file (vd: test1.mp3) hoặc để trống" class="w-full rounded border border-slate-300 px-2.5 py-1.5 text-xs mb-1.5">
+                        <input type="file" id="newExAudioFile" accept="audio/*" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-100 file:text-[#2b5a84]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Hình ảnh Map/Sơ đồ (.JPG/.PNG)</label>
+                        <input type="text" id="newExImageUrl" placeholder="Tên file (vd: map1.jpg) hoặc URL ảnh" class="w-full rounded border border-slate-300 px-2.5 py-1.5 text-xs mb-1.5">
+                        <input type="file" id="newExImageFile" accept="image/*" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-800">
+                    </div>
+                </div>
+
+                <!-- Options chung cho Map / Matching -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Danh sách lựa chọn chung (Dùng cho Map A-H hoặc Matching, cách nhau bởi dấu | )</label>
+                    <input type="text" id="newExSharedOptions" placeholder="VD: A - Coffee Room | B - Warehouse | C - Staff Canteen | D - Meeting Room" class="w-full rounded border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-[#2b5a84]">
+                </div>
+
+                <!-- Danh sách câu hỏi -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Danh sách câu hỏi *</label>
+                        <button type="button" onclick="addQuestionFieldInModal()" class="text-xs bg-blue-100 hover:bg-blue-200 text-[#2b5a84] font-bold px-2.5 py-1 rounded">
+                            + Thêm câu hỏi
+                        </button>
+                    </div>
+                    <div id="modalQuestionsContainer" class="space-y-2.5"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Audio Script (Dùng [[từ khóa]] để bôi vàng đáp án)</label>
+                    <textarea id="newExTranscript" rows="3" placeholder="VD: Welcome to the library. The [[reception desk]] is right next to the entrance..." class="w-full rounded border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-[#2b5a84]"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+                    <button type="button" onclick="closeQuickAddModal()" class="px-4 py-2 rounded border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded bg-[#2b5a84] hover:bg-[#1e4263] text-white font-semibold">Lưu bài tập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC
+         ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 1. DANH MỤC 5 DẠNG CÂU HỎI CHUẨN IELTS LISTENING
+        // =========================================================================
+        const QUESTION_CATEGORIES = [
+            {
+                id: 'completion',
+                enTitle: 'Form / Note / Table / Flow-chart Completion',
+                viTitle: 'Điền từ vào Biểu mẫu / Ghi chú / Bảng',
+                icon: 'fa-table-list',
+                description: 'Điền từ hoặc số vào chỗ trống trên biểu mẫu, ghi chú bài giảng hoặc bảng tóm tắt với ô nhập liệu chuẩn CBT.',
+                tips: 'Kiểm tra giới hạn số từ (NO MORE THAN TWO WORDS). Nhìn số thứ tự bên trong ô trống để theo dõi mạch nói của băng.'
+            },
+            {
+                id: 'multiple_choice',
+                enTitle: 'Multiple Choice Questions',
+                viTitle: 'Trắc nghiệm lựa chọn (A, B, C)',
+                icon: 'fa-list-check',
+                description: 'Chọn phương án đúng nhất trên thẻ lựa chọn chuẩn CBT (chuyển nền xanh IELTS #2b5a84 khi chọn).',
+                tips: 'Gạch chân (Highlight) từ khóa khác biệt giữa A, B, C trước khi nghe. Chú ý các từ chuyển ý như "however", "actually".'
+            },
+            {
+                id: 'map_diagram',
+                enTitle: 'Plan / Map / Diagram Labelling',
+                viTitle: 'Dán nhãn Bản đồ / Mặt bằng / Sơ đồ',
+                icon: 'fa-map-location-dot',
+                description: 'Màn hình chia đôi: Cột trái hiển thị bản đồ/sơ đồ (.JPG/.PNG) có Zoom, cột phải là bảng ma trận chọn chữ cái A-H.',
+                tips: 'Xác định điểm xuất phát và các hướng la bàn (North, South, East, West) trên sơ đồ cột trái trước khi bấm Play.'
+            },
+            {
+                id: 'matching',
+                enTitle: 'Matching Information',
+                viTitle: 'Nối thông tin (Kéo thả / Chọn đáp án)',
+                icon: 'fa-code-branch',
+                description: 'Kéo thả (Drag & Drop) hoặc nhấp chọn các lựa chọn từ cột nguồn vào ô trống tương ứng của từng câu hỏi.',
+                tips: 'Các câu hỏi bên trái sẽ xuất hiện theo đúng thứ tự trong file nghe. Lắng nghe cách diễn đạt đồng nghĩa (paraphrase).'
+            },
+            {
+                id: 'short_answer',
+                enTitle: 'Sentence / Summary / Short-answer',
+                viTitle: 'Hoàn thành câu / Trả lời câu hỏi ngắn',
+                icon: 'fa-pen-nib',
+                description: 'Hoàn thành câu tóm tắt hoặc trả lời trực tiếp câu hỏi Wh- bằng từ ngữ chính xác trích từ bài nghe.',
+                tips: 'Đảm bảo từ điền vào đúng ngữ pháp (số ít/nhiều, loại từ) và không vượt quá số từ quy định.'
+            }
+        ];
+
+        // Bản đồ SVG mẫu tích hợp sẵn cho dạng Map Labelling
+        const SAMPLE_MAP_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" style="background:#f8fafc;font-family:Arial,sans-serif">
+                <rect x="10" y="10" width="680" height="440" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                <text x="350" y="42" font-size="19" font-weight="bold" text-anchor="middle" fill="#1e293b">GREENVALE COMMUNITY PARK - SITE PLAN</text>
+                <circle cx="630" cy="65" r="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+                <text x="630" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">N</text>
+                <text x="630" y="83" font-size="10" text-anchor="middle" fill="#64748b">S</text>
+                <text x="613" y="69" font-size="10" text-anchor="middle" fill="#64748b">W</text>
+                <text x="647" y="69" font-size="10" text-anchor="middle" fill="#64748b">E</text>
+                <line x1="630" y1="56" x2="630" y2="74" stroke="#dc2626" stroke-width="2"/>
+
+                <path d="M 350 420 L 350 260 L 160 260 L 160 120" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round"/>
+                <path d="M 350 260 L 540 260 L 540 120" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round"/>
+                <text x="350" y="438" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">MAIN ENTRANCE (South Gate)</text>
+
+                <ellipse cx="350" cy="165" rx="85" ry="50" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                <text x="350" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#0369a1">BOATING LAKE</text>
+
+                <rect x="65" y="95" width="70" height="45" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="100" y="124" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">A</text>
+
+                <rect x="65" y="185" width="70" height="45" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="100" y="214" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">B</text>
+
+                <rect x="195" y="305" width="110" height="50" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="250" y="336" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">C</text>
+
+                <rect x="395" y="305" width="110" height="50" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="450" y="336" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">D</text>
+
+                <rect x="565" y="185" width="70" height="45" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="600" y="214" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">E</text>
+
+                <rect x="565" y="95" width="70" height="45" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="600" y="124" font-size="18" font-weight="bold" text-anchor="middle" fill="#92400e">F</text>
+            </svg>
+        `);
+
+        // =========================================================================
+        // 2. BỘ DỮ LIỆU ĐẦY ĐỦ TỪ EXAM.DOCX (TEST 30, 29, 28, 27, 24 - SEC 1-4)
+        // =========================================================================
+        const DEFAULT_EXERCISES = [
+            // ==================== TEST 30 ====================
+            {
+                id: "t30_s1",
+                questionType: "completion",
+                title: "Test 30 - Section 1: Customer Information & Booking (Q1-10)",
+                part: "Part 1",
+                instruction: "Q1-3: ONE WORD ONLY | Q4-6: NO MORE THAN THREE WORDS OR A NUMBER | Q7-10: NO MORE THAN TWO WORDS.",
+                formHeading: "NOTES OF CUSTOMER INFORMATION & BOOKING",
+                audioUrl: "audioListening/Test30_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 1, type: "text", prompt: "[Notes] Included services: ___ and accommodation", answer: ["flights", "flight"], explanation: "Dịch vụ bao gồm vé máy bay (flights) và chỗ ở." },
+                    { number: 2, type: "text", prompt: "[Notes] Sydney arrival date: 15th of ___", answer: ["April"], explanation: "Ngày đến Sydney là 15 tháng Tư (April)." },
+                    { number: 3, type: "text", prompt: "[Notes] Accommodation criteria: ___", answer: ["cheapest", "budget"], explanation: "Tiêu chí chọn phòng: rẻ nhất / tiết kiệm (cheapest / budget)." },
+                    { number: 4, type: "text", prompt: "[Booking] Room type: ___", answer: ["non-smoking", "non smoking"], explanation: "Loại phòng không hút thuốc (non-smoking)." },
+                    { number: 5, type: "text", prompt: "[Booking] Credit card holder: ___", answer: ["John A. Smyth", "John A Smyth", "John Smyth"], explanation: "Chủ thẻ tín dụng: John A. Smyth." },
+                    { number: 6, type: "text", prompt: "[Booking] Total cost for one night: ___", answer: ["110 dollars", "$110", "110"], explanation: "Tổng chi phí 1 đêm là $110 (110 dollars)." },
+                    { number: 7, type: "text", prompt: "The ___ is within walking distance of the accommodation.", answer: ["Cultural Centre", "Cultural Center"], explanation: "Trung tâm Văn hóa (Cultural Centre) cách nơi ở một quãng đi bộ." },
+                    { number: 8, type: "text", prompt: "The customer books ___.", answer: ["camel ride", "a camel ride"], explanation: "Khách hàng đặt tour cưỡi lạc đà (camel ride)." },
+                    { number: 9, type: "text", prompt: "Aboriginals stone carvings are in the ___.", answer: ["desert"], explanation: "Các tác phẩm chạm khắc đá của thổ dân nằm ở sa mạc (desert)." },
+                    { number: 10, type: "text", prompt: "The Dreamtime can be experienced beneath the ___.", answer: ["stars"], explanation: "Trải nghiệm Dreamtime dưới bầu trời đầy sao (stars)." }
+                ],
+                transcript: "Test 30 Section 1 Key Highlights: [[flights]], 15th of [[April]], [[cheapest/budget]], [[non-smoking]], [[John A. Smyth]], [[110 dollars / $110]], [[Cultural Centre]], [[camel ride]], [[desert]], beneath the [[stars]]."
+            },
+            {
+                id: "t30_s2",
+                questionType: "completion",
+                title: "Test 30 - Section 2: Public Service Broadcast Volunteers (Q11-20)",
+                part: "Part 2",
+                instruction: "Complete the notes and table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "PUBLIC SERVICE BROADCAST – VOLUNTEER OPPORTUNITIES",
+                audioUrl: "audioListening/Test30_section2.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 11, type: "text", prompt: "Volunteer workers must be at least ___ years old.", answer: ["18", "eighteen"], explanation: "Tình nguyện viên phải từ 18 tuổi trở lên." },
+                    { number: 12, type: "text", prompt: "Job applicants should not have ___.", answer: ["police records", "a police record"], explanation: "Ứng viên không được có tiền án tiền sự (police records)." },
+                    { number: 13, type: "text", prompt: "Job applicants are asked to submit ___ (13) and (14)...", answer: ["references"], explanation: "Cần nộp thư giới thiệu (references) và CV gần nhất." },
+                    { number: 14, type: "text", prompt: "...and ___ (14).", answer: ["recent CV", "CV", "a recent CV"], explanation: "Nộp sơ yếu lý lịch (recent CV)." },
+                    { number: 15, type: "text", prompt: "The employer will pay the expenses of ___ and phone calls.", answer: ["transportation", "transport"], explanation: "Chi trả phí đi lại (transportation) và điện thoại." },
+                    { number: 16, type: "text", prompt: "[Wheelchair users] Must own a First Aid certificate from the ___.", answer: ["Red Cross"], explanation: "Chứng chỉ sơ cứu của Hội Chữ thập đỏ (Red Cross)." },
+                    { number: 17, type: "text", prompt: "[Wheelchair users] Service Time: ___.", answer: ["Tuesday afternoons"], explanation: "Thời gian phục vụ: các buổi chiều thứ Ba (Tuesday afternoons)." },
+                    { number: 18, type: "text", prompt: "[The blind] No ___ is an advantage.", answer: ["foreign accent"], explanation: "Không có giọng vùng miền/nước ngoài (foreign accent) là một lợi thế." },
+                    { number: 19, type: "text", prompt: "[1 week in August] People need help: ___.", answer: ["Disabled Children", "disabled children"], explanation: "Chăm sóc trẻ em khuyết tật (Disabled Children) trong kỳ nghỉ." },
+                    { number: 20, type: "text", prompt: "[1 week in August] Can elevate to a maximum of ___.", answer: ["75", "seventy-five pounds", "75 lb", "75 pounds"], explanation: "Có thể nâng vật nặng tối đa 75 pounds." }
+                ],
+                transcript: "Test 30 Section 2 Key Highlights: at least [[18]] years old, no [[police records]], submit [[references]] and [[recent CV]], expenses of [[transportation]], [[Red Cross]], [[Tuesday afternoons]], no [[foreign accent]], [[Disabled Children]], maximum of [[75 pounds]]."
+            },
+            {
+                id: "t30_s3",
+                questionType: "completion",
+                title: "Test 30 - Section 3: Environmental Change Discussion (Q21-30)",
+                part: "Part 3",
+                instruction: "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "ENVIRONMENTAL CHANGE DISCUSSION",
+                audioUrl: "audioListening/Test30_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 21, type: "text", prompt: "Agricultural work is having an ___ effect on the environment.", answer: ["adverse"], explanation: "Tác động bất lợi/xấu (adverse)." },
+                    { number: 22, type: "text", prompt: "Too much farming operation has caused a serious problem, which is called ___.", answer: ["deforestation"], explanation: "Nạn phá rừng (deforestation)." },
+                    { number: 23, type: "text", prompt: "Many places now seem to look like desert rather than ___.", answer: ["jungle"], explanation: "Trông giống sa mạc hơn là rừng rậm nhiệt đới (jungle)." },
+                    { number: 24, type: "text", prompt: "One proof the article had pointed out to show that things can hardly grow in some areas is the ___.", answer: ["soil samples"], explanation: "Các mẫu đất (soil samples) chứng minh cây khó phát triển." },
+                    { number: 25, type: "text", prompt: "The relation between the number of farmers and the acreage of woodland is ___.", answer: ["inverse"], explanation: "Mối quan hệ tỉ lệ nghịch (inverse)." },
+                    { number: 26, type: "text", prompt: "One reason for plants cannot grow is that the earth contains too much ___.", answer: ["saline", "salt"], explanation: "Đất chứa quá nhiều muối/độ mặn (saline)." },
+                    { number: 27, type: "text", prompt: "Researchers have carried out a test to show the ___ of the solution.", answer: ["ionisation", "ionization"], explanation: "Sự ion hóa (ionisation) của dung dịch." },
+                    { number: 28, type: "text", prompt: "The possible range of salinity to grow plants is ___.", answer: ["narrow"], explanation: "Biên độ độ mặn có thể trồng cây rất hẹp (narrow)." },
+                    { number: 29, type: "text", prompt: "The ___ in Dr Horst's books are useful and worth studying.", answer: ["photographs", "photos"], explanation: "Các bức ảnh (photographs) trong sách của Tiến sĩ Horst rất hữu ích." },
+                    { number: 30, type: "text", prompt: "The student needs a ___ to do his presentation.", answer: ["map"], explanation: "Sinh viên cần một tấm bản đồ (map) để thuyết trình." }
+                ],
+                transcript: "Test 30 Section 3 Key Highlights: [[adverse]] effect, [[deforestation]], rather than [[jungle]], [[soil samples]], [[inverse]] relation, too much [[saline]], [[ionisation]], [[narrow]] range, [[photographs]] in Dr Horst's books, needs a [[map]]."
+            },
+            {
+                id: "t30_s4",
+                questionType: "completion",
+                title: "Test 30 - Section 4: Beneficial & Harmful Insects (Q31-40)",
+                part: "Part 4",
+                instruction: "Complete the sentences and notes below. Write NO MORE THAN TWO WORDS for each answer.",
+                formHeading: "INSECTS & PEST CONTROL METHODS",
+                audioUrl: "audioListening/Test30_section4.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 31, type: "text", prompt: "Bees that help with pollination benefit flowers and ___.", answer: ["fruit trees"], explanation: "Ong thụ phấn có lợi cho hoa và cây ăn quả (fruit trees)." },
+                    { number: 32, type: "text", prompt: "Bees produce wax that can be made into candles and ___.", answer: ["polish", "furniture polish"], explanation: "Sáp ong dùng làm nến và sáp đánh bóng đồ gỗ (furniture polish)." },
+                    { number: 33, type: "text", prompt: "Dragonflies primarily eat ___.", answer: ["mosquitoes", "mosquitos"], explanation: "Chuồn chuồn chủ yếu ăn muỗi (mosquitoes)." },
+                    { number: 34, type: "text", prompt: "Insects in summer can carry such deadly diseases as malaria, ___ and sleeping sickness.", answer: ["yellow fever"], explanation: "Bệnh sốt vàng da (yellow fever)." },
+                    { number: 35, type: "text", prompt: "Harmful insects may destroy crops, clothes, furniture, and even the ___.", answer: ["whole building", "building"], explanation: "Phá hủy mùa màng, quần áo, nội thất và cả tòa nhà (whole building)." },
+                    { number: 36, type: "text", prompt: "[Chemical Method] They are effective on a ___.", answer: ["small scale", "small-scale"], explanation: "Chỉ hiệu quả ở quy mô nhỏ (small scale)." },
+                    { number: 37, type: "text", prompt: "[Chemical Method] They can bring harm to ___.", answer: ["humans"], explanation: "Gây hại cho con người (humans)." },
+                    { number: 38, type: "text", prompt: "[Chemical Method] Insects become ___ to the chemicals quickly.", answer: ["resistant"], explanation: "Côn trùng nhanh chóng kháng thuốc (resistant)." },
+                    { number: 39, type: "text", prompt: "[Biological methods] These methods are ___ than chemical methods.", answer: ["cheaper"], explanation: "Phương pháp sinh học rẻ hơn (cheaper) phương pháp hóa học." },
+                    { number: 40, type: "text", prompt: "[Breeding control] One needs to understand the insects' ___.", answer: ["life cycle"], explanation: "Cần hiểu rõ vòng đời (life cycle) của côn trùng." }
+                ],
+                transcript: "Test 30 Section 4 Key Highlights: flowers and [[fruit trees]], candles and [[furniture polish]], eat [[mosquitoes]], [[yellow fever]], even the [[whole building]], on a [[small scale]], harm to [[humans]], become [[resistant]], [[cheaper]] than chemical methods, insects' [[life cycle]]."
+            },
+
+            // ==================== TEST 29 ====================
+            {
+                id: "t29_s1_a",
+                questionType: "completion",
+                title: "Test 29 - Section 1 (Q1-6): Moving Company Service Report",
+                part: "Part 1",
+                instruction: "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "MOVING COMPANY SERVICE REPORT (Example: Jane Bond)",
+                audioUrl: "audioListening/Test29_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 1, type: "text", prompt: "Phone Number: ___", answer: ["94635550"], explanation: "Số điện thoại: 94635550." },
+                    { number: 2, type: "text", prompt: "USA Address: 509 ___", answer: ["Clark House"], explanation: "509 Clark House." },
+                    { number: 3, type: "text", prompt: "Street: 1137 ___, Seattle", answer: ["University Drive"], explanation: "1137 University Drive, Seattle." },
+                    { number: 4, type: "text", prompt: "Packing Day: ___ (Date: 11th March)", answer: ["Monday"], explanation: "Ngày đóng gói là thứ Hai (Monday)." },
+                    { number: 5, type: "text", prompt: "Clean-up Day: ___ 14th (by 5:00 p.m.)", answer: ["Thursday"], explanation: "Ngày dọn dẹp là thứ Năm ngày 14 (Thursday)." },
+                    { number: 6, type: "text", prompt: "Storage Time: ___", answer: ["a month", "one month", "1 month"], explanation: "Thời gian lưu kho: 1 tháng (one month)." }
+                ],
+                transcript: "Test 29 Section 1 (Q1-6) Key Highlights: Phone [[94635550]], 509 [[Clark House]], 1137 [[University Drive]], Packing Day [[Monday]], Clean-up [[Thursday]] 14th, Storage Time [[one month]]."
+            },
+            {
+                id: "t29_s1_b",
+                questionType: "matching",
+                title: "Test 29 - Section 1 (Q7-10): Packing Items Allocation",
+                part: "Part 1",
+                instruction: "Where does the speaker decide to put items in? Drag and drop (or click) A, B, or C next to questions 7-10.",
+                sharedOptions: [
+                    "A. in emergency pack",
+                    "B. in personal package",
+                    "C. in storage with the furniture"
+                ],
+                audioUrl: "audioListening/Test29_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 7, type: "match", prompt: "cutlery and dishes", answer: ["A"], explanation: "Dao kéo và bát đĩa cho vào túi khẩn cấp (A)." },
+                    { number: 8, type: "match", prompt: "kettle", answer: ["C"], explanation: "Ấm đun nước cất vào kho cùng đồ nội thất (C)." },
+                    { number: 9, type: "match", prompt: "alarm clock", answer: ["B"], explanation: "Đồng hồ báo thức để trong hành lý cá nhân (B)." },
+                    { number: 10, type: "match", prompt: "CD player", answer: ["C"], explanation: "Đầu đĩa CD cất vào kho cùng đồ nội thất (C)." }
+                ],
+                transcript: "Test 29 Section 1 (Q7-10): cutlery and dishes -> [[A (emergency pack)]], kettle -> [[C (storage)]], alarm clock -> [[B (personal package)]], CD player -> [[C (storage)]]."
+            },
+            {
+                id: "t29_s2_a",
+                questionType: "completion",
+                title: "Test 29 - Section 2 (Q11-16): Annual Wullaballoo Conference",
+                part: "Part 2",
+                instruction: "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "ANNUAL WULLABALLOO CONFERENCE TIMETABLE",
+                audioUrl: "audioListening/Test29_section2.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 11, type: "text", prompt: "[9:00 a.m.] Title of the lecture: ___", answer: ["Computer as Teacher"], explanation: "Tiêu đề bài giảng: Computer as Teacher." },
+                    { number: 12, type: "text", prompt: "[9:00 a.m.] Lecturer: John Smith from the ___", answer: ["University of Melbourne"], explanation: "Giảng viên đến từ Đại học Melbourne." },
+                    { number: 13, type: "text", prompt: "[1:00 p.m.] Lunch at Sea View Restaurant on the ___", answer: ["top floor"], explanation: "Nhà hàng Sea View nằm trên tầng cao nhất (top floor)." },
+                    { number: 14, type: "text", prompt: "[1:00 p.m.] Take the lift on the ___", answer: ["ground floor"], explanation: "Đi thang máy ở tầng trệt (ground floor)." },
+                    { number: 15, type: "text", prompt: "[Afternoon tea] Time: ___ p.m. (Ballroom)", answer: ["3:10", "3.10"], explanation: "Tiệc trà chiều lúc 3:10 p.m." },
+                    { number: 16, type: "text", prompt: "[5:10-6:10 p.m.] Informal reception location: ___", answer: ["Palm Lounge"], explanation: "Tiệc đón tiếp thân mật tại Palm Lounge." }
+                ],
+                transcript: "Test 29 Section 2 (Q11-16): [[Computer as Teacher]], [[University of Melbourne]], [[top floor]], [[ground floor]], [[3:10]] p.m., [[Palm Lounge]]."
+            },
+            {
+                id: "t29_s2_b",
+                questionType: "multiple_choice",
+                title: "Test 29 - Section 2 (Q17-20): Conference Tickets & Trip",
+                part: "Part 2",
+                instruction: "Choose the correct letter, A, B, or C.",
+                audioUrl: "audioListening/Test29_section2.mp3",
+                imageUrl: "",
+                questions: [
+                    {
+                        number: 17, type: "choice", prompt: "Tickets are available",
+                        options: ["A. only at the reception desk.", "B. tomorrow evening.", "C. at any time before the reception."],
+                        answer: ["C"], explanation: "Vé có sẵn bất cứ lúc nào trước buổi tiệc đón tiếp (C)."
+                    },
+                    {
+                        number: 18, type: "choice", prompt: "The delegates will be charged ........",
+                        options: ["A. $6.50", "B. $15.00", "C. $25.00"],
+                        answer: ["B"], explanation: "Đại biểu được tính phí ưu đãi $15.00 (B)."
+                    },
+                    {
+                        number: 19, type: "choice", prompt: "The restaurant is famous for",
+                        options: ["A. steak.", "B. fish.", "C. barbecue."],
+                        answer: ["B"], explanation: "Nhà hàng nổi tiếng với các món cá (fish - B)."
+                    },
+                    {
+                        number: 20, type: "choice", prompt: "The trip on Sunday costs",
+                        options: ["A. $35 in total.", "B. $35 plus entrance fees.", "C. $35 plus lunch."],
+                        answer: ["A"], explanation: "Chuyến đi Chủ nhật có giá trọn gói $35 (A)."
+                    }
+                ],
+                transcript: "Test 29 Section 2 (Q17-20): 17-[[C]], 18-[[B ($15.00)]], 19-[[B (fish)]], 20-[[A ($35 in total)]]."
+            },
+            {
+                id: "t29_s3",
+                questionType: "multiple_choice",
+                title: "Test 29 - Section 3 (Q21-29): General Course Details",
+                part: "Part 3",
+                instruction: "Q21-26: Choose A, B, or C | Q27-29: Choose THREE compulsory courses (C, E, F) | Q30: Textbook allowance.",
+                audioUrl: "audioListening/Test29_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 21, type: "choice", prompt: "What is the defining characteristic of a specialised course?", options: ["A. Taking a proficiency exam", "B. Attending the class frequently", "C. Compulsory and regular"], answer: ["C"], explanation: "Khóa chuyên ngành có tính bắt buộc và thường xuyên (C)." },
+                    { number: 22, type: "choice", prompt: "The Microbiology courses are available for", options: ["A. full-time and flexible-time students.", "B. Microbiology students only.", "C. students on a flexible schedule."], answer: ["A"], explanation: "Mở cho cả sinh viên toàn thời gian và linh hoạt (A)." },
+                    { number: 23, type: "choice", prompt: "The Biology courses are available for", options: ["A. all students.", "B. full-time students only.", "C. freshmen only."], answer: ["B"], explanation: "Chỉ dành cho sinh viên toàn thời gian (B)." },
+                    { number: 24, type: "choice", prompt: "Who are interested in Microbiology courses?", options: ["A. People who need work experience", "B. People from off-campus", "C. People who work at hospital"], answer: ["B"], explanation: "Những người bên ngoài khuôn viên trường (B)." },
+                    { number: 25, type: "choice", prompt: "A Medical Science course will be opened next year because", options: ["A. there are no experimental facilities.", "B. the lab equipment is too expensive.", "C. the building is damaged."], answer: ["A"], explanation: "Hiện chưa có cơ sở vật chất thí nghiệm (A)." },
+                    { number: 26, type: "choice", prompt: "Which is the quickest increasing subject in enrolment?", options: ["A. Medical Science", "B. Statistics", "C. Environmental Science"], answer: ["C"], explanation: "Khoa học Môi trường tăng nhanh nhất (C)." },
+                    { number: 27, type: "choice", prompt: "Compulsory Course 1 (Chọn 1 trong 3 môn bắt buộc: C, E, F)", options: ["C. Mathematics", "E. Statistics", "F. Medicine", "A. Medical Science", "B. Computing"], answer: ["C"], explanation: "3 môn bắt buộc là C (Mathematics), E (Statistics), F (Medicine)." },
+                    { number: 28, type: "choice", prompt: "Compulsory Course 2 (Chọn môn thứ hai trong nhóm C, E, F)", options: ["C. Mathematics", "E. Statistics", "F. Medicine", "D. Laboratory Techniques", "G. Environmental Science"], answer: ["E"], explanation: "Môn bắt buộc thứ hai: E (Statistics)." },
+                    { number: 29, type: "choice", prompt: "Compulsory Course 3 (Chọn môn thứ ba trong nhóm C, E, F)", options: ["C. Mathematics", "E. Statistics", "F. Medicine", "B. Computing", "G. Environmental Science"], answer: ["F"], explanation: "Môn bắt buộc thứ ba: F (Medicine)." }
+                ],
+                transcript: "Test 29 Section 3 Key: 21-[[C]], 22-[[A]], 23-[[B]], 24-[[B]], 25-[[A]], 26-[[C]], 27-29-[[C, E, F]]. (Q30 Note: $1,500 cash as a [[textbook allowance]])."
+            },
+            {
+                id: "t29_s4",
+                questionType: "completion",
+                title: "Test 29 - Section 4 (Q31-40): How to Choose Flooring Materials",
+                part: "Part 4",
+                instruction: "Complete the notes and table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "HOW TO CHOOSE FLOORING MATERIALS",
+                audioUrl: "audioListening/Test29_section4.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 31, type: "text", prompt: "There are some man-made materials like ___.", answer: ["plastic"], explanation: "Vật liệu nhân tạo như nhựa (plastic)." },
+                    { number: 32, type: "text", prompt: "Before being used, material undergoes ___.", answer: ["processing"], explanation: "Trải qua quá trình xử lý (processing)." },
+                    { number: 33, type: "text", prompt: "Wood should be cut and ___.", answer: ["seasoned", "properly seasoned"], explanation: "Gỗ cần được cắt và phơi khô/xử lý (seasoned)." },
+                    { number: 34, type: "text", prompt: "Stone should be cut and ___.", answer: ["polished"], explanation: "Đá cần được cắt và đánh bóng (polished)." },
+                    { number: 35, type: "text", prompt: "Aside from environmental factors, one should take ___ into account during construction.", answer: ["cost", "the cost"], explanation: "Cần cân nhắc chi phí (cost)." },
+                    { number: 36, type: "text", prompt: "Some properties of materials affect mood, such as ___, texture, and colour.", answer: ["grain pattern", "grain patterns"], explanation: "Vân gỗ (grain patterns), kết cấu và màu sắc." },
+                    { number: 37, type: "text", prompt: "Use a mathematical formula to choose wood, because ___ are subjective.", answer: ["words"], explanation: "Từ ngữ (words) mang tính chủ quan." },
+                    { number: 38, type: "text", prompt: "[Table] White-painted plastic reflectance rate: Approximately ___", answer: ["0.8"], explanation: "Hệ số phản xạ khoảng 0.8." },
+                    { number: 39, type: "text", prompt: "[Table] Quarry tile reflectance rate: Approximately ___", answer: ["0.1"], explanation: "Gạch nung có hệ số phản xạ khoảng 0.1." },
+                    { number: 40, type: "text", prompt: "[Table] Material with reflectance rate Almost 0.0: ___", answer: ["black velvet"], explanation: "Nhung đen (black velvet) có độ phản xạ gần bằng 0.0." }
+                ],
+                transcript: "Test 29 Section 4 Key: [[plastic]], [[processing]], [[seasoned]], [[polished]], [[cost]], [[grain patterns]], [[words]], [[0.8]], [[0.1]], [[black velvet]]."
+            },
+
+            // ==================== TEST 28 ====================
+            {
+                id: "t28_s1",
+                questionType: "completion",
+                title: "Test 28 - Section 1 (Q4-10): Thomas House Rules & Information",
+                part: "Part 1",
+                instruction: "Q4-7: Write ONE WORD ONLY | Q8-10: Write NO MORE THAN THREE WORDS AND/OR A NUMBER (Q1=C, Q2-3=C, E).",
+                formHeading: "THOMAS HOUSE – ACCOMMODATION RULES",
+                audioUrl: "audioListening/Test28_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 4, type: "text", prompt: "[Table] Bedroom and bathroom: ___", answer: ["non-smoking", "nonsmoking"], explanation: "Khu vực cấm hút thuốc (non-smoking)." },
+                    { number: 5, type: "text", prompt: "[Table] ___ room: Use before 11 p.m.", answer: ["laundry", "Laundry"], explanation: "Phòng giặt là (laundry room) dùng trước 11 giờ tối." },
+                    { number: 6, type: "text", prompt: "[Table] Lounge: ___ after 11 p.m.", answer: ["quiet", "Quiet"], explanation: "Giữ yên lặng (quiet) sau 11 giờ tối." },
+                    { number: 7, type: "text", prompt: "[Table] Yard: No ___ is allowed.", answer: ["parking"], explanation: "Cấm đỗ xe (parking) trong sân." },
+                    { number: 8, type: "text", prompt: "___ is only allowed on weekends.", answer: ["Party", "Parties", "A party"], explanation: "Chỉ được tổ chức tiệc (party) vào cuối tuần." },
+                    { number: 9, type: "text", prompt: "The opening time of the front door is ___.", answer: ["6:00 am", "6 am", "6.00 am"], explanation: "Cửa chính mở lúc 6:00 sáng." },
+                    { number: 10, type: "text", prompt: "You can go to Room 101 beside reception to get a ___.", answer: ["front door key"], explanation: "Lấy chìa khóa cửa chính (front door key) ở phòng 101." }
+                ],
+                transcript: "Test 28 Section 1 Key: Q1=C (private house), Q2-3=C, E (computer room, garage). Q4: [[non-smoking]], Q5: [[laundry]], Q6: [[quiet]], Q7: [[parking]], Q8: [[party]], Q9: [[6:00 am]], Q10: [[front door key]]."
+            },
+            {
+                id: "t28_s2",
+                questionType: "completion",
+                title: "Test 28 - Section 2 (Q11-20): Tennis & Soccer Tournament",
+                part: "Part 2",
+                instruction: "Q11-17: NO MORE THAN TWO WORDS AND/OR A NUMBER | Q18-20: NO MORE THAN TWO WORDS.",
+                formHeading: "SPORTS TOURNAMENT SCHEDULE & RULES",
+                audioUrl: "audioListening/Test28_section2.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 11, type: "text", prompt: "[Tennis] Number of teams: ___", answer: ["6", "six"], explanation: "6 đội tham gia quần vợt." },
+                    { number: 12, type: "text", prompt: "[Soccer] Age: Up to ___", answer: ["20", "twenty"], explanation: "Độ tuổi bóng đá lên đến 20." },
+                    { number: 13, type: "text", prompt: "[Item] ___: court 2 (Tennis) / court 4 (Soccer)", answer: ["venue", "Venue"], explanation: "Địa điểm thi đấu (venue)." },
+                    { number: 14, type: "text", prompt: "[Soccer] Venue: ___", answer: ["court 4"], explanation: "Bóng đá thi đấu ở sân số 4 (court 4)." },
+                    { number: 15, type: "text", prompt: "[Tennis] Date: ___", answer: ["Sunday afternoons"], explanation: "Quần vợt diễn ra vào chiều Chủ nhật (Sunday afternoons)." },
+                    { number: 16, type: "text", prompt: "[Soccer] Date: ___ evenings", answer: ["Saturday"], explanation: "Bóng đá diễn ra vào các tối thứ Bảy (Saturday)." },
+                    { number: 17, type: "text", prompt: "[Item] ___: George Hansen (Tennis) / Paul Bhatt (Soccer)", answer: ["coach", "Coach"], explanation: "Huấn luyện viên (coach)." },
+                    { number: 18, type: "text", prompt: "The match always begins with a ___.", answer: ["barbecue", "barbecue dinner"], explanation: "Luôn bắt đầu bằng tiệc nướng (barbecue dinner)." },
+                    { number: 19, type: "text", prompt: "___ will be awarded an honour and prize.", answer: ["MVP"], explanation: "Cầu thủ xuất sắc nhất (MVP) được trao giải." },
+                    { number: 20, type: "text", prompt: "All players must write a ___ by April 18th.", answer: ["confirm letter", "confirmation letter"], explanation: "Viết thư xác nhận (confirm letter) trước 18/4." }
+                ],
+                transcript: "Test 28 Section 2 Key: [[6]], [[20]], [[venue]], [[court 4]], [[Sunday afternoons]], [[Saturday]], [[coach]], [[barbecue dinner]], [[MVP]], [[confirm letter]]."
+            },
+            {
+                id: "t28_s3",
+                questionType: "matching",
+                title: "Test 28 - Section 3 (Q25-28): Tutor Reference Book Recommendations",
+                part: "Part 3",
+                instruction: "What recommendations does the tutor make about the reference books? Drag and drop (or click) A-F next to Q25-28.",
+                sharedOptions: [
+                    "A. All",
+                    "B. Research method",
+                    "C. Main Body",
+                    "D. Conclusion",
+                    "E. Avoid",
+                    "F. Argument"
+                ],
+                audioUrl: "audioListening/Test28_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 25, type: "match", prompt: "Bayer", answer: ["A"], explanation: "Đọc toàn bộ sách của Bayer (A - All)." },
+                    { number: 26, type: "match", prompt: "Oliver", answer: ["F"], explanation: "Tham khảo phần lập luận của Oliver (F - Argument)." },
+                    { number: 27, type: "match", prompt: "Billy", answer: ["E"], explanation: "Tránh dùng cuốn của Billy (E - Avoid)." },
+                    { number: 28, type: "match", prompt: "Andrew", answer: ["D"], explanation: "Xem phần kết luận của Andrew (D - Conclusion)." }
+                ],
+                transcript: "Test 28 Section 3 Key: Q21=614, Q22=2:00 p.m., Q23=extend thesis deadline, Q24=reading materials. Q25: Bayer -> [[A (All)]], Q26: Oliver -> [[F (Argument)]], Q27: Billy -> [[E (Avoid)]], Q28: Andrew -> [[D (Conclusion)]]. Q29-30=A, D."
+            },
+            {
+                id: "t28_s4",
+                questionType: "completion",
+                title: "Test 28 - Section 4 (Q31-40): Magic Meteor Astronomy",
+                part: "Part 4",
+                instruction: "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "MAGIC METEOR ASTRONOMY",
+                audioUrl: "audioListening/Test28_section4.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 31, type: "text", prompt: "Meteors are usually named ___.", answer: ["shooting star", "shooting stars"], explanation: "Sao băng (shooting star)." },
+                    { number: 32, type: "text", prompt: "Meteoroids belong to inner ___ system.", answer: ["solar"], explanation: "Hệ Mặt Trời (solar system)." },
+                    { number: 33, type: "text", prompt: "Meteor storms are more beautiful and amazing than ___.", answer: ["meteor showers"], explanation: "Đẹp hơn mưa sao băng thông thường (meteor showers)." },
+                    { number: 34, type: "text", prompt: "The biggest meteor storm happened in ___.", answer: ["1833"], explanation: "Trận bão sao băng lớn nhất năm 1833." },
+                    { number: 35, type: "text", prompt: "Leonids are usually connected with ___.", answer: ["comets"], explanation: "Liên quan đến sao chổi (comets)." },
+                    { number: 36, type: "text", prompt: "A ___ is brighter than any of the stars and planets.", answer: ["fireball"], explanation: "Cầu lửa (fireball) sáng hơn mọi vì sao." },
+                    { number: 37, type: "text", prompt: "Most meteors appear colour of ___.", answer: ["white"], explanation: "Hầu hết sao băng có màu trắng (white)." },
+                    { number: 38, type: "text", prompt: "In the 17th Century, many people regarded meteorite as ___.", answer: ["thunderstorms", "thunderstones"], explanation: "Được coi là đá sấm sét (thunderstones / thunderstorms)." },
+                    { number: 39, type: "text", prompt: "The most magnificent meteorite event took place on ___ 1908.", answer: ["June 30", "June 30th", "30 June", "30th June"], explanation: "Sự kiện Tunguska ngày 30 tháng 6 năm 1908." },
+                    { number: 40, type: "text", prompt: "Dinosaurs became extinct about ___ years ago.", answer: ["65 million"], explanation: "Khủng long tuyệt chủng khoảng 65 triệu năm trước." }
+                ],
+                transcript: "Test 28 Section 4 Key: [[shooting star]], [[solar]], [[meteor showers]], [[1833]], [[comets]], [[fireball]], [[white]], [[thunderstones]], [[June 30th]] 1908, [[65 million]] years ago."
+            },
+
+            // ==================== TEST 27 ====================
+            {
+                id: "t27_s1_a",
+                questionType: "completion",
+                title: "Test 27 - Section 1 (Q1-6): Optometrist Patient Record",
+                part: "Part 1",
+                instruction: "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "PATIENT RECORD (Appointment: 10:00 am)",
+                audioUrl: "audioListening/Test27_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 1, type: "text", prompt: "Given names: Simon ___ (Family name: Lee)", answer: ["Anthony"], explanation: "Tên đệm: Anthony." },
+                    { number: 2, type: "text", prompt: "Date of birth: ___ 1989", answer: ["1st June", "1 June", "June 1", "June 1st"], explanation: "Ngày sinh: 1 tháng 6 năm 1989." },
+                    { number: 3, type: "text", prompt: "Address: ___ Adams Terrace, Wellington", answer: ["University Hall"], explanation: "Địa chỉ: University Hall, Adams Terrace." },
+                    { number: 4, type: "text", prompt: "Name of insurance company: ___", answer: ["Health for Life"], explanation: "Công ty bảo hiểm: Health for Life." },
+                    { number: 5, type: "text", prompt: "Date of last eye test: ___", answer: ["September 2006"], explanation: "Lần khám mắt gần nhất: tháng 9 năm 2006." },
+                    { number: 6, type: "text", prompt: "Patient's observations: Problems seeing ___", answer: ["in the distance", "distance"], explanation: "Gặp vấn đề khi nhìn xa (in the distance)." }
+                ],
+                transcript: "Test 27 Section 1 (Q1-6) Key: Simon [[Anthony]] Lee, [[1st June]] 1989, [[University Hall]], [[Health for Life]], [[September 2006]], seeing [[in the distance]]."
+            },
+            {
+                id: "t27_s1_b",
+                questionType: "short_answer",
+                title: "Test 27 - Section 1 (Q7-10): Choosing Glasses & Payment",
+                part: "Part 1",
+                instruction: "Answer the questions below. Write NO MORE THAN THREE WORDS for each answer.",
+                audioUrl: "audioListening/Test27_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 7, type: "text", prompt: "When must Simon wear his glasses? ___", answer: ["for driving", "driving"], explanation: "Simon phải đeo kính khi lái xe (for driving)." },
+                    { number: 8, type: "text", prompt: "What type of glasses are the least expensive? ___", answer: ["the full frame", "full frame"], explanation: "Loại gọng nguyên khung (the full frame) rẻ nhất." },
+                    { number: 9, type: "text", prompt: "What is good about the glasses Simon chooses? ___", answer: ["they are strong", "strong"], explanation: "Ưu điểm là gọng rất bền/chắc chắn (they are strong)." },
+                    { number: 10, type: "text", prompt: "How does Simon decide to pay? ___", answer: ["in cash", "by cash", "cash"], explanation: "Simon thanh toán bằng tiền mặt (in cash)." }
+                ],
+                transcript: "Test 27 Section 1 (Q7-10) Key: 7-[[for driving]], 8-[[the full frame]], 9-[[they are strong]], 10-[[in cash]]."
+            },
+            {
+                id: "t27_s2_plan",
+                questionType: "map_diagram",
+                title: "Test 27 - Section 2 (Q13-16): Taj Mahal Site Plan Labelling",
+                part: "Part 2",
+                instruction: "Label the plan below. Write NO MORE THAN THREE WORDS for each answer.",
+                audioUrl: "audioListening/Test27_section2.mp3",
+                imageUrl: "audioListening/Test27_section2.jpg",
+                questions: [
+                    { number: 13, type: "text", prompt: " ___", answer: ["The Main Gateway", "Main Gateway"], explanation: "Cổng chính (The Main Gateway)." },
+                    { number: 14, type: "text", prompt: " ___", answer: ["the 16 flower beds", "16 flower beds", "the sixteen flower beds", "flower beds"], explanation: "16 luống hoa (the 16 flower beds)." },
+                    { number: 15, type: "text", prompt: " ___", answer: ["a raised pond", "the raised pond", "raised pond", "pond"], explanation: "Hồ nước nâng cao ở trung tâm (a raised pond)." },
+                    { number: 16, type: "text", prompt: " ___", answer: ["a Mosque", "the Mosque", "Mosque"], explanation: "Nhà thờ Hồi giáo (a Mosque) đối diện Rest House." }
+                ],
+                transcript: "Test 27 Section 2 Key: Q11=C, Q12=A. Plan Labelling: 13-[[The Main Gateway]], 14-[[the 16 flower beds]], 15-[[a raised pond]], 16-[[a Mosque]]. Q17=C, Q18=river, Q19=(supply) tanks, Q20=fountains."
+            },
+            {
+                id: "t27_s2_flow",
+                questionType: "completion",
+                title: "Test 27 - Section 2 (Q18-20): Taj Mahal Water System Flow-chart",
+                part: "Part 2",
+                instruction: "Complete the flow chart below. Write NO MORE THAN TWO WORDS for each answer.",
+                formHeading: "HOW RUNNING WATER IS PROVIDED AT TAJ MAHAL",
+                audioUrl: "audioListening/Test27_section2.mp3",
+                imageUrl: "audioListening/Test27_section2.jpg",
+                questions: [
+                    { number: 18, type: "text", prompt: "Step 1: Water taken from the ___ by bullocks.", answer: ["river"], explanation: "Nước được bò kéo lên từ dòng sông (river)." },
+                    { number: 19, type: "text", prompt: "Step 2: Water channelled into the ___.", answer: ["supply tanks", "tanks"], explanation: "Dẫn vào các bể chứa cấp nước (supply tanks)." },
+                    { number: 20, type: "text", prompt: "Step 3: Water piped to the ___.", answer: ["fountains"], explanation: "Dẫn ống tới các đài phun nước (fountains)." }
+                ],
+                transcript: "Test 27 Section 2 (Q18-20): Water taken from the [[river]] -> channelled into the [[supply tanks]] -> piped to the [[fountains]]."
+            },
+            {
+                id: "t27_s3_mc",
+                questionType: "multiple_choice",
+                title: "Test 27 - Section 3 (Q21-24): Rice Research Discussion",
+                part: "Part 3",
+                instruction: "Choose the correct letter, A, B or C.",
+                audioUrl: "audioListening/Test27_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 21, type: "choice", prompt: "What background information does Daisy give about rice?", options: ["A. Wild rice is grown throughout Asia", "B. Some types of rice need less water than others.", "C. All rice varieties have a lovely aroma"], answer: ["B"], explanation: "Một số giống lúa cần ít nước hơn các giống khác (B)." },
+                    { number: 22, type: "choice", prompt: "Erik says that a priority for rice farmers is to be able to", options: ["A. grow rice without fertilizers.", "B. predict the weather patterns.", "C. manage water resources."], answer: ["C"], explanation: "Ưu tiên hàng đầu là quản lý nguồn nước (C)." },
+                    { number: 23, type: "choice", prompt: "Where is the International Rice Research Institute?", options: ["A. The Philippines", "B. China", "C. Japan"], answer: ["A"], explanation: "Viện Nghiên cứu Lúa gạo Quốc tế đặt tại Philippines (A)." },
+                    { number: 24, type: "choice", prompt: "Scientists in Bangladesh want to find a", options: ["A. more effective type of fertilizer.", "B. strain of rice resistant to flooding.", "C. way to reduce the effects of global warming."], answer: ["B"], explanation: "Tìm giống lúa chịu ngập úng (B)." }
+                ],
+                transcript: "Test 27 Section 3 (Q21-24): 21-[[B]], 22-[[C]], 23-[[A (The Philippines)]], 24-[[B (resistant to flooding)]]."
+            },
+            {
+                id: "t27_s3_match",
+                questionType: "matching",
+                title: "Test 27 - Section 3 (Q25-30): Rice Production by Country",
+                part: "Part 3",
+                instruction: "Which country do the following statements apply to? Drag and drop (or click) A, B, or C next to Q25-30.",
+                sharedOptions: [
+                    "A. Japan",
+                    "B. China",
+                    "C. Thailand"
+                ],
+                audioUrl: "audioListening/Test27_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 25, type: "match", prompt: "They grow the most rice in the world.", answer: ["B"], explanation: "Trung Quốc (B - China) trồng nhiều lúa nhất thế giới." },
+                    { number: 26, type: "match", prompt: "They export the most rice in the world.", answer: ["C"], explanation: "Thái Lan (C - Thailand) xuất khẩu gạo nhiều nhất." },
+                    { number: 27, type: "match", prompt: "They aim to increase the nutritional value of rice.", answer: ["B"], explanation: "Trung Quốc (B - China) hướng tới tăng giá trị dinh dưỡng của gạo." },
+                    { number: 28, type: "match", prompt: "Less rice is eaten than in the past.", answer: ["A"], explanation: "Nhật Bản (A - Japan) tiêu thụ ít cơm hơn trước đây." },
+                    { number: 29, type: "match", prompt: "An annual rice festival takes place.", answer: ["C"], explanation: "Thái Lan (C - Thailand) có lễ hội lúa gạo thường niên." },
+                    { number: 30, type: "match", prompt: "A new type of rice is now popular locally.", answer: ["A"], explanation: "Nhật Bản (A - Japan) có giống gạo mới phổ biến tại địa phương." }
+                ],
+                transcript: "Test 27 Section 3 (Q25-30): 25-[[B]], 26-[[C]], 27-[[B]], 28-[[A]], 29-[[C]], 30-[[A]]."
+            },
+            {
+                id: "t27_s4",
+                questionType: "completion",
+                title: "Test 27 - Section 4 (Q31-40): Radio Writing Techniques",
+                part: "Part 4",
+                instruction: "Q31-33: ONE WORD ONLY | Q34-40: NO MORE THAN THREE WORDS.",
+                formHeading: "RADIO WRITING – SCRIPTING FOR LISTENERS",
+                audioUrl: "audioListening/Test27_section4.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 31, type: "text", prompt: "You may have to ignore some of the ordinary ___ of writing.", answer: ["rules"], explanation: "Bỏ qua một số quy tắc (rules) viết thông thường." },
+                    { number: 32, type: "text", prompt: "Written words do not indicate things like emphasis, the ___ of reading or where to pause.", answer: ["speed"], explanation: "Tốc độ (speed) đọc." },
+                    { number: 33, type: "text", prompt: "A script needs to sound like a ___.", answer: ["conversation"], explanation: "Kịch bản cần nghe tự nhiên như một cuộc trò chuyện (conversation)." },
+                    { number: 34, type: "text", prompt: "Imagine telling your ___ about a film.", answer: ["grandmother"], explanation: "Hãy tưởng tượng đang kể cho bà của bạn (grandmother) nghe về một bộ phim." },
+                    { number: 35, type: "text", prompt: "Create an informal tone: e.g. use words like ___.", answer: ["us and we"], explanation: "Dùng các đại từ thân mật như 'us and we'." },
+                    { number: 36, type: "text", prompt: "Remember: listeners cannot ask questions and you cannot ___ ideas.", answer: ["repeat"], explanation: "Bạn không thể lặp lại (repeat) ý tưởng." },
+                    { number: 37, type: "text", prompt: "Make your script logical: ___ the information.", answer: ["space", "space out"], explanation: "Giãn cách/phân bổ thông tin hợp lý (space out)." },
+                    { number: 38, type: "text", prompt: "Use concrete images e.g. compare the size of a field to a ___.", answer: ["football pitch"], explanation: "So sánh diện tích cánh đồng với một sân bóng đá (football pitch)." },
+                    { number: 39, type: "text", prompt: "Use the ___ to get attention.", answer: ["first sentence"], explanation: "Dùng câu mở đầu (first sentence) để thu hút sự chú ý." },
+                    { number: 40, type: "text", prompt: "Check the script by ___.", answer: ["reading aloud", "reading it aloud"], explanation: "Kiểm tra kịch bản bằng cách đọc thành tiếng (reading it aloud)." }
+                ],
+                transcript: "Test 27 Section 4 Key: [[rules]], [[speed]], [[conversation]], [[grandmother]], [[us and we]], [[repeat]], [[space out]], [[football pitch]], [[first sentence]], [[reading it aloud]]."
+            },
+
+            // ==================== TEST 24 ====================
+            {
+                id: "t24_s1",
+                questionType: "completion",
+                title: "Test 24 - Section 1 (Q1-10): House Rental Notes",
+                part: "Part 1",
+                instruction: "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                formHeading: "HOUSE RENTAL (Name: Mary Collins | Postcode: GA58ER)",
+                audioUrl: "audioListening/Test24_section1.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 1, type: "text", prompt: "Facility available: ___", answer: ["swimming pool"], explanation: "Tiện ích có sẵn: hồ bơi (swimming pool)." },
+                    { number: 2, type: "text", prompt: "General layout: upstairs: living room, bedrooms; downstairs: ___", answer: ["dining room"], explanation: "Tầng dưới có phòng ăn (dining room)." },
+                    { number: 3, type: "text", prompt: "Car park: availability of a large ___", answer: ["garage"], explanation: "Có nhà để xe lớn (garage)." },
+                    { number: 4, type: "text", prompt: "Shopping: at the ___", answer: ["local supermarket"], explanation: "Mua sắm tại siêu thị địa phương (local supermarket)." },
+                    { number: 5, type: "text", prompt: "Place for children playing: ___", answer: ["park", "a park"], explanation: "Chỗ vui chơi cho trẻ em: công viên (park)." },
+                    { number: 6, type: "text", prompt: "Education resources: a ___ in the community", answer: ["primary school"], explanation: "Có trường tiểu học (primary school) trong khu dân cư." },
+                    { number: 7, type: "text", prompt: "Rent: $980 a month (including the maintenance fees of the ___)", answer: ["garden"], explanation: "Bao gồm phí chăm sóc khu vườn (garden)." },
+                    { number: 8, type: "text", prompt: "Date of house available: ___", answer: ["23rd April", "23 April", "April 23", "April 23rd"], explanation: "Nhà trống từ ngày 23 tháng 4 (23rd April)." },
+                    { number: 9, type: "text", prompt: "Viewing arrangement (time): meet at ___", answer: ["10.15 a.m.", "10:15 a.m.", "10.15 am", "10:15 am"], explanation: "Gặp xem nhà lúc 10:15 sáng." },
+                    { number: 10, type: "text", prompt: "Address: 8 ___", answer: ["Spring Street"], explanation: "Địa chỉ: số 8 phố Spring (Spring Street)." }
+                ],
+                transcript: "Test 24 Section 1 Key: [[swimming pool]], [[dining room]], [[garage]], [[local supermarket]], [[park]], [[primary school]], [[garden]], [[23rd April]], [[10.15 a.m.]], 8 [[Spring Street]]."
+            },
+            {
+                id: "t24_s2_mc",
+                questionType: "multiple_choice",
+                title: "Test 24 - Section 2 (Q11-15): Zoo Improvements & Regulations",
+                part: "Part 2",
+                instruction: "Choose the correct letter, A, B or C.",
+                audioUrl: "audioListening/Test24_section2.mp3",
+                imageUrl: "audioListening/Test24_section2.jpg",
+                questions: [
+                    { number: 11, type: "choice", prompt: "What's the new improvement about the zoo this time?", options: ["A. The zoo has built a new dog-walking area.", "B. The zoo has brought a new batch of animals.", "C. The zoo has expanded its exhibition area."], answer: ["B"], explanation: "Sở thú vừa nhập về một đợt động vật mới (B)." },
+                    { number: 12, type: "choice", prompt: "What is the change for the new regulation enacted in June?", options: ["A. The zoo is not open during the weekdays.", "B. Visitors are allowed to feed the animals at night.", "C. Visitors are allowed to see the animals until the late night."], answer: ["C"], explanation: "Khách được phép tham quan động vật đến tận đêm khuya (C)." },
+                    { number: 13, type: "choice", prompt: "While visiting the kangaroo, which behaviour is forbidden?", options: ["A. Photo-taking", "B. Shouting", "C. Feeding"], answer: ["C"], explanation: "Cấm cho chuột túi ăn (Feeding - C)." },
+                    { number: 14, type: "choice", prompt: "Why is the pye-dog zone temporarily closed?", options: ["A. Because the fence is broken.", "B. Because the pye-dogs are in hibernation.", "C. Because the pye-dog zone is under construction."], answer: ["A"], explanation: "Khu vực chó hoang tạm đóng cửa vì hàng rào bị hỏng (A)." },
+                    { number: 15, type: "choice", prompt: "Where can the visitors buy the discounted ticket?", options: ["A. Gift shop", "B. Photo shop", "C. Reception desk"], answer: ["B"], explanation: "Mua vé giảm giá tại cửa hàng ảnh (Photo shop - B)." }
+                ],
+                transcript: "Test 24 Section 2 (Q11-15): 11-[[B]], 12-[[C]], 13-[[C (Feeding)]], 14-[[A (fence is broken)]], 15-[[B (Photo shop)]]."
+            },
+            {
+                id: "t24_s2_map",
+                questionType: "map_diagram",
+                title: "Test 24 - Section 2 (Q16-20): Zoo Map Labelling",
+                part: "Part 2",
+                instruction: "Label the map below (refer to audioListening/Test24_section2.jpg). Select the correct letter, A-H, next to questions 16-20.",
+                sharedOptions: ["A", "B", "C", "D", "E", "F", "G", "H"],
+                audioUrl: "audioListening/Test24_section2.mp3",
+                imageUrl: "audioListening/Test24_section2.jpg",
+                questions: [
+                    { number: 16, type: "map", prompt: "Bird hide", answer: ["G"], explanation: "Trạm quan sát chim nằm ở góc dưới bên phải (G)." },
+                    { number: 17, type: "map", prompt: "Pye-dog zone", answer: ["B"], explanation: "Khu vực chó hoang nằm phía Bắc gần lối rẽ (B)." },
+                    { number: 18, type: "map", prompt: "Rest area", answer: ["A"], explanation: "Khu nghỉ ngơi hình ngũ giác ở góc Tây Bắc (A)." },
+                    { number: 19, type: "map", prompt: "Kangaroo visiting site", answer: ["F"], explanation: "Khu tham quan chuột túi hình tròn ở phía Tây (F)." },
+                    { number: 20, type: "map", prompt: "Photo shop", answer: ["D"], explanation: "Cửa hàng ảnh nằm ở góc dưới cùng bên trái (D)." }
+                ],
+                transcript: "Test 24 Section 2 Map Key: 16 Bird hide -> [[G]], 17 Pye-dog zone -> [[B]], 18 Rest area -> [[A]], 19 Kangaroo visiting site -> [[F]], 20 Photo shop -> [[D]]."
+            },
+            {
+                id: "t24_s3",
+                questionType: "multiple_choice",
+                title: "Test 24 - Section 3 (Q21-30): Environmental Field Trip Report",
+                part: "Part 3",
+                instruction: "Q21-24: Choose A, B, or C | Q25-30: Choose TWO letters A-E for each pair.",
+                audioUrl: "audioListening/Test24_section3.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 21, type: "choice", prompt: "The course has improved the environment since", options: ["A. it was regulated by law.", "B. more students were involved.", "C. more species were brought from other places."], answer: ["A"], explanation: "Được quy định bởi pháp luật (A)." },
+                    { number: 22, type: "choice", prompt: "What is the biggest reason why the organisation improved greatly?", options: ["A. It was funded by a private investor.", "B. It sold out its shares.", "C. It got the governmental fund in the first year."], answer: ["C"], explanation: "Nhận được nguồn tài trợ của chính phủ trong năm đầu tiên (C)." },
+                    { number: 23, type: "choice", prompt: "What is suggested from the reports?", options: ["A. Resources still need management.", "B. Teachers and the students have benefitted from the field trips.", "C. The environment has been terribly damaged."], answer: ["B"], explanation: "Giáo viên và sinh viên đều hưởng lợi từ các chuyến đi thực địa (B)." },
+                    { number: 24, type: "choice", prompt: "Who did obtain the special experience from the field trip?", options: ["A. students", "B. teachers", "C. researchers"], answer: ["A"], explanation: "Sinh viên (students - A) có được trải nghiệm đặc biệt." },
+                    { number: 25, type: "choice", prompt: "Problem 1 focused in the report (Chọn 1 trong 2 vấn đề: B hoặc D)", options: ["B. soil erosion", "D. forest exploitation", "A. air pollution", "C. overgrazing", "E. water pollution"], answer: ["B"], explanation: "Hai vấn đề trọng tâm là B (soil erosion) và D (forest exploitation)." },
+                    { number: 26, type: "choice", prompt: "Problem 2 focused in the report (Chọn vấn đề thứ hai: B hoặc D)", options: ["B. soil erosion", "D. forest exploitation", "A. air pollution", "C. overgrazing", "E. water pollution"], answer: ["D"], explanation: "Vấn đề thứ hai là D (forest exploitation)." },
+                    { number: 27, type: "choice", prompt: "Benefit 1 to students (Chọn 1 trong 2 lợi ích: A hoặc B)", options: ["A. They become more punctual.", "B. They feel more confident.", "C. They get practical experience.", "D. They learn how to collect data.", "E. They know the importance of environment protection."], answer: ["A"], explanation: "Hai lợi ích được giáo sư nhắc tới là A (more punctual) và B (more confident)." },
+                    { number: 28, type: "choice", prompt: "Benefit 2 to students (Chọn lợi ích thứ hai: A hoặc B)", options: ["A. They become more punctual.", "B. They feel more confident.", "C. They get practical experience.", "D. They learn how to collect data.", "E. They know the importance of environment protection."], answer: ["B"], explanation: "Lợi ích thứ hai là B (feel more confident)." },
+                    { number: 29, type: "choice", prompt: "Rest-time activity 1 (Chọn 1 trong 2 hoạt động: C hoặc D)", options: ["C. interview some teachers", "D. participate in one of fun hobbies", "A. read more reference books", "B. study in library", "E. join in some tutorials"], answer: ["C"], explanation: "Hai việc cô ấy sẽ làm là C (interview some teachers) và D (fun hobbies)." },
+                    { number: 30, type: "choice", prompt: "Rest-time activity 2 (Chọn hoạt động thứ hai: C hoặc D)", options: ["C. interview some teachers", "D. participate in one of fun hobbies", "A. read more reference books", "B. study in library", "E. join in some tutorials"], answer: ["D"], explanation: "Hoạt động thứ hai là D (participate in one of fun hobbies)." }
+                ],
+                transcript: "Test 24 Section 3 Key: 21-[[A]], 22-[[C]], 23-[[B]], 24-[[A]], 25-26-[[B, D]], 27-28-[[A, B]], 29-30-[[C, D]]."
+            },
+            {
+                id: "t24_s4",
+                questionType: "completion",
+                title: "Test 24 - Section 4 (Q31-40): Roberts Company Camera Technology",
+                part: "Part 4",
+                instruction: "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
+                formHeading: "ROBERTS COMPANY – CAMERA TECHNOLOGY",
+                audioUrl: "audioListening/Test24_section4.mp3",
+                imageUrl: "",
+                questions: [
+                    { number: 31, type: "text", prompt: "The most important principle is to improve the ___ development of camera technology.", answer: ["present"], explanation: "Cải thiện sự phát triển hiện tại (present) của công nghệ máy ảnh." },
+                    { number: 32, type: "text", prompt: "Founded by Dwayne Roberts in 1957 and mainly explore ___.", answer: ["new facts"], explanation: "Khám phá những sự thật mới (new facts)." },
+                    { number: 33, type: "text", prompt: "Potential application: discovering ___.", answer: ["other planets"], explanation: "Khám phá các hành tinh khác (other planets)." },
+                    { number: 34, type: "text", prompt: "Searching plants in the rainforest to experiment ___.", answer: ["future medicine"], explanation: "Thử nghiệm y học tương lai (future medicine)." },
+                    { number: 35, type: "text", prompt: "Distributing more across the road network to control ___.", answer: ["traffic"], explanation: "Kiểm soát giao thông (traffic)." },
+                    { number: 36, type: "text", prompt: "At present: ___ are the best sellers in the company.", answer: ["toys", "Toys"], explanation: "Đồ chơi (toys) là mặt hàng bán chạy nhất hiện nay." },
+                    { number: 37, type: "text", prompt: "They are designed to look like ___.", answer: ["animals"], explanation: "Được thiết kế giống các loài động vật (animals)." },
+                    { number: 38, type: "text", prompt: "Working on a tiny ___ to change the way people see photography.", answer: ["camera"], explanation: "Phát triển một chiếc máy ảnh (camera) siêu nhỏ." },
+                    { number: 39, type: "text", prompt: "Other applications: Surgeries could be faster and more ___.", answer: ["efficient"], explanation: "Phẫu thuật nhanh hơn và hiệu quả hơn (efficient)." },
+                    { number: 40, type: "text", prompt: "Students can participate in the ___ organised by the company every year.", answer: ["competitions", "competition"], explanation: "Tham gia các cuộc thi (competitions) do công ty tổ chức hàng năm." }
+                ],
+                transcript: "Test 24 Section 4 Key: [[present]], [[new facts]], [[other planets]], [[future medicine]], [[traffic]], [[toys]], [[animals]], [[camera]], [[efficient]], [[competitions]]."
+            }
+        ];
+
+        // =========================================================================
+        // 3. QUẢN LÝ TRẠNG THÁI, LOCALSTORAGE & BỘ NHỚ FILE CỤC BỘ
+        // =========================================================================
+        const STORAGE_KEY_EXERCISES = 'ielts_cbt_exercises_v2_exam30';
+        const STORAGE_KEY_PROGRESS = 'ielts_cbt_progress_v2_exam30';
+
+        // Bản đồ lưu trữ Blob URL khi người dùng nạp thư mục audioListening/ từ máy tính
+        // Key: tên file viết thường (vd: "test30_section1.mp3") -> Value: blobURL
+        const localMediaRegistry = {};
+
+        let exercises = [];
+        let userProgress = {};
+        let currentCategoryId = null;
+        let currentExercise = null;
+        let userAnswers = {}; // { qIndex: "answerValue" }
+        let isSubmitted = false;
+        let currentZoom = 1.0;
+
+        // Timer CBT (30:00)
+        let timerInterval = null;
+        let remainingSeconds = 30 * 60;
+
+        // Audio State
+        let isUsingSynthDemo = false;
+        let synthInterval = null;
+        let isSynthPlaying = false;
+        let synthDuration = 45;
+        let synthCurrentTime = 0;
+        let synthSpeed = 1.0;
+        let audioCtx = null;
+
+        // Matching click-select state
+        let selectedSourceOption = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDataFromStorage();
+            renderDashboard();
+            setupAudioListeners();
+            setupHighlightContextMenu();
+        });
+
+        function loadDataFromStorage() {
+            const savedEx = localStorage.getItem(STORAGE_KEY_EXERCISES);
+            const savedProg = localStorage.getItem(STORAGE_KEY_PROGRESS);
+            try {
+                exercises = savedEx ? JSON.parse(savedEx) : [...DEFAULT_EXERCISES];
+            } catch (e) {
+                exercises = [...DEFAULT_EXERCISES];
+            }
+            if (!savedEx) saveExercisesToStorage();
+
+            try {
+                userProgress = savedProg ? JSON.parse(savedProg) : {};
+            } catch (e) {
+                userProgress = {};
+            }
+        }
+
+        function saveExercisesToStorage() {
+            localStorage.setItem(STORAGE_KEY_EXERCISES, JSON.stringify(exercises));
+        }
+
+        function saveProgressToStorage() {
+            localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(userProgress));
+        }
+
+        function resetDemoData() {
+            exercises = [...DEFAULT_EXERCISES];
+            userProgress = {};
+            saveExercisesToStorage();
+            saveProgressToStorage();
+            renderDashboard();
+            showToast('Đã khôi phục toàn bộ 20 phần thi từ Exam.docx (Test 24-30)!', 'success');
+        }
+
+        // Xử lý nạp hàng loạt file từ thư mục audioListening/
+        function handleBatchMediaUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            let audioCount = 0;
+            let imgCount = 0;
+
+            files.forEach(file => {
+                const lowerName = file.name.toLowerCase();
+                localMediaRegistry[lowerName] = URL.createObjectURL(file);
+                if (file.type.startsWith('audio/') || lowerName.endsWith('.mp3')) audioCount++;
+                if (file.type.startsWith('image/') || lowerName.endsWith('.jpg') || lowerName.endsWith('.png')) imgCount++;
+            });
+
+            const statusEl = document.getElementById('mediaMapStatusText');
+            if (statusEl) {
+                statusEl.textContent = `Đã nạp sẵn ${audioCount} file âm thanh (.mp3) và ${imgCount} hình ảnh (.jpg/.png) vào bộ nhớ trình duyệt!`;
+            }
+
+            // Nếu đang ở trong phòng thi CBT, tự động cập nhật ngay file của đề hiện tại
+            if (currentExercise) {
+                setupAudioForExercise(currentExercise);
+                renderLeftInfoPane(currentExercise);
+            }
+
+            showToast(`Đã khớp tự động ${audioCount} file MP3 & ${imgCount} file ảnh từ thư mục!`, 'success');
+            event.target.value = '';
+        }
+
+        function resolveMediaUrl(rawPath) {
+            if (!rawPath) return '';
+            const fileName = rawPath.split('/').pop().split('\\').pop().toLowerCase();
+            if (localMediaRegistry[fileName]) {
+                return localMediaRegistry[fileName];
+            }
+            return rawPath;
+        }
+
+        // =========================================================================
+        // 4. ĐIỀU HƯỚNG GIỮA TRANG CHỦ & MÀN HÌNH THI CBT
+        // =========================================================================
+        function showDashboardView() {
+            stopAllAudio();
+            stopTimer();
+            document.body.classList.remove('cbt-mode');
+            document.getElementById('cbtExamWrapper').classList.add('hidden');
+            document.getElementById('cbtExamWrapper').classList.remove('flex');
+            document.getElementById('homeWrapper').classList.remove('hidden');
+
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            document.getElementById('categoryListSection').classList.add('hidden');
+            renderDashboard();
+        }
+
+        function openCategory(catId) {
+            currentCategoryId = catId;
+            const cat = QUESTION_CATEGORIES.find(c => c.id === catId);
+            if (!cat) return;
+
+            document.body.classList.remove('cbt-mode');
+            document.getElementById('cbtExamWrapper').classList.add('hidden');
+            document.getElementById('cbtExamWrapper').classList.remove('flex');
+            document.getElementById('homeWrapper').classList.remove('hidden');
+
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('categoryListSection').classList.remove('hidden');
+
+            document.getElementById('catEnglishTitle').textContent = cat.enTitle;
+            document.getElementById('catVietnameseTitle').textContent = cat.viTitle;
+            document.getElementById('catTipsText').textContent = cat.tips;
+
+            const listContainer = document.getElementById('testsListContainer');
+            listContainer.innerHTML = '';
+
+            const filtered = exercises.filter(ex => ex.questionType === catId);
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="col-span-full bg-white rounded-lg p-10 text-center border border-dashed border-slate-300">
+                        <p class="font-bold text-slate-800 mb-2">Chưa có bài tập nào trong dạng này</p>
+                        <button onclick="openQuickAddModal('${catId}')" class="bg-[#2b5a84] text-white text-sm font-semibold px-4 py-2 rounded">
+                            + Thêm bài tập ngay
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(ex => {
+                const prog = userProgress[ex.id];
+                const hasImage = Boolean(ex.imageUrl && ex.imageUrl.trim() !== '');
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg p-5 shadow-sm hover:shadow border border-slate-200 hover:border-[#2b5a84] transition flex flex-col justify-between gap-4';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#404040] text-white">${ex.part || 'Part 1'}</span>
+                                <span class="text-xs font-semibold text-slate-500">${ex.questions.length} câu hỏi</span>
+                                ${hasImage ? '<span class="text-xs bg-blue-50 text-[#2b5a84] border border-blue-200 px-2 py-0.5 rounded font-semibold"><i class="fa-solid fa-image mr-1"></i>Có sơ đồ</span>' : ''}
+                            </div>
+                            <button onclick="deleteExercise('${ex.id}', event)" class="text-slate-400 hover:text-rose-600 p-1" title="Xóa bài này">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">${ex.title}</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">${ex.instruction}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <div>
+                            ${prog?.completed 
+                                ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                                    <i class="fa-solid fa-check-circle mr-1"></i> Điểm cao nhất: ${prog.score}/${prog.total}
+                                   </span>`
+                                : `<span class="text-xs text-slate-400 italic">Chưa làm bài</span>`
+                            }
+                        </div>
+                        <button onclick="launchCBTExam('${ex.id}')" class="bg-[#2b5a84] hover:bg-[#1e4263] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded transition flex items-center gap-1.5">
+                            <span>Vào phòng thi CBT</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function exitCBTToCategory() {
+            stopAllAudio();
+            stopTimer();
+            if (currentCategoryId) {
+                openCategory(currentCategoryId);
+            } else {
+                showDashboardView();
+            }
+        }
+
+        function renderDashboard() {
+            document.getElementById('statTotalTests').textContent = exercises.length;
+            const completedCount = Object.values(userProgress).filter(p => p.completed).length;
+            document.getElementById('statCompletedTests').textContent = completedCount;
+
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            QUESTION_CATEGORIES.forEach(cat => {
+                const catExercises = exercises.filter(ex => ex.questionType === cat.id);
+                const totalInCat = catExercises.length;
+                const doneInCat = catExercises.filter(ex => userProgress[ex.id]?.completed).length;
+                const percent = totalInCat > 0 ? Math.round((doneInCat / totalInCat) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg p-5 shadow-sm hover:shadow-md border border-slate-200 hover:border-[#2b5a84] transition-all cursor-pointer flex flex-col justify-between group';
+                card.onclick = () => openCategory(cat.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="w-11 h-11 rounded bg-[#f0f4f8] text-[#2b5a84] border border-[#b0c4de] flex items-center justify-center text-lg group-hover:bg-[#2b5a84] group-hover:text-white transition-colors">
+                                <i class="fa-solid ${cat.icon}"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-800">
+                                ${totalInCat} bài đề
+                            </span>
+                        </div>
+                        <div class="text-xs font-bold text-[#2b5a84] uppercase tracking-wide mb-1">${cat.enTitle}</div>
+                        <h4 class="text-base font-bold text-slate-900 mb-2">${cat.viTitle}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${cat.description}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100">
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+                            <span>Hoàn thành: ${doneInCat}/${totalInCat}</span>
+                            <span class="text-[#2b5a84] font-bold">${percent}%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-[#2b5a84] h-full transition-all duration-300" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function deleteExercise(exId, event) {
+            event.stopPropagation();
+            exercises = exercises.filter(e => e.id !== exId);
+            delete userProgress[exId];
+            saveExercisesToStorage();
+            saveProgressToStorage();
+            openCategory(currentCategoryId);
+            showToast('Đã xóa bài tập khỏi ngân hàng đề.', 'info');
+        }
+
+        // =========================================================================
+        // 5. KHỞI TẠO MÀN HÌNH THI IELTS COMPUTER-BASED TEST (CBT)
+        // =========================================================================
+        function launchCBTExam(exId) {
+            const ex = exercises.find(e => e.id === exId);
+            if (!ex) return;
+
+            currentExercise = ex;
+            userAnswers = {};
+            isSubmitted = false;
+            currentZoom = 1.0;
+            selectedSourceOption = null;
+
+            const cat = QUESTION_CATEGORIES.find(c => c.id === ex.questionType);
+
+            // Chuyển sang chế độ hiển thị toàn màn hình CBT
+            document.getElementById('homeWrapper').classList.add('hidden');
+            document.body.classList.add('cbt-mode');
+            const cbtWrapper = document.getElementById('cbtExamWrapper');
+            cbtWrapper.classList.remove('hidden');
+            cbtWrapper.classList.add('flex');
+
+            // Điền thông tin vào Overlay xác nhận bắt đầu thi
+            document.getElementById('display-test-type').textContent = cat ? cat.enTitle : ex.questionType;
+            document.getElementById('display-test-title').textContent = ex.title;
+            document.getElementById('exam-start-overlay').style.display = 'flex';
+
+            // Điền thông tin Header & Banner
+            document.getElementById('header-type-tag').textContent = `— ${cat ? cat.enTitle : ''}`;
+            document.getElementById('current-part-label').textContent = ex.part || 'Part 1';
+            document.getElementById('footer-part-label').textContent = ex.part || 'Part 1';
+            document.getElementById('q-range').textContent = `1 - ${ex.questions.length}`;
+            document.getElementById('cbt-test-name-badge').textContent = ex.title;
+            document.getElementById('specific-instruction').textContent = ex.instruction;
+
+            // Reset kết quả & nút Finish
+            document.getElementById('cbtResultBox').classList.add('hidden');
+            document.getElementById('cbtTranscriptBox').classList.add('hidden');
+            document.getElementById('btn-toggle-script').classList.add('hidden');
+
+            const finishBtn = document.getElementById('btnFinishTest');
+            finishBtn.textContent = 'FINISH TEST';
+            finishBtn.classList.remove('review-btn');
+            finishBtn.onclick = submitTest;
+
+            // Thiết lập Audio & Cột trái (Map/Info) & Cột phải (Questions)
+            setupAudioForExercise(ex);
+            renderLeftInfoPane(ex);
+            renderCBTQuestions(ex);
+            renderFooterDots(ex);
+
+            // Reset đồng hồ 30:00
+            stopTimer();
+            remainingSeconds = 30 * 60;
+            updateTimerDisplay();
+        }
+
+        function confirmAndStart() {
+            document.getElementById('exam-start-overlay').style.display = 'none';
+            startTimer();
+            // Tự động phát audio khi bấm Start Test như thi thật
+            togglePlayAudio();
+        }
+
+        function retryCurrentCBT() {
+            if (!currentExercise) return;
+            launchCBTExam(currentExercise.id);
+        }
+
+        // =========================================================================
+        // 6. RENDER CỘT TRÁI (INFO-PANE: BẢN ĐỒ / SƠ ĐỒ / HÌNH ẢNH)
+        // =========================================================================
+        function renderLeftInfoPane(ex) {
+            const mainContainer = document.getElementById('cbtMainContainer');
+            const infoContainer = document.getElementById('info-content-container');
+            const uploadImgLabel = document.getElementById('cbtUploadImgLabel');
+
+            const hasImageOrMap = ex.questionType === 'map_diagram' || (ex.imageUrl && ex.imageUrl.trim() !== '');
+
+            if (hasImageOrMap) {
+                mainContainer.classList.remove('single-pane');
+                uploadImgLabel.classList.remove('hidden');
+
+                const resolvedImgSrc = resolveMediaUrl(ex.imageUrl);
+                const hasSrc = Boolean(resolvedImgSrc && resolvedImgSrc.trim() !== '');
+
+                infoContainer.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #cbd5e0;">
+                        <span style="font-weight:700; color:#2b5a84; font-size:14px;">
+                            <i class="fa-solid fa-map mr-1"></i> Plan / Map / Diagram Reference
+                        </span>
+                        <div style="display:flex; gap:5px; align-items:center;">
+                            <button onclick="zoomCBTImage(-0.15)" class="audio-btn secondary" title="Thu nhỏ">-</button>
+                            <span id="cbtZoomLabel" style="font-size:12px; font-weight:bold; min-width:42px; text-align:center;">100%</span>
+                            <button onclick="zoomCBTImage(0.15)" class="audio-btn secondary" title="Phóng to">+</button>
+                            <button onclick="resetCBTImageZoom()" class="audio-btn secondary" title="Mặc định">100%</button>
+                        </div>
+                    </div>
+                    <div id="cbtImageViewport" style="overflow:auto; border:1px solid #cbd5e0; background:#fff; padding:10px; border-radius:4px; text-align:center;">
+                        <img id="cbtMapImage" src="${hasSrc ? resolvedImgSrc : ''}" alt="Map/Diagram" 
+                             style="max-width:100%; height:auto; transform-origin:top left; transition:transform 0.15s; ${hasSrc ? '' : 'display:none;'}"
+                             onerror="handleCBTImageError()">
+                        <div id="cbtMapPlaceholder" style="${hasSrc ? 'display:none;' : 'padding:35px 20px; text-align:center;'}">
+                            <i class="fa-solid fa-file-image text-4xl text-slate-400 mb-2"></i>
+                            <p style="font-weight:bold; color:#333; margin-bottom:6px;">Không tìm thấy ảnh tự động tại đường dẫn tương đối</p>
+                            <p style="font-size:12px; color:#666; margin-bottom:14px;">Đường dẫn mặc định: <code>${ex.imageUrl || 'Chưa có'}</code></p>
+                            <label class="audio-btn cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> Chọn ảnh .JPG từ máy tính
+                                <input type="file" accept="image/*" class="hidden" onchange="handleLocalImageUpload(event)">
+                            </label>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Nếu bài không có ảnh/bản đồ, ẩn cột trái để cột câu hỏi hiển thị gọn gàng chuẩn CBT
+                mainContainer.classList.add('single-pane');
+                uploadImgLabel.classList.add('hidden');
+                infoContainer.innerHTML = '';
+            }
+        }
+
+        function handleCBTImageError() {
+            const img = document.getElementById('cbtMapImage');
+            const ph = document.getElementById('cbtMapPlaceholder');
+            if (img) img.style.display = 'none';
+            if (ph) ph.style.display = 'block';
+        }
+
+        function handleLocalImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = document.getElementById('cbtMapImage');
+            const ph = document.getElementById('cbtMapPlaceholder');
+            if (img) {
+                img.src = url;
+                img.style.display = 'inline-block';
+            }
+            if (ph) ph.style.display = 'none';
+            showToast(`Đã nạp hình ảnh: ${file.name}`, 'success');
+        }
+
+        function zoomCBTImage(delta) {
+            currentZoom = Math.min(Math.max(0.6, currentZoom + delta), 2.5);
+            const img = document.getElementById('cbtMapImage');
+            const lbl = document.getElementById('cbtZoomLabel');
+            if (img) img.style.transform = `scale(${currentZoom})`;
+            if (lbl) lbl.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function resetCBTImageZoom() {
+            currentZoom = 1.0;
+            const img = document.getElementById('cbtMapImage');
+            const lbl = document.getElementById('cbtZoomLabel');
+            if (img) img.style.transform = 'scale(1)';
+            if (lbl) lbl.textContent = '100%';
+        }
+
+        // =========================================================================
+        // 7. RENDER CÁC DẠNG CÂU HỎI CHUẨN IELTS CBT (CỘT PHẢI)
+        // =========================================================================
+        function renderCBTQuestions(ex) {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            // DẠNG 1 & 5: COMPLETION / SHORT ANSWER (Ô điền từ có số câu bên trong .ielts-input-wrapper)
+            if (ex.questionType === 'completion' || ex.questionType === 'short_answer') {
+                const formDiv = document.createElement('div');
+                formDiv.className = 'form-content';
+
+                if (ex.formHeading) {
+                    formDiv.innerHTML += `<div style="text-align:center; font-weight:bold; font-size:1.05em; text-transform:uppercase; margin-bottom:16px; border-bottom:1px solid #cbd5e0; padding-bottom:8px; color:#2b5a84;">${ex.formHeading}</div>`;
+                }
+
+                ex.questions.forEach((q, idx) => {
+                    const qNum = q.number || (idx + 1);
+                    const inputHtml = `
+                        <span class="ielts-input-wrapper" id="input-wrap-${idx}">
+                            <span class="q-number">${qNum}</span>
+                            <input type="text" class="ielts-input" id="cbt-input-${idx}" autocomplete="off"
+                                   onfocus="setActiveDot(${idx})"
+                                   oninput="handleTextAnswerChange(${idx}, this.value)">
+                        </span>
+                    `;
+
+                    // Nếu prompt có dấu ___ thì thay thế ngay vị trí đó, nếu không thì nối ở cuối câu
+                    let lineHtml = '';
+                    if (q.prompt.includes('___')) {
+                        lineHtml = q.prompt.replace(/_{3,}/, inputHtml);
+                    } else {
+                        lineHtml = `${q.prompt} ${inputHtml}`;
+                    }
+
+                    const row = document.createElement('div');
+                    row.id = `q-block-${idx}`;
+                    row.style.marginBottom = '14px';
+                    row.innerHTML = `
+                        <div>• ${lineHtml}</div>
+                        <div id="review-note-${idx}" class="hidden text-xs mt-1 ml-4 font-semibold"></div>
+                    `;
+                    formDiv.appendChild(row);
+                });
+
+                container.appendChild(formDiv);
+            }
+
+            // DẠNG 2: MULTIPLE CHOICE (Thẻ lựa chọn chuyển nền xanh #2b5a84 chữ trắng)
+            else if (ex.questionType === 'multiple_choice') {
+                ex.questions.forEach((q, idx) => {
+                    const qNum = q.number || (idx + 1);
+                    const qBlock = document.createElement('div');
+                    qBlock.className = 'q-mcq-full-row';
+                    qBlock.id = `q-block-${idx}`;
+
+                    let optionsHtml = `<div class="mcq-options-container">`;
+                    (q.options || []).forEach((optText, optIdx) => {
+                        const letter = optText.trim().charAt(0).toUpperCase();
+                        const cleanLabel = optText.replace(/^[A-Z]\.\s*/i, '');
+                        optionsHtml += `
+                            <div class="option-item" id="mcq-opt-${idx}-${letter}" onclick="selectMCQOption(${idx}, '${letter}')">
+                                <span class="opt-letter">${letter}</span>
+                                <span>${cleanLabel}</span>
+                            </div>
+                        `;
+                    });
+                    optionsHtml += `</div>`;
+
+                    qBlock.innerHTML = `
+                        <div style="font-weight:700; color:#1a202c; margin-bottom:6px;">
+                            <span style="background:#2b5a84; color:#fff; padding:1px 7px; border-radius:3px; font-size:0.85em; margin-right:6px;">${qNum}</span>
+                            ${q.prompt}
+                        </div>
+                        ${optionsHtml}
+                        <div id="review-note-${idx}" class="hidden text-xs mt-2 font-semibold"></div>
+                    `;
+                    container.appendChild(qBlock);
+                });
+            }
+
+            // DẠNG 3: MAP / DIAGRAM LABELLING (Bảng ma trận ielts-map-table chuẩn mẫu)
+            else if (ex.questionType === 'map_diagram') {
+                const letters = (ex.sharedOptions && ex.sharedOptions.length > 0)
+                    ? ex.sharedOptions.map(s => s.trim().charAt(0).toUpperCase())
+                    : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+                const table = document.createElement('table');
+                table.className = 'ielts-map-table';
+
+                // Header bảng (Cột tên địa điểm + các cột A, B, C...)
+                let theadHtml = `<thead><tr><th>Location / Item</th>`;
+                letters.forEach(lt => {
+                    theadHtml += `<th>${lt}</th>`;
+                });
+                theadHtml += `</tr></thead>`;
+
+                let tbodyHtml = `<tbody>`;
+                ex.questions.forEach((q, idx) => {
+                    const qNum = q.number || (idx + 1);
+                    tbodyHtml += `<tr class="map-row-hover" id="q-block-${idx}">
+                        <td><span style="color:#2b5a84; font-weight:800; margin-right:6px;">${qNum}.</span> ${q.prompt}
+                            <div id="review-note-${idx}" class="hidden text-xs mt-1 font-normal"></div>
+                        </td>`;
+                    letters.forEach(lt => {
+                        tbodyHtml += `<td class="map-cell" id="map-cell-${idx}-${lt}" onclick="selectMapCell(${idx}, '${lt}')">${lt}</td>`;
+                    });
+                    tbodyHtml += `</tr>`;
+                });
+                tbodyHtml += `</tbody>`;
+
+                table.innerHTML = theadHtml + tbodyHtml;
+                container.appendChild(table);
+            }
+
+            // DẠNG 4: MATCHING INFORMATION (Kéo thả Drag & Drop hoặc Click để ghép)
+            else if (ex.questionType === 'matching') {
+                const layout = document.createElement('div');
+                layout.className = 'matching-layout';
+
+                // Cột bên trái: Các câu hỏi có ô Drop-zone
+                const leftCol = document.createElement('div');
+                leftCol.innerHTML = `<div style="font-weight:700; color:#2b5a84; margin-bottom:10px; font-size:0.95em;">Questions (Kéo thả hoặc nhấp chọn):</div>`;
+
+                ex.questions.forEach((q, idx) => {
+                    const qNum = q.number || (idx + 1);
+                    const row = document.createElement('div');
+                    row.className = 'matching-row';
+                    row.id = `q-block-${idx}`;
+                    row.innerHTML = `
+                        <div style="flex:1;">
+                            <span style="font-weight:800; color:#2b5a84; margin-right:6px;">${qNum}.</span>
+                            <span>${q.prompt}</span>
+                            <div id="review-note-${idx}" class="hidden text-xs mt-1 font-semibold"></div>
+                        </div>
+                        <div class="drop-zone" id="drop-zone-${idx}"
+                             ondragover="handleDragOver(event)"
+                             ondragleave="handleDragLeave(event)"
+                             ondrop="handleDropOption(event, ${idx})"
+                             onclick="handleDropZoneClick(${idx})">
+                            Drop answer here
+                        </div>
+                    `;
+                    leftCol.appendChild(row);
+                });
+
+                // Cột bên phải: Danh sách các phương án kéo được
+                const rightCol = document.createElement('div');
+                rightCol.style.background = '#f0f2f5';
+                rightCol.style.padding = '14px';
+                rightCol.style.borderRadius = '6px';
+                rightCol.style.border = '1px solid #cbd5e0';
+                rightCol.innerHTML = `<div style="font-weight:700; color:#1a202c; margin-bottom:10px; font-size:0.95em;">Options List (Kéo sang trái):</div>`;
+
+                (ex.sharedOptions || []).forEach((optText, oIdx) => {
+                    const letter = optText.trim().charAt(0).toUpperCase();
+                    const dragItem = document.createElement('div');
+                    dragItem.className = 'draggable-option';
+                    dragItem.id = `drag-opt-${oIdx}`;
+                    dragItem.draggable = true;
+                    dragItem.textContent = optText;
+                    dragItem.ondragstart = (e) => {
+                        e.dataTransfer.setData('text/plain', JSON.stringify({ letter, text: optText }));
+                    };
+                    dragItem.onclick = () => selectSourceOptionForClick(oIdx, letter, optText);
+                    rightCol.appendChild(dragItem);
+                });
+
+                layout.appendChild(leftCol);
+                layout.appendChild(rightCol);
+                container.appendChild(layout);
+            }
+        }
+
+        // =========================================================================
+        // 8. XỬ LÝ TƯƠNG TÁC TRẢ LỜI & ĐỒNG BỘ FOOTER DOTS
+        // =========================================================================
+        function renderFooterDots(ex) {
+            const dotsContainer = document.getElementById('dots-container');
+            dotsContainer.innerHTML = '';
+
+            ex.questions.forEach((q, idx) => {
+                const qNum = q.number || (idx + 1);
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.id = `footer-dot-${idx}`;
+                dot.textContent = qNum;
+                dot.onclick = () => scrollToQuestion(idx);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function setActiveDot(idx) {
+            document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+            const target = document.getElementById(`footer-dot-${idx}`);
+            if (target) target.classList.add('active');
+        }
+
+        function scrollToQuestion(idx) {
+            setActiveDot(idx);
+            const block = document.getElementById(`q-block-${idx}`);
+            if (block) {
+                block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const input = document.getElementById(`cbt-input-${idx}`);
+                if (input && !input.disabled) input.focus();
+            }
+        }
+
+        function updateDotAnsweredState(idx, hasValue) {
+            const dot = document.getElementById(`footer-dot-${idx}`);
+            if (!dot) return;
+            if (hasValue) {
+                dot.classList.add('answered');
+            } else {
+                dot.classList.remove('answered');
+            }
+        }
+
+        // Handler 1: Điền từ
+        function handleTextAnswerChange(idx, val) {
+            if (isSubmitted) return;
+            userAnswers[idx] = val.trim();
+            updateDotAnsweredState(idx, val.trim().length > 0);
+        }
+
+        // Handler 2: Trắc nghiệm MCQ
+        function selectMCQOption(idx, letter) {
+            if (isSubmitted) return;
+            setActiveDot(idx);
+            userAnswers[idx] = letter;
+
+            // Bỏ active các lựa chọn cũ trong cùng câu
+            const parent = document.getElementById(`q-block-${idx}`);
+            parent.querySelectorAll('.option-item').forEach(el => el.classList.remove('active'));
+
+            const chosen = document.getElementById(`mcq-opt-${idx}-${letter}`);
+            if (chosen) chosen.classList.add('active');
+
+            updateDotAnsweredState(idx, true);
+        }
+
+        // Handler 3: Bảng ma trận Map Labelling
+        function selectMapCell(idx, letter) {
+            if (isSubmitted) return;
+            setActiveDot(idx);
+            userAnswers[idx] = letter;
+
+            const row = document.getElementById(`q-block-${idx}`);
+            row.querySelectorAll('.map-cell').forEach(cell => cell.classList.remove('selected'));
+
+            const chosenCell = document.getElementById(`map-cell-${idx}-${letter}`);
+            if (chosenCell) chosenCell.classList.add('selected');
+
+            updateDotAnsweredState(idx, true);
+        }
+
+        // Handler 4: Matching Drag & Drop + Click
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleDropOption(e, idx) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (isSubmitted) return;
+
+            try {
+                const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+                assignMatchAnswer(idx, data.letter, data.text);
+            } catch (err) {}
+        }
+
+        function selectSourceOptionForClick(oIdx, letter, text) {
+            if (isSubmitted) return;
+            document.querySelectorAll('.draggable-option').forEach(el => el.classList.remove('selected-source'));
+            const el = document.getElementById(`drag-opt-${oIdx}`);
+            if (el) el.classList.add('selected-source');
+            selectedSourceOption = { letter, text };
+            showToast(`Đã chọn "${letter}". Hãy nhấp vào ô trống bên trái để thả.`, 'info');
+        }
+
+        function handleDropZoneClick(idx) {
+            if (isSubmitted) return;
+            setActiveDot(idx);
+            if (selectedSourceOption) {
+                assignMatchAnswer(idx, selectedSourceOption.letter, selectedSourceOption.text);
+                selectedSourceOption = null;
+                document.querySelectorAll('.draggable-option').forEach(el => el.classList.remove('selected-source'));
+            } else if (userAnswers[idx]) {
+                // Nhấp vào ô đã có đáp án để xóa
+                delete userAnswers[idx];
+                const dz = document.getElementById(`drop-zone-${idx}`);
+                dz.textContent = 'Drop answer here';
+                dz.classList.remove('has-item');
+                updateDotAnsweredState(idx, false);
+            }
+        }
+
+        function assignMatchAnswer(idx, letter, fullText) {
+            setActiveDot(idx);
+            userAnswers[idx] = letter;
+            const dz = document.getElementById(`drop-zone-${idx}`);
+            dz.textContent = fullText;
+            dz.classList.add('has-item');
+            updateDotAnsweredState(idx, true);
+        }
+
+        // =========================================================================
+        // 9. CHẤM ĐIỂM (FINISH TEST) & CHẾ ĐỘ REVIEW SỬA BÀI
+        // =========================================================================
+        function submitTest() {
+            if (!currentExercise || isSubmitted) return;
+            isSubmitted = true;
+            stopTimer();
+
+            let correctCount = 0;
+            const total = currentExercise.questions.length;
+
+            currentExercise.questions.forEach((q, idx) => {
+                const rawUser = (userAnswers[idx] || '').toString().trim();
+                const normUser = rawUser.toLowerCase().replace(/\s+/g, ' ');
+                const validList = Array.isArray(q.answer) ? q.answer : [q.answer];
+                const isCorrect = validList.some(ans => ans.toString().trim().toLowerCase().replace(/\s+/g, ' ') === normUser);
+
+                const dot = document.getElementById(`footer-dot-${idx}`);
+                const noteEl = document.getElementById(`review-note-${idx}`);
+
+                if (isCorrect) {
+                    correctCount++;
+                    if (dot) dot.classList.add('dot-correct');
+                } else {
+                    if (dot) dot.classList.add('dot-wrong');
+                }
+
+                // Tô màu trực tiếp trên từng dạng giao diện câu hỏi
+                if (currentExercise.questionType === 'completion' || currentExercise.questionType === 'short_answer') {
+                    const wrap = document.getElementById(`input-wrap-${idx}`);
+                    const inp = document.getElementById(`cbt-input-${idx}`);
+                    if (inp) inp.disabled = true;
+                    if (wrap) wrap.classList.add(isCorrect ? 'dot-correct' : 'dot-wrong');
+                } 
+                else if (currentExercise.questionType === 'multiple_choice') {
+                    const correctLetter = validList[0].trim().toUpperCase();
+                    const correctOpt = document.getElementById(`mcq-opt-${idx}-${correctLetter}`);
+                    if (correctOpt) correctOpt.classList.add('review-correct');
+                    if (!isCorrect && rawUser) {
+                        const wrongOpt = document.getElementById(`mcq-opt-${idx}-${rawUser.toUpperCase()}`);
+                        if (wrongOpt) wrongOpt.classList.add('review-wrong');
+                    }
+                }
+                else if (currentExercise.questionType === 'map_diagram') {
+                    const correctLetter = validList[0].trim().toUpperCase();
+                    const correctCell = document.getElementById(`map-cell-${idx}-${correctLetter}`);
+                    if (correctCell) correctCell.classList.add('review-correct');
+                    if (!isCorrect && rawUser) {
+                        const wrongCell = document.getElementById(`map-cell-${idx}-${rawUser.toUpperCase()}`);
+                        if (wrongCell) wrongCell.classList.add('review-wrong');
+                    }
+                }
+                else if (currentExercise.questionType === 'matching') {
+                    const dz = document.getElementById(`drop-zone-${idx}`);
+                    if (dz) {
+                        dz.style.borderColor = isCorrect ? '#38a169' : '#e53e3e';
+                        dz.style.backgroundColor = isCorrect ? '#f0fff4' : '#fff5f5';
+                    }
+                }
+
+                // Hiển thị giải thích chi tiết bên dưới mỗi câu
+                if (noteEl) {
+                    noteEl.classList.remove('hidden');
+                    noteEl.innerHTML = isCorrect
+                        ? `<span class="text-emerald-700">✔ Chính xác (${validList.join(' / ')})</span> ${q.explanation ? `— <span class="text-slate-600 font-normal">${q.explanation}</span>` : ''}`
+                        : `<span class="text-rose-700">✘ Sai (Đáp án đúng: <strong>${validList.join(' / ')}</strong>)</span> ${q.explanation ? `— <span class="text-slate-600 font-normal">${q.explanation}</span>` : ''}`;
+                }
+            });
+
+            // Lưu điểm cao nhất
+            const prevBest = userProgress[currentExercise.id]?.score || 0;
+            userProgress[currentExercise.id] = {
+                score: Math.max(correctCount, prevBest),
+                total: total,
+                completed: true
+            };
+            saveProgressToStorage();
+
+            // Hiển thị hộp kết quả & Audio Script
+            const resBox = document.getElementById('cbtResultBox');
+            resBox.classList.remove('hidden');
+            document.getElementById('cbtScoreHeadline').textContent = `Kết quả bài làm: ${correctCount}/${total} câu đúng (${Math.round((correctCount/total)*100)}%)`;
+
+            document.getElementById('btn-toggle-script').classList.remove('hidden');
+            renderCBTTranscript(currentExercise.transcript);
+
+            const finishBtn = document.getElementById('btnFinishTest');
+            finishBtn.textContent = 'RETRY TEST';
+            finishBtn.classList.add('review-btn');
+            finishBtn.onclick = retryCurrentCBT;
+
+            document.getElementById('listening-question-pane').scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Hoàn thành! Bạn đạt ${correctCount}/${total} điểm.`, 'success');
+        }
+
+        function renderCBTTranscript(rawTranscript) {
+            const box = document.getElementById('cbtTranscriptBox');
+            const content = document.getElementById('cbtTranscriptContent');
+            if (!rawTranscript || !rawTranscript.trim()) {
+                box.classList.add('hidden');
+                return;
+            }
+            const formatted = rawTranscript
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/\[\[(.*?)\]\]/g, '<span class="transcript-highlight">$1</span>')
+                .split('\n')
+                .map(line => `<p>${line}</p>`)
+                .join('');
+            content.innerHTML = formatted;
+            box.classList.remove('hidden');
+        }
+
+        function toggleTranscriptDrawer() {
+            const box = document.getElementById('cbtTranscriptBox');
+            if (box.classList.contains('hidden')) {
+                renderCBTTranscript(currentExercise?.transcript);
+                box.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 10. CÔNG CỤ CBT: FONT SIZE, TIMER & CHUỘT PHẢI HIGHLIGHT
+        // =========================================================================
+        function changeFontSize(size) {
+            const container = document.getElementById('cbtMainContainer');
+            container.classList.remove('font-small', 'font-medium', 'font-large');
+            container.classList.add(`font-${size}`);
+
+            document.querySelectorAll('.setting-group button').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`btn-font-${size}`);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        function startTimer() {
+            stopTimer();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    updateTimerDisplay();
+                    submitTest();
+                    return;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(remainingSeconds / 60);
+            const s = remainingSeconds % 60;
+            document.getElementById('timer').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')} left`;
+        }
+
+        // Context Menu Highlight / Clear khi bôi đen văn bản trong khu vực thi
+        let savedSelectionRange = null;
+
+        function setupHighlightContextMenu() {
+            const cbtWrapper = document.getElementById('cbtExamWrapper');
+            const menu = document.getElementById('highlight-menu');
+
+            cbtWrapper.addEventListener('contextmenu', (e) => {
+                const selection = window.getSelection();
+                if (selection && selection.toString().trim().length > 0) {
+                    e.preventDefault();
+                    savedSelectionRange = selection.getRangeAt(0).cloneRange();
+                    menu.style.left = `${Math.min(e.clientX, window.innerWidth - 140)}px`;
+                    menu.style.top = `${Math.min(e.clientY, window.innerHeight - 90)}px`;
+                    menu.style.display = 'block';
+                } else {
+                    menu.style.display = 'none';
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!menu.contains(e.target)) {
+                    menu.style.display = 'none';
+                }
+            });
+        }
+
+        function applyHighlight() {
+            const menu = document.getElementById('highlight-menu');
+            menu.style.display = 'none';
+            if (!savedSelectionRange) return;
+
+            try {
+                const span = document.createElement('span');
+                span.className = 'highlight';
+                savedSelectionRange.surroundContents(span);
+                window.getSelection().removeAllRanges();
+            } catch (e) {
+                showToast('Hãy bôi đen đoạn văn bản nằm trong cùng một dòng để Highlight.', 'info');
+            }
+            savedSelectionRange = null;
+        }
+
+        function clearHighlight() {
+            const menu = document.getElementById('highlight-menu');
+            menu.style.display = 'none';
+            if (!savedSelectionRange) return;
+
+            const container = savedSelectionRange.commonAncestorContainer;
+            const el = container.nodeType === 3 ? container.parentElement : container;
+            if (el && el.classList.contains('highlight')) {
+                const text = document.createTextNode(el.textContent);
+                el.parentNode.replaceChild(text, el);
+            }
+            window.getSelection().removeAllRanges();
+            savedSelectionRange = null;
+        }
+
+        // =========================================================================
+        // 11. TRÌNH PHÁT AUDIO (MP3 THẬT + WEB AUDIO DEMO)
+        // =========================================================================
+        function setupAudioForExercise(ex) {
+            stopAllAudio();
+            const audioEl = document.getElementById('main-audio');
+            const label = document.getElementById('audioSourceLabel');
+
+            const resolvedAudio = resolveMediaUrl(ex.audioUrl);
+
+            if (resolvedAudio && resolvedAudio !== 'SYNTH_AUDIO_DEMO') {
+                isUsingSynthDemo = false;
+                audioEl.src = resolvedAudio;
+                audioEl.playbackRate = synthSpeed;
+                const displayName = ex.originalAudioName || ex.audioUrl;
+                label.textContent = resolvedAudio.startsWith('blob:') ? `✔ Đã khớp: ${displayName.split('/').pop()}` : displayName;
+            } else {
+                isUsingSynthDemo = true;
+                audioEl.removeAttribute('src');
+                synthCurrentTime = 0;
+                updateAudioUI(0, synthDuration);
+                label.textContent = 'Audio mẫu (Hoặc nạp .MP3)';
+            }
+        }
+
+        function handleLocalMp3Upload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopAllAudio();
+            isUsingSynthDemo = false;
+            const objectUrl = URL.createObjectURL(file);
+            localMediaRegistry[file.name.toLowerCase()] = objectUrl;
+
+            const audioEl = document.getElementById('main-audio');
+            audioEl.src = objectUrl;
+            audioEl.playbackRate = synthSpeed;
+
+            document.getElementById('audioSourceLabel').textContent = `✔ ${file.name}`;
+            showToast(`Đã nạp tệp âm thanh: ${file.name}`, 'success');
+        }
+
+        function setupAudioListeners() {
+            const audioEl = document.getElementById('main-audio');
+            audioEl.addEventListener('loadedmetadata', () => {
+                updateAudioUI(audioEl.currentTime, audioEl.duration);
+            });
+            audioEl.addEventListener('timeupdate', () => {
+                if (!isUsingSynthDemo) {
+                    updateAudioUI(audioEl.currentTime, audioEl.duration || 0);
+                }
+            });
+            audioEl.addEventListener('ended', () => setPlayButtonUI(false));
+        }
+
+        function togglePlayAudio() {
+            if (isUsingSynthDemo) {
+                isSynthPlaying ? pauseSynthAudio() : playSynthAudio();
+            } else {
+                const audioEl = document.getElementById('main-audio');
+                if (audioEl.paused) {
+                    audioEl.play().then(() => setPlayButtonUI(true)).catch(() => {
+                        showToast('Không thể phát tệp này. Vui lòng bấm "Nạp .MP3" từ máy tính.', 'error');
+                    });
+                } else {
+                    audioEl.pause();
+                    setPlayButtonUI(false);
+                }
+            }
+        }
+
+        function playSynthAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            isSynthPlaying = true;
+            setPlayButtonUI(true);
+            playSoftBeep(523.25, 0.12);
+
+            synthInterval = setInterval(() => {
+                synthCurrentTime += 0.25 * synthSpeed;
+                if (synthCurrentTime >= synthDuration) {
+                    synthCurrentTime = 0;
+                    pauseSynthAudio();
+                    return;
+                }
+                if (Math.floor(synthCurrentTime * 4) % 8 === 0) {
+                    playSoftBeep(340 + Math.random() * 100, 0.05);
+                }
+                updateAudioUI(synthCurrentTime, synthDuration);
+            }, 250);
+        }
+
+        function playSoftBeep(freq, duration) {
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function pauseSynthAudio() {
+            isSynthPlaying = false;
+            setPlayButtonUI(false);
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        function stopAllAudio() {
+            pauseSynthAudio();
+            const audioEl = document.getElementById('main-audio');
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            setPlayButtonUI(false);
+        }
+
+        function skipAudio(sec) {
+            if (isUsingSynthDemo) {
+                synthCurrentTime = Math.min(Math.max(0, synthCurrentTime + sec), synthDuration);
+                updateAudioUI(synthCurrentTime, synthDuration);
+            } else {
+                const audioEl = document.getElementById('main-audio');
+                if (audioEl.duration) {
+                    audioEl.currentTime = Math.min(Math.max(0, audioEl.currentTime + sec), audioEl.duration);
+                }
+            }
+        }
+
+        function seekAudio(pct) {
+            if (isUsingSynthDemo) {
+                synthCurrentTime = (pct / 100) * synthDuration;
+                updateAudioUI(synthCurrentTime, synthDuration);
+            } else {
+                const audioEl = document.getElementById('main-audio');
+                if (audioEl.duration) {
+                    audioEl.currentTime = (pct / 100) * audioEl.duration;
+                }
+            }
+        }
+
+        function setAudioSpeed(speed) {
+            synthSpeed = speed;
+            const audioEl = document.getElementById('main-audio');
+            audioEl.playbackRate = speed;
+
+            document.querySelectorAll('.speed-pill').forEach(btn => {
+                btn.classList.toggle('active', parseFloat(btn.dataset.speed) === speed);
+            });
+        }
+
+        function updateAudioUI(curr, dur) {
+            document.getElementById('audioCurrentTime').textContent = formatTime(curr);
+            document.getElementById('audioDuration').textContent = formatTime(dur);
+            document.getElementById('audioSeekBar').value = dur > 0 ? (curr / dur) * 100 : 0;
+        }
+
+        function setPlayButtonUI(playing) {
+            document.getElementById('cbtPlayIcon').className = playing ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            document.getElementById('cbtPlayText').textContent = playing ? 'Pause' : 'Play';
+        }
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return '00:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        // =========================================================================
+        // 12. QUẢN LÝ TỆP JSON & MODAL THÊM ĐỀ MỚI
+        // =========================================================================
+        function downloadSampleTemplate() {
+            const sampleJSON = [
+                {
+                    "id": "custom_map_01",
+                    "questionType": "map_diagram",
+                    "title": "Cambridge 17 - Test 1 - Part 2: Stevenson's Site",
+                    "part": "Part 2",
+                    "instruction": "Label the map below. Select the correct letter, A-F, next to questions 1-2.",
+                    "audioUrl": "stevenson_site.mp3",
+                    "imageUrl": "stevenson_map.jpg",
+                    "sharedOptions": ["A", "B", "C", "D", "E", "F"],
+                    "questions": [
+                        { "number": 1, "type": "map", "prompt": "Reception", "answer": ["B"], "explanation": "Lễ tân nằm bên trái cổng vào." },
+                        { "number": 2, "type": "map", "prompt": "Main Workshop", "answer": ["D"], "explanation": "Xưởng chính nằm ở cuối đường bên phải." }
+                    ],
+                    "transcript": "Welcome to Stevenson's. As you enter the main gate, [[Reception]] (B) is on your left..."
+                },
+                {
+                    "id": "custom_comp_01",
+                    "questionType": "completion",
+                    "title": "Hotel Booking Enquiry",
+                    "part": "Part 1",
+                    "instruction": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+                    "audioUrl": "hotel_booking.mp3",
+                    "imageUrl": "",
+                    "questions": [
+                        { "number": 1, "type": "text", "prompt": "Check-in date: 15th ___", "answer": ["October"], "explanation": "Nhận phòng ngày 15 tháng 10." }
+                    ],
+                    "transcript": "Caller: I'd like to book a room arriving on the 15th of [[October]]."
+                }
+            ];
+            triggerDownloadJSON(sampleJSON, 'IELTS_Listening_CBT_Template.json');
+            showToast('Đã tải tệp JSON mẫu chuẩn cấu trúc!', 'success');
+        }
+
+        function exportCurrentJSON() {
+            const cleanData = exercises.map(ex => ({
+                ...ex,
+                audioUrl: ex.audioUrl?.startsWith('blob:') ? (ex.originalAudioName || 'local_audio.mp3') : ex.audioUrl,
+                imageUrl: ex.imageUrl?.startsWith('blob:') ? (ex.originalImageName || 'local_image.jpg') : ex.imageUrl
+            }));
+            triggerDownloadJSON(cleanData, `IELTS_Listening_Bank_${new Date().toISOString().slice(0,10)}.json`);
+            showToast('Đã xuất toàn bộ bộ đề ra tệp JSON!', 'success');
+        }
+
+        function triggerDownloadJSON(obj, filename) {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(obj, null, 2));
+            const a = document.createElement('a');
+            a.href = dataStr;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function handleImportJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+                    if (!Array.isArray(list) || list.length === 0) throw new Error('Tệp JSON không đúng định dạng.');
+
+                    let count = 0;
+                    list.forEach(item => {
+                        if (item.questionType && item.title && Array.isArray(item.questions)) {
+                            if (!item.id) item.id = 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                            const idx = exercises.findIndex(x => x.id === item.id);
+                            if (idx >= 0) exercises[idx] = item;
+                            else exercises.push(item);
+                            count++;
+                        }
+                    });
+                    saveExercisesToStorage();
+                    renderDashboard();
+                    if (currentCategoryId) openCategory(currentCategoryId);
+                    showToast(`Đã nhập thành công ${count} bài tập từ JSON!`, 'success');
+                } catch (err) {
+                    showToast('Lỗi đọc JSON: ' + err.message, 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function openQuickAddModal(preselectCat = null) {
+            document.getElementById('quickAddForm').reset();
+            if (preselectCat) document.getElementById('newExType').value = preselectCat;
+            const container = document.getElementById('modalQuestionsContainer');
+            container.innerHTML = '';
+            addQuestionFieldInModal();
+            addQuestionFieldInModal();
+            document.getElementById('quickAddModal').classList.remove('hidden');
+        }
+
+        function closeQuickAddModal() {
+            document.getElementById('quickAddModal').classList.add('hidden');
+        }
+
+        function addQuestionFieldInModal() {
+            const container = document.getElementById('modalQuestionsContainer');
+            const idx = container.children.length + 1;
+            const div = document.createElement('div');
+            div.className = 'p-3 rounded bg-slate-50 border border-slate-200 space-y-2 modal-q-item';
+            div.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-[#2b5a84]">Câu hỏi #${idx}</span>
+                    ${idx > 1 ? '<button type="button" onclick="this.closest(\'.modal-q-item\').remove()" class="text-xs text-rose-600 hover:underline">Xóa</button>' : ''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input type="text" class="q-prompt sm:col-span-2 rounded border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="Nội dung câu hỏi (Dùng ___ cho chỗ trống)" required>
+                    <input type="text" class="q-answer rounded border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="Đáp án đúng (VD: B hoặc 9.30 am)" required>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" class="q-options rounded border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="Nếu trắc nghiệm: A. ... | B. ... | C. ...">
+                    <input type="text" class="q-explanation rounded border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="Giải thích đáp án (tùy chọn)">
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function saveNewExercise(event) {
+            event.preventDefault();
+            const qType = document.getElementById('newExType').value;
+            const part = document.getElementById('newExPart').value;
+            const title = document.getElementById('newExTitle').value.trim();
+            const instruction = document.getElementById('newExInstruction').value.trim();
+            const transcript = document.getElementById('newExTranscript').value.trim();
+            const sharedRaw = document.getElementById('newExSharedOptions').value.trim();
+            const sharedOptions = sharedRaw ? sharedRaw.split('|').map(s => s.trim()).filter(Boolean) : [];
+
+            const audioFile = document.getElementById('newExAudioFile').files[0];
+            let audioUrl = document.getElementById('newExAudioUrl').value.trim() || 'SYNTH_AUDIO_DEMO';
+            let originalAudioName = audioUrl;
+            if (audioFile) {
+                audioUrl = URL.createObjectURL(audioFile);
+                originalAudioName = audioFile.name;
+            }
+
+            const imgFile = document.getElementById('newExImageFile').files[0];
+            let imageUrl = document.getElementById('newExImageUrl').value.trim();
+            let originalImageName = imageUrl;
+            if (imgFile) {
+                imageUrl = URL.createObjectURL(imgFile);
+                originalImageName = imgFile.name;
+            }
+
+            const questions = [];
+            document.querySelectorAll('.modal-q-item').forEach((block, i) => {
+                const prompt = block.querySelector('.q-prompt').value.trim();
+                const answer = block.querySelector('.q-answer').value.trim().split('/').map(s => s.trim()).filter(Boolean);
+                const optRaw = block.querySelector('.q-options').value.trim();
+                const options = optRaw ? optRaw.split('|').map(s => s.trim()).filter(Boolean) : [];
+                const explanation = block.querySelector('.q-explanation').value.trim();
+
+                let itemType = 'text';
+                if (qType === 'multiple_choice' || options.length > 0) itemType = 'choice';
+                else if (qType === 'map_diagram') itemType = 'map';
+                else if (qType === 'matching') itemType = 'match';
+
+                questions.push({
+                    number: i + 1,
+                    type: itemType,
+                    prompt,
+                    options: options.length > 0 ? options : undefined,
+                    answer,
+                    explanation
+                });
+            });
+
+            exercises.push({
+                id: 'ex_' + Date.now(),
+                questionType: qType,
+                title,
+                part,
+                instruction,
+                audioUrl,
+                originalAudioName,
+                imageUrl,
+                originalImageName,
+                sharedOptions: sharedOptions.length > 0 ? sharedOptions : undefined,
+                questions,
+                transcript
+            });
+
+            saveExercisesToStorage();
+            closeQuickAddModal();
+            renderDashboard();
+            openCategory(qType);
+            showToast('Đã lưu bài tập mới thành công!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgMap = {
+                success: 'bg-emerald-700 border-emerald-500',
+                error: 'bg-rose-700 border-rose-500',
+                info: 'bg-[#2b5a84] border-blue-400'
+            };
+            toast.className = `pointer-events-auto text-white px-4 py-2.5 rounded shadow-lg border text-xs sm:text-sm font-semibold transition-all ${bgMap[type] || bgMap.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
