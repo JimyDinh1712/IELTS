@@ -28,83 +28,83 @@
             <p>You should spend about 20 minutes on this task. Write at least 150 words.</p>
         </div>
         <div class="timer-display">
-            <!-- Đã cập nhật giá trị mặc định thành 00:00 -->
             <span id="timer">00:00</span>
         </div>
     </div>
 
-<main class="test-container">
-    <div id="prompt-pane" class="pane">
-        <div class="custom-prompt-wrapper">
-            <div class="custom-prompt-header">
-                <span><strong>Đề bài (Dán chữ hoặc Ctrl+V dán ảnh):</strong></span>
-                <button class="btn-small" onclick="clearCustomPrompt()">Xóa đề</button>
+    <main class="test-container">
+        <div id="prompt-pane" class="pane">
+            <div class="custom-prompt-wrapper">
+                <div class="custom-prompt-header">
+                    <span><strong>Đề bài (Dán chữ hoặc Ctrl+V dán ảnh):</strong></span>
+                    <button class="btn-small" onclick="clearCustomPrompt()">Xóa đề</button>
+                </div>
+                <div 
+                    id="custom-prompt-area" 
+                    contenteditable="true" 
+                    placeholder="Dán chữ hoặc bấm Ctrl+V để dán ảnh đề bài vào đây..."
+                ></div>
             </div>
-            <div 
-                id="custom-prompt-area" 
-                contenteditable="true" 
-                placeholder="Dán chữ hoặc bấm Ctrl+V để dán ảnh đề bài vào đây..."
-            ></div>
+
+            <!-- KHUNG NÚT TEMPLATE MẪU -->
+            <div class="template-wrapper">
+                <div class="template-title"><strong>Templates:</strong></div>
+                
+                <!-- Bộ nút dành riêng cho Part 1 -->
+                <div id="templates-part1" class="template-group">
+                    <button class="template-btn" onclick="applyTemplate('chart_time')">Chart (Time)</button>
+                    <button class="template-btn" onclick="applyTemplate('chart_trend')">Chart (Trend)</button>
+                    <button class="template-btn" onclick="applyTemplate('process_manmade')">Process (Man-made)</button>
+                    <button class="template-btn" onclick="applyTemplate('process_natural')">Process (Natural)</button>
+                    <button class="template-btn" onclick="applyTemplate('map')">Map</button>
+                </div>
+
+                <!-- Bộ nút dành riêng cho Part 2 -->
+                <div id="templates-part2" class="template-group" style="display: none;">
+                    <button class="template-btn" onclick="applyTemplate('band5_65')">Bảo Trân</button>
+                    <button class="template-btn" onclick="applyTemplate('band65_plus')">Minh Phúc</button>
+                    <button class="template-btn" onclick="applyTemplate('nhat_huy')">Nhật Huy</button>
+                    <button class="template-btn" onclick="applyTemplate('dang_khoa')">Đăng Khoa</button>
+                    <button class="template-btn" onclick="applyTemplate('band80')">Lan Anh</button>
+                    <button class="template-btn" onclick="applyTemplate('band80')">Thuỳ Chi</button>
+                    <button class="template-btn" onclick="applyTemplate('bandMinh')">Minh</button>
+                    <button class="template-btn" onclick="applyTemplate('band5_65')">Bảo Yến</button>
+                </div>
+            </div>
+
+            <!-- PART 1: TỪ VỰNG & COLLOCATIONS -->
+            <div id="vocab-wrapper-part1" class="vocab-wrapper">
+                <div class="vocab-header">
+                    <span><strong>Từ vựng & Collocations (Bấm để chèn):</strong></span>
+                </div>
+                <div id="vocab-part1" class="vocab-nav">
+                    <button class="vocab-tab-btn" onclick="toggleVocab('chart', event)">Chart</button>
+                    <button class="vocab-tab-btn" onclick="toggleVocab('map', event)">Map</button>
+                    <button class="vocab-tab-btn" onclick="toggleVocab('process', event)">Process</button>
+                </div>
+                <div id="vocab-display" class="vocab-display-area" style="display: none;"></div>
+            </div>
+
+            <!-- PART 2: THAY THẾ HẲN TỪ VỰNG CŨ BẰNG 4 POS + 4 NEG MAIN POINTS -->
+            <div id="mp-wrapper-part2" class="mp-accordion-wrapper" style="display: none;">
+                <div class="mp-accordion-header">
+                    <span><strong>Main Points Part 2 (4 Tích cực + 4 Tiêu cực):</strong></span>
+                </div>
+                <div id="mp-topic-nav" class="vocab-nav" style="margin-bottom: 8px;">
+                    <button class="vocab-tab-btn mp-topic-btn" data-topic="education" onclick="selectPart2Topic('education', event)">Education</button>
+                    <button class="vocab-tab-btn mp-topic-btn" data-topic="government" onclick="selectPart2Topic('government', event)">Government</button>
+                    <button class="vocab-tab-btn mp-topic-btn" data-topic="technology" onclick="selectPart2Topic('technology', event)">Technology</button>
+                    <button class="vocab-tab-btn mp-topic-btn" data-topic="health" onclick="selectPart2Topic('health', event)">Health</button>
+                    <button class="vocab-tab-btn mp-topic-btn" data-topic="environment" onclick="selectPart2Topic('environment', event)">Environment</button>
+                </div>
+                <div id="mp-accordion-list"></div>
+            </div>
         </div>
 
-        <!-- KHUNG NÚT TEMPLATE MẪU -->
-        <div class="template-wrapper">
-            <div class="template-title"><strong>Templates:</strong></div>
-            
-            <!-- Bộ nút dành riêng cho Part 1 -->
-          <!-- Bộ nút dành riêng cho Part 1 -->
-<div id="templates-part1" class="template-group">
-    <button class="template-btn" onclick="applyTemplate('chart_time')">Chart (Time)</button>
-    <button class="template-btn" onclick="applyTemplate('chart_trend')">Chart (Trend)</button>
-    <button class="template-btn" onclick="applyTemplate('process_manmade')">Process (Man-made)</button>
-    <button class="template-btn" onclick="applyTemplate('process_natural')">Process (Natural)</button>
-    <button class="template-btn" onclick="applyTemplate('map')">Map</button>
-</div>
-
-            <!-- Bộ nút dành riêng cho Part 2 -->
-            <div id="templates-part2" class="template-group" style="display: none;">
-                <button class="template-btn" onclick="applyTemplate('band5_65')">Bảo Trân</button>
-                <button class="template-btn" onclick="applyTemplate('band65_plus')">Minh Phúc</button>
-                <button class="template-btn" onclick="applyTemplate('nhat_huy')">Nhật Huy</button>
-                <button class="template-btn" onclick="applyTemplate('dang_khoa')">Đăng Khoa</button>
-                <button class="template-btn" onclick="applyTemplate('band80')">Lan Anh</button>
-                <button class="template-btn" onclick="applyTemplate('band80')">Thuỳ Chi</button>
-                <button class="template-btn" onclick="applyTemplate('bandMinh')">Minh</button>
-                <button class="template-btn" onclick="applyTemplate('band5_65')">Bảo Yến</button>
-            </div>
+        <div id="response-pane" class="pane">
+            <textarea id="writing-area" placeholder="Type your answer here..."></textarea>
         </div>
-
-   <!-- KHUNG TỪ VỰNG & COLLOCATIONS HỖ TRỢ -->
-<div class="vocab-wrapper">
-    <div class="vocab-header">
-        <span><strong>Từ vựng & Collocations (Bấm để chèn):</strong></span>
-    </div>
-
-    <!-- Bộ nút từ vựng cho Part 1 -->
-    <div id="vocab-part1" class="vocab-nav">
-        <button class="vocab-tab-btn" onclick="toggleVocab('chart', event)">Chart</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('map', event)">Map</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('process', event)">Process</button>
-    </div>
-
-    <!-- Bộ nút Collocations cho Part 2 -->
-    <div id="vocab-part2" class="vocab-nav" style="display: none;">
-        <button class="vocab-tab-btn" onclick="toggleVocab('education', event)">Education</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('government', event)">Government</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('technology', event)">Technology</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('health', event)">Health</button>
-        <button class="vocab-tab-btn" onclick="toggleVocab('environment', event)">Environment</button>
-    </div>
-    
-    <!-- Khung chứa nội dung từ vựng hiển thị -->
-    <div id="vocab-display" class="vocab-display-area" style="display: none;"></div>
-</div>
-    </div>
-
-    <div id="response-pane" class="pane">
-        <textarea id="writing-area" placeholder="Type your answer here..."></textarea>
-    </div>
-</main>
+    </main>
 
     <footer class="test-footer">
         <div class="task-navigation">
